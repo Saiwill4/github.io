@@ -69,7 +69,7 @@
     .hero-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 4; }
     .logo-box { border: 1px solid rgba(241,245,249,0.7); padding: 5px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text); text-decoration: none; transition: 0.25s; }
     .logo-box:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 18px rgba(56,189,248,0.28); }
-    .top-badge { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cyan); border: 1px solid rgba(56,189,248,0.35); padding: 5px 14px; background: rgba(6,7,10,0.45); }
+    .top-badge { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cyan); border: 1px solid rgba(56,189,248,0.35); padding: 5px 14px; background: rgba(6,7,10,0.45); }
     .top-cta-link { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
     .top-cta-link:hover { color: var(--cyan); }
 
@@ -109,8 +109,8 @@
     .section-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan); margin-bottom: 12px; }
     .fish-mini { width: 20px; height: 12px; flex-shrink: 0; }
     h2 { font-size: clamp(26px, 3.8vw, 40px); font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; line-height: 1.15; }
-    .sec-desc { font-size: 14px; color: var(--muted); margin-bottom: 20px; font-weight: 300; }
-    .prepress-note { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); opacity: 0.85; margin-bottom: 16px; display: block; }
+    .sec-desc { font-size: 14px; color: var(--muted); margin-bottom: 18px; font-weight: 300; }
+    .prepress-note { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); opacity: 0.88; margin-bottom: 16px; display: block; }
 
     .split-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1.18fr 0.98fr; gap: 48px; align-items: center; }
     .split-layout.rev { grid-template-columns: 0.98fr 1.18fr; }
@@ -119,7 +119,7 @@
     .price-list { border-top: 1px solid var(--line); margin-bottom: 18px; }
     .price-item { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 14px; border-bottom: 1px solid var(--line); border-left: 2px solid transparent; cursor: pointer; transition: 0.22s; }
     .price-item:hover { background: rgba(56,189,248,0.04); }
-    .price-item.selected { background: rgba(37,99,235,0.13); border-left-color: var(--cyan); }
+    .price-item.selected { background: rgba(37,99,235,0.14); border-left-color: var(--cyan); }
     .price-name { font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
     .price-note { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 300; }
     .price-val { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
@@ -143,12 +143,12 @@
     .btn-strict:hover { background: var(--blue); box-shadow: 0 0 26px var(--blue-glow); transform: translateY(-2px); }
 
     .mini-btn {
-      padding: 8px 15px; border: 1px solid var(--line); background: rgba(18,21,30,0.6); color: var(--muted);
-      font-family: inherit; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: 0.2s;
+      padding: 8px 15px; border: 1px solid var(--line); background: rgba(18,21,30,0.65); color: var(--muted);
+      font-family: inherit; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: 0.2s;
     }
     .mini-btn:hover, .mini-btn.active { border-color: var(--cyan); color: #fff; background: rgba(37,99,235,0.22); }
 
-    /* === 1. ВИЗИТКИ === */
+    /* === 1. ВИЗИТКИ (ПОЛУКРУГ НА ФОНЕ) === */
     .arc-stage {
       position: relative; width: 100%; height: 400px; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none;
       -webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 48%, #000 58%, transparent 100%);
@@ -172,38 +172,36 @@
     .circle-btn:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 14px var(--cyan-soft); }
     .stage-hint { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-align: center; }
 
-    /* === 2. ЕВРОФЛАЕРЫ И ДОРХЕНГЕРЫ (ДВЕ БЕСШОВНЫЕ СТОПКИ НА ФОНЕ) === */
+    /* === 2. ЕВРОФЛАЕРЫ И ДОРХЕНГЕРЫ (ДВЕ СТОПКИ НА ФОНЕ) === */
     .stacks-scene { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; padding: 20px 10px; }
     .stack-col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .stack-label { font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--cyan); }
-    .card-stack { position: relative; width: 196px; height: 356px; cursor: pointer; user-select: none; animation: stackFloat 5.4s ease-in-out infinite; }
+    .card-stack { position: relative; width: 196px; height: 356px; cursor: pointer; user-select: none; animation: stackFloat 5.5s ease-in-out infinite; }
     .stack-col:nth-child(2) .card-stack { animation-delay: -2.5s; }
-    @keyframes stackFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+    @keyframes stackFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 
     .stack-item {
       position: absolute; inset: 0; border-radius: 10px; overflow: hidden;
       background: linear-gradient(155deg, #1b2234 0%, #0d111b 100%);
-      border: 1px solid rgba(56, 189, 248, 0.28); box-shadow: 0 22px 44px rgba(0,0,0,0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.78);
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.25s;
-      display: flex; flex-direction: column; justify-content: space-between; padding: 18px; transform-origin: center 82%;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 18px; transform-origin: center 80%;
     }
     .stack-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .stack-item[data-pos="0"] { z-index: 4; transform: translate(0, 0) rotate(0deg) scale(1); border-color: rgba(56,189,248,0.58); }
-    .stack-item[data-pos="1"] { z-index: 3; transform: translate(17px, 8px) rotate(6.5deg) scale(0.95); opacity: 0.85; }
-    .stack-item[data-pos="2"] { z-index: 2; transform: translate(-16px, 14px) rotate(-6.5deg) scale(0.9); opacity: 0.64; }
-    .stack-item[data-pos="3"] { z-index: 1; transform: translate(6px, 20px) rotate(11deg) scale(0.85); opacity: 0.42; }
+    .stack-item[data-pos="0"] { z-index: 4; transform: translate(0, 0) rotate(0deg) scale(1); border-color: rgba(56,189,248,0.55); }
+    .stack-item[data-pos="1"] { z-index: 3; transform: translate(16px, 8px) rotate(6deg) scale(0.95); opacity: 0.85; }
+    .stack-item[data-pos="2"] { z-index: 2; transform: translate(-15px, 14px) rotate(-6deg) scale(0.9); opacity: 0.65; }
+    .card-stack:hover .stack-item[data-pos="0"] { transform: translateY(-6px) scale(1.02); box-shadow: 0 26px 55px rgba(56,189,248,0.2); }
+    .card-stack:hover .stack-item[data-pos="1"] { transform: translate(34px, 10px) rotate(11deg) scale(0.96); opacity: 0.92; }
+    .card-stack:hover .stack-item[data-pos="2"] { transform: translate(-34px, 12px) rotate(-11deg) scale(0.92); opacity: 0.82; }
 
-    .card-stack:hover .stack-item[data-pos="0"] { transform: translateY(-7px) scale(1.03); box-shadow: 0 26px 55px rgba(56,189,248,0.22); }
-    .card-stack:hover .stack-item[data-pos="1"] { transform: translate(36px, 10px) rotate(11.5deg) scale(0.96); opacity: 0.92; }
-    .card-stack:hover .stack-item[data-pos="2"] { transform: translate(-36px, 12px) rotate(-11.5deg) scale(0.92); opacity: 0.84; }
-
-    /* Вырез под дверную ручку для дорхенгеров */
+    /* Точный вырез под дверную ручку для дорхенгеров */
     .doorhanger-item {
       border: none;
-      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M12 0 H88 Q100 0 100 12 V22 L67.3 38 A20 20 0 1 0 70 48 L100 32 V208 Q100 220 88 220 H12 Q0 220 0 208 V12 Q0 0 12 0 Z'/%3E%3C/svg%3E");
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M12 0 H88 Q100 0 100 12 V22 L67.3 38 A20 20 0 1 0 70 48 L100 32 V208 Q100 220 88 220 H12 Q0 220 0 208 V12 Q0 0 12 0 Z'/%3E%3C/svg%3E");
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H86 Q100 0 100 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L100 46 V206 Q100 220 86 220 H14 Q0 220 0 206 V14 Q0 0 14 0 Z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H86 Q100 0 100 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L100 46 V206 Q100 220 86 220 H14 Q0 220 0 206 V14 Q0 0 14 0 Z'/%3E%3C/svg%3E");
       -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-      padding-top: 112px;
+      padding-top: 122px;
     }
     .dh-outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
     .zoom-badge {
@@ -213,7 +211,7 @@
     }
     .has-img .zoom-badge { display: flex; }
 
-    /* === 3. ЛИСТОВКИ И 3D-ЕВРОБУКЛЕТ (3 СЛОЖЕНИЯ) === */
+    /* === 3. ЛИСТОВКИ И 3D-ЕВРОБУКЛЕТ В 3 СЛОЖЕНИЯ === */
     .booklet-stage { min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
     .trifold-scene { width: 100%; max-width: 540px; height: 295px; perspective: 1400px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .trifold-wrap { display: flex; width: 100%; height: 270px; transform-style: preserve-3d; animation: bookletBreath 6s ease-in-out infinite; }
@@ -221,8 +219,9 @@
 
     .tri-panel {
       position: relative; flex: 1; height: 100%;
-      background: linear-gradient(150deg, #1b2234 0%, #0d1018 100%); border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 18px 14px; display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(150deg, #1b2234 0%, #0d1018 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28); padding: 18px 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
       background-size: 300% 100%; background-repeat: no-repeat; overflow: hidden;
     }
@@ -232,8 +231,8 @@
 
     .trifold-scene.folded .tri-panel.p-left { transform: rotateY(54deg); filter: brightness(0.84); }
     .trifold-scene.folded .tri-panel.p-right { transform: rotateY(-58deg); filter: brightness(0.76); }
-    .trifold-scene.folded:hover .tri-panel.p-left { transform: rotateY(20deg); filter: brightness(0.95); }
-    .trifold-scene.folded:hover .tri-panel.p-right { transform: rotateY(-22deg); filter: brightness(0.92); }
+    .trifold-scene.folded:hover .tri-panel.p-left { transform: rotateY(22deg); filter: brightness(0.95); }
+    .trifold-scene.folded:hover .tri-panel.p-right { transform: rotateY(-24deg); filter: brightness(0.92); }
     .trifold-scene:not(.folded) .tri-panel { transform: rotateY(0deg); filter: brightness(1); }
 
     .tri-ph { transition: opacity 0.3s; }
@@ -258,8 +257,8 @@
     .leaflet-card:nth-child(3) { transform: translateX(115px) rotate(10deg) scale(0.92); z-index: 2; }
     .leaflet-card:hover { transform: translateY(-16px) rotate(0deg) scale(1.06) !important; z-index: 10 !important; border-color: var(--cyan); box-shadow: 0 26px 56px rgba(56,189,248,0.25); }
 
-    /* === 4. ЛОГОТИПЫ + МИНИ-ВИТРИНА НА НОСИТЕЛЯХ === */
-    .logos-layout { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 36px; align-items: stretch; margin-bottom: 36px; }
+    /* === 4. ЛОГОТИПЫ + МИНИ-ГРАФА НОСИТЕЛЕЙ === */
+    .logos-layout { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 36px; align-items: stretch; margin-bottom: 34px; }
     .logo-selector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .logo-tile {
       position: relative; background: rgba(18, 21, 30, 0.85); border: 1px solid var(--line); border-radius: 14px;
@@ -278,20 +277,16 @@
       padding: 22px; display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(6px);
     }
     .carriers-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
-    .carriers-title { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; }
-    .carriers-sub { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); }
-    .carriers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; transition: opacity 0.2s; }
-    .carriers-grid.fading { opacity: 0.35; }
+    .carriers-title { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
+    .carriers-sub { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); }
+    .carriers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .carrier-card {
       position: relative; background: linear-gradient(155deg, #161c2b 0%, #0b0e16 100%);
       border: 1px solid var(--line); border-radius: 12px; height: 152px; overflow: hidden;
       display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.25s;
     }
     .carrier-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
-    .carrier-label {
-      position: absolute; bottom: 8px; left: 10px; z-index: 4; font-size: 9px; font-weight: 600;
-      letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); background: rgba(6,7,10,0.72); padding: 2px 7px; border-radius: 4px;
-    }
+    .carrier-label { position: absolute; bottom: 8px; left: 10px; z-index: 4; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); background: rgba(6,7,10,0.72); padding: 2px 7px; border-radius: 4px; }
     .carrier-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; display: none; }
     .carrier-photo.loaded { display: block; }
     .carrier-mockup { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
@@ -305,28 +300,28 @@
     .ov-tshirt { width: 36px; height: 36px; top: 43%; left: 50%; transform: translate(-50%, -50%); }
     .ov-pen { width: 22px; height: 22px; top: 48%; left: 51%; transform: translate(-50%, -50%) rotate(-32deg); }
 
-    .wide-price-box { background: rgba(14, 17, 26, 0.74); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; backdrop-filter: blur(5px); }
-    .wide-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .wide-price-box { background: rgba(14, 17, 26, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; backdrop-filter: blur(5px); }
+    .wide-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; border-top: none; }
     .wide-price-grid .price-item { flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 10px; border-left-width: 2px; padding: 14px 16px; }
     .wide-price-grid .price-item.selected { border-color: var(--cyan); }
 
-    /* === 5. ПРОЧЕЕ РАЗНОЕ («ХЛАМОВНИК» — ПЛАВАЮТ И ПЕРЕТАСКИВАЮТСЯ) === */
-    .misc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
-    .misc-stage { position: relative; width: 100%; min-height: 460px; margin-bottom: 30px; overflow: hidden; }
+    /* === 5. ПРОЧЕЕ РАЗНОЕ («ХЛАМОВНИК» — ПЕРЕТАСКИВАЕМОЕ ОБЛАКО) === */
+    .misc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+    .misc-stage { position: relative; width: 100%; min-height: 470px; margin-bottom: 30px; overflow: hidden; }
     .misc-item {
-      position: absolute; width: 188px; border-radius: 12px; overflow: hidden;
+      position: absolute; width: 186px; border-radius: 12px; overflow: hidden;
       background: linear-gradient(155deg, rgba(25, 31, 46, 0.92), rgba(11, 14, 22, 0.94));
       border: 1px solid rgba(148, 163, 184, 0.22); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78);
       cursor: grab; user-select: none; touch-action: none; z-index: 2;
       transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1), top 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease, border-color 0.25s, box-shadow 0.25s;
     }
-    .misc-item.is-dragging { transition: none; cursor: grabbing; z-index: 30 !important; border-color: var(--cyan); box-shadow: 0 28px 60px rgba(56, 189, 248, 0.28); }
-    .misc-item:hover { transform: rotate(0deg) scale(1.07) !important; z-index: 20 !important; border-color: var(--cyan); box-shadow: 0 24px 55px rgba(56, 189, 248, 0.24); }
+    .misc-item.dragging { cursor: grabbing; transition: none; z-index: 30 !important; border-color: var(--cyan); box-shadow: 0 28px 60px rgba(56, 189, 248, 0.3); }
+    .misc-item:hover { transform: rotate(0deg) scale(1.07) !important; z-index: 20; border-color: var(--cyan); box-shadow: 0 24px 55px rgba(56, 189, 248, 0.24); }
     .misc-float { animation: miscDrift var(--dur, 6s) ease-in-out infinite; animation-delay: var(--del, 0s); }
-    .misc-item.is-dragging .misc-float { animation-play-state: paused; }
+    .misc-item.dragging .misc-float { animation: none; }
     @keyframes miscDrift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
     .misc-thumb {
-      position: relative; width: 100%; height: 132px; display: flex; align-items: center; justify-content: center;
+      position: relative; width: 100%; height: 130px; display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at 14px 14px, transparent 11px, rgba(56,189,248,0.07) 12px, transparent 13px), linear-gradient(135deg, #171d2c, #0a0d15);
       background-size: 26px 26px, 100% 100%;
     }
@@ -365,9 +360,9 @@
       .arc-stage { height: 320px; }
       .stacks-scene { gap: 18px; }
       .card-stack { width: 152px; height: 280px; }
-      .doorhanger-item { padding-top: 86px; }
+      .doorhanger-item { padding-top: 94px; }
       .misc-stage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; min-height: auto; overflow: visible; }
-      .misc-item { position: relative; left: auto !important; top: auto !important; width: 100%; transform: none !important; cursor: pointer; touch-action: auto; }
+      .misc-item { position: relative; left: auto !important; top: auto !important; width: 100%; transform: none !important; cursor: pointer; }
       .signature { letter-spacing: 0.24em; font-size: 11px; }
     }
   </style>
@@ -475,31 +470,31 @@
               Полиграфия • -10 м
             </div>
             <h2>Визитки</h2>
-            <p class="sec-desc">Чистая сетка, акценты и цвета, которые не уплывут при печати. Макеты отдаю в CMYK с вылетами и шрифтами в кривых.</p>
-            <span class="prepress-note">Только дизайн и подготовка к печати (BYN)</span>
+            <p class="sec-desc">Чистая сетка, акценты и предсказуемая цветопередача. Отдаю файлы, полностью готовые к типографии: CMYK, 300 DPI, вылеты, шрифты в кривых.</p>
+            <span class="prepress-note">Только дизайн и допечатная подготовка • Прайс в BYN</span>
 
             <div class="price-list">
-              <div class="price-item" data-name="Односторонняя визитка (4+0)" data-price="40">
+              <div class="price-item" data-name="Односторонняя визитка (4+0)" data-price="35">
                 <div><div class="price-name">Односторонняя (4+0)</div><div class="price-note">2 концепции, 2 круга правок, макет под печать</div></div>
-                <div class="price-val">от 40 <span>BYN</span></div>
+                <div class="price-val">от 35 <span>BYN</span></div>
               </div>
-              <div class="price-item selected" data-name="Двусторонняя визитка (4+4)" data-price="55">
+              <div class="price-item selected" data-name="Двусторонняя визитка (4+4)" data-price="50">
                 <div><div class="price-name">Двусторонняя (4+4)</div><div class="price-note">Дизайн обеих сторон + допечатная подготовка</div></div>
-                <div class="price-val">от 55 <span>BYN</span></div>
+                <div class="price-val">от 50 <span>BYN</span></div>
               </div>
-              <div class="price-item" data-name="Адаптация визитки на сотрудника" data-price="15">
+              <div class="price-item" data-name="Адаптация визитки на сотрудника" data-price="10">
                 <div><div class="price-name">Адаптация на сотрудника</div><div class="price-note">Замена ФИО и контактов в готовом макете</div></div>
-                <div class="price-val">от 15 <span>BYN</span></div>
+                <div class="price-val">от 10 <span>BYN</span></div>
               </div>
             </div>
 
             <div class="addons-row">
               <button type="button" class="addon-chip" data-name="срочно за 24ч" data-price="20">+ Срочно 24ч (+20 BYN)</button>
-              <button type="button" class="addon-chip" data-name="слой под тиснение/УФ-лак" data-price="15">+ Тиснение / лак (+15 BYN)</button>
+              <button type="button" class="addon-chip" data-name="маска под тиснение/лак" data-price="15">+ Тиснение / лак (+15 BYN)</button>
             </div>
 
             <div class="order-bar">
-              <div><div class="order-total-label">Ориентировочно</div><div class="order-total-sum">от 55 <span>BYN</span></div></div>
+              <div><div class="order-total-label">Ориентировочно</div><div class="order-total-sum">от 50 <span>BYN</span></div></div>
               <a class="btn-strict order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Заказать макет</a>
             </div>
           </div>
@@ -519,26 +514,26 @@
               Раздатка • -20 м
             </div>
             <h2>Еврофлаеры и дорхенгеры</h2>
-            <p class="sec-desc">Форматы, которые работают на быстрый захват внимания: понятный оффер, чёткая иерархия и точный векторный контур вырубки для дорхенгеров.</p>
-            <span class="prepress-note">Только дизайн и подготовка к печати (BYN)</span>
+            <p class="sec-desc">Форматы для быстрого захвата внимания: чёткий оффер, правильные поля и точный векторный контур вырубки под дверную ручку.</p>
+            <span class="prepress-note">Только дизайн и допечатная подготовка • Прайс в BYN</span>
 
             <div class="price-list">
-              <div class="price-item" data-name="Еврофлаер 1 сторона (99×210)" data-price="50">
+              <div class="price-item" data-name="Еврофлаер 1 сторона (99×210)" data-price="55">
                 <div><div class="price-name">Еврофлаер (4+0)</div><div class="price-note">Формат 99×210 мм, 1 сторона, вылеты под обрез</div></div>
-                <div class="price-val">от 50 <span>BYN</span></div>
+                <div class="price-val">от 55 <span>BYN</span></div>
               </div>
-              <div class="price-item selected" data-name="Еврофлаер 2 стороны (99×210)" data-price="70">
-                <div><div class="price-name">Еврофлаер (4+4)</div><div class="price-note">Двусторонний макет + допечатная подготовка</div></div>
+              <div class="price-item selected" data-name="Еврофлаер 2 стороны (99×210)" data-price="75">
+                <div><div class="price-name">Еврофлаер (4+4)</div><div class="price-note">Двусторонний дизайн + подготовка к типографии</div></div>
+                <div class="price-val">от 75 <span>BYN</span></div>
+              </div>
+              <div class="price-item" data-name="Дорхенгер (2 стороны + контур вырубки)" data-price="70">
+                <div><div class="price-name">Дорхенгер (4+4)</div><div class="price-note">Дизайн обеих сторон + штамп вырубки под ручку</div></div>
                 <div class="price-val">от 70 <span>BYN</span></div>
-              </div>
-              <div class="price-item" data-name="Дорхенгер (2 стороны + контур вырубки)" data-price="65">
-                <div><div class="price-name">Дорхенгер (4+4)</div><div class="price-note">Дизайн + точный штамп вырубки под ручку</div></div>
-                <div class="price-val">от 65 <span>BYN</span></div>
               </div>
             </div>
 
             <div class="order-bar">
-              <div><div class="order-total-label">Ориентировочно</div><div class="order-total-sum">от 70 <span>BYN</span></div></div>
+              <div><div class="order-total-label">Ориентировочно</div><div class="order-total-sum">от 75 <span>BYN</span></div></div>
               <a class="btn-strict order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Заказать макет</a>
             </div>
           </div>
@@ -574,21 +569,21 @@
               <div class="stack-col">
                 <div class="card-stack" title="Нажми, чтобы перелистнуть стопку">
                   <div class="stack-item doorhanger-item" data-pos="0">
-                    <svg class="dh-outline" viewBox="0 0 100 220" preserveAspectRatio="none"><path d="M12 1 H88 Q99 1 99 12 V22 L67.3 38 A20 20 0 1 0 70 48 L99 32 V208 Q99 219 88 219 H12 Q1 219 1 208 V12 Q1 1 12 1 Z" fill="none" stroke="rgba(56,189,248,0.65)" stroke-width="1.4"/></svg>
+                    <svg class="dh-outline" viewBox="0 0 100 220" preserveAspectRatio="none"><path d="M14 1 H86 Q99 1 99 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L99 46 V206 Q99 219 86 219 H14 Q1 219 1 206 V14 Q1 1 14 1 Z" fill="none" stroke="rgba(56,189,248,0.65)" stroke-width="1.4"/></svg>
                     <div class="arc-ph-top"><span>Вырубка</span><span class="arc-ph-dot"></span></div>
                     <div class="arc-ph-title">Дорхенгер 01</div>
                     <img src="doorhanger1.jpg" alt="Дорхенгер 1" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
                     <button type="button" class="zoom-badge" onclick="event.stopPropagation(); openCardImg(this.parentElement)" aria-label="Увеличить">⤢</button>
                   </div>
                   <div class="stack-item doorhanger-item" data-pos="1">
-                    <svg class="dh-outline" viewBox="0 0 100 220" preserveAspectRatio="none"><path d="M12 1 H88 Q99 1 99 12 V22 L67.3 38 A20 20 0 1 0 70 48 L99 32 V208 Q99 219 88 219 H12 Q1 219 1 208 V12 Q1 1 12 1 Z" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/></svg>
+                    <svg class="dh-outline" viewBox="0 0 100 220" preserveAspectRatio="none"><path d="M14 1 H86 Q99 1 99 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L99 46 V206 Q99 219 86 219 H14 Q1 219 1 206 V14 Q1 1 14 1 Z" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/></svg>
                     <div class="arc-ph-top"><span>Вырубка</span><span class="arc-ph-dot"></span></div>
                     <div class="arc-ph-title">Дорхенгер 02</div>
                     <img src="doorhanger2.jpg" alt="Дорхенгер 2" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
                     <button type="button" class="zoom-badge" onclick="event.stopPropagation(); openCardImg(this.parentElement)" aria-label="Увеличить">⤢</button>
                   </div>
                   <div class="stack-item doorhanger-item" data-pos="2">
-                    <svg class="dh-outline" viewBox="0 0 100 220" preserveAspectRatio="none"><path d="M12 1 H88 Q99 1 99 12 V22 L67.3 38 A20 20 0 1 0 70 48 L99 32 V208 Q99 219 88 219 H12 Q1 219 1 208 V12 Q1 1 12 1 Z" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.4"/></svg>
+                    <svg class="dh-outline" viewBox="0 0 100 220" preserveAspectRatio="none"><path d="M14 1 H86 Q99 1 99 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L99 46 V206 Q99 219 86 219 H14 Q1 219 1 206 V14 Q1 1 14 1 Z" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1.4"/></svg>
                     <div class="arc-ph-top"><span>Вырубка</span><span class="arc-ph-dot"></span></div>
                     <div class="arc-ph-title">Дорхенгер 03</div>
                     <img src="doorhanger3.jpg" alt="Дорхенгер 3" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
@@ -659,20 +654,20 @@
               Многополоска • -30 м
             </div>
             <h2>Листовки и буклеты</h2>
-            <p class="sec-desc">Структурирую тексты, прайсы и фото так, чтобы клиенту было легко читать. Для евробуклетов точно рассчитываю ширину фальцев (97–100–100 мм) под сгиб.</p>
-            <span class="prepress-note">Только дизайн и подготовка к печати (BYN)</span>
+            <p class="sec-desc">Логичная вёрстка текстов, прайсов и иллюстраций. Для евробуклетов в 3 сложения точно рассчитываю полосы под фальцовку (97–100–100 мм), чтобы линии сгиба не резали текст.</p>
+            <span class="prepress-note">Только дизайн и допечатная подготовка • Прайс в BYN</span>
 
             <div class="price-list">
               <div class="price-item" data-name="Листовка А6 / А5" data-price="55">
-                <div><div class="price-name">Листовка А6 / А5</div><div class="price-note">Односторонняя от 55 BYN, двусторонняя от 75 BYN</div></div>
+                <div><div class="price-name">Листовка А6 / А5</div><div class="price-note">1 сторона от 55 BYN, 2 стороны от 75 BYN</div></div>
                 <div class="price-val">от 55 <span>BYN</span></div>
               </div>
               <div class="price-item" data-name="Листовка А4" data-price="75">
-                <div><div class="price-name">Листовка А4</div><div class="price-note">Информационный лист, афиша или прайс</div></div>
+                <div><div class="price-name">Листовка А4</div><div class="price-note">Рекламный лист, афиша или прайс-лист (4+0 / 4+4)</div></div>
                 <div class="price-val">от 75 <span>BYN</span></div>
               </div>
               <div class="price-item selected" data-name="Евробуклет А4 в 3 сложения (2 фальца, 6 полос)" data-price="120">
-                <div><div class="price-name">Евробуклет (3 сложения)</div><div class="price-note">А4, 2 фальца, 6 полос + разметка биговки</div></div>
+                <div><div class="price-name">Евробуклет (3 сложения)</div><div class="price-note">А4, 2 фальца, 6 полос + разметка под биговку</div></div>
                 <div class="price-val">от 120 <span>BYN</span></div>
               </div>
             </div>
@@ -688,7 +683,7 @@
 
     <div class="wave-divider" aria-hidden="true"><svg viewBox="0 0 240 22" fill="none"><path d="M2 11 Q 32 2, 62 11 T 122 11 T 182 11 T 238 11" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/></svg></div>
 
-    <!-- === 4. ЛОГОТИПЫ + ПОКАЗ НА НОСИТЕЛЯХ === -->
+    <!-- === 4. ЛОГОТИПЫ + ПРИМЕРКА НА НОСИТЕЛЯХ === -->
     <section class="reveal" id="logos">
       <div class="container">
         <div class="section-eyebrow">
@@ -696,7 +691,7 @@
           Айдентика • -40 м
         </div>
         <h2>Логотипы</h2>
-        <p class="sec-desc">Нажмите на любой логотип слева — справа сразу откроется мини-витрина того, как знак работает на реальных носителях.</p>
+        <p class="sec-desc">Кликните на любой логотип слева — в мини-витрине справа сразу покажется, как знак работает на кружке, стикере, футболке и ручке.</p>
 
         <div class="logos-layout">
           <div class="logo-selector-grid" id="logoSelector"></div>
@@ -704,11 +699,10 @@
           <div class="carriers-panel">
             <div class="carriers-head">
               <div class="carriers-title" id="activeLogoName">Логотип 01</div>
-              <div class="carriers-sub">Визуализация на носителях</div>
+              <div class="carriers-sub">Примерка на носителях</div>
             </div>
 
-            <div class="carriers-grid" id="carriersGrid">
-              <!-- Кружка -->
+            <div class="carriers-grid">
               <div class="carrier-card" data-carrier="mug" onclick="openCarrierImg(this)">
                 <img class="carrier-photo" alt="На кружке">
                 <div class="carrier-mockup">
@@ -722,7 +716,6 @@
                 <span class="carrier-label">Кружка</span>
               </div>
 
-              <!-- Стикер -->
               <div class="carrier-card" data-carrier="sticker" onclick="openCarrierImg(this)">
                 <img class="carrier-photo" alt="На стикере">
                 <div class="carrier-mockup">
@@ -736,9 +729,515 @@
                 <span class="carrier-label">Стикер</span>
               </div>
 
-              <!-- Футболка -->
               <div class="carrier-card" data-carrier="tshirt" onclick="openCarrierImg(this)">
                 <img class="carrier-photo" alt="На футболке">
                 <div class="carrier-mockup">
                   <svg class="base-obj" viewBox="0 0 160 120" fill="none">
-                    <path d="M56 18 L
+                    <path d="M56 18 L34 26 L22 48 L38 56 L46 44 V104 H114 V44 L122 56 L138 48 L126 26 L104 18 Q80 30 56 18 Z" fill="#101522" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="carrier-logo-overlay ov-tshirt"></div>
+                </div>
+                <span class="carrier-label">Футболка</span>
+              </div>
+
+              <div class="carrier-card" data-carrier="pen" onclick="openCarrierImg(this)">
+                <img class="carrier-photo" alt="На ручке">
+                <div class="carrier-mockup">
+                  <svg class="base-obj" viewBox="0 0 160 120" fill="none">
+                    <g transform="rotate(-32 80 60)">
+                      <rect x="26" y="49" width="96" height="22" rx="10" fill="#101522" stroke="#38bdf8" stroke-width="2"/>
+                      <path d="M122 52 L144 60 L122 68 Z" fill="#1b2640" stroke="#38bdf8" stroke-width="1.6"/>
+                      <path d="M36 49 V43 H74" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+                      <line x1="112" y1="49" x2="112" y2="71" stroke="#38bdf8" stroke-width="1.5"/>
+                    </g>
+                  </svg>
+                  <div class="carrier-logo-overlay ov-pen"></div>
+                </div>
+                <span class="carrier-label">Ручка</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wide-price-box price-scope">
+          <span class="prepress-note">Разработка логотипа и подготовка векторных файлов под печать и веб • Прайс в BYN</span>
+          <div class="price-list wide-price-grid">
+            <div class="price-item" data-name="Логотип — Старт (или отрисовка в вектор)" data-price="180">
+              <div><div class="price-name">Базовый</div><div class="price-note">2 концепции, 2 круга правок, исходники (CDR/AI/SVG/PNG). Отрисовка эскиза в вектор — от 50 BYN</div></div>
+              <div class="price-val">от 180 <span>BYN</span></div>
+            </div>
+            <div class="price-item selected" data-name="Логотип — Оптима + носители" data-price="320">
+              <div><div class="price-name">Оптима + носители</div><div class="price-note">3 концепции, ч/б и инверсные версии, примерка на сувенирке и мерче</div></div>
+              <div class="price-val">от 320 <span>BYN</span></div>
+            </div>
+            <div class="price-item" data-name="Логотип + мини-логобук" data-price="550">
+              <div><div class="price-name">Логобук / гайдлайн</div><div class="price-note">Знак, палитра CMYK/RGB/Pantone, шрифты, охранное поле и правила нанесения</div></div>
+              <div class="price-val">от 550 <span>BYN</span></div>
+            </div>
+          </div>
+          <div class="order-bar">
+            <div><div class="order-total-label">Ориентировочно</div><div class="order-total-sum">от 320 <span>BYN</span></div></div>
+            <a class="btn-strict order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Заказать логотип</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-divider" aria-hidden="true"><svg viewBox="0 0 240 22" fill="none"><path d="M2 11 Q 32 2, 62 11 T 122 11 T 182 11 T 238 11" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+
+    <!-- === 5. ПРОЧЕЕ РАЗНОЕ («ХЛАМОВНИК» — ПЕРЕТАСКИВАЕМОЕ ОБЛАКО) === -->
+    <section class="reveal" id="misc">
+      <div class="container">
+        <div class="misc-head">
+          <div>
+            <div class="section-eyebrow">
+              <svg class="fish-mini" viewBox="0 0 24 14" fill="none"><path d="M6 7 C10 2, 17 2, 22 7 C17 12, 10 12, 6 7 Z M6 7 L1 3 L2.5 7 L1 11 Z" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              Со дна морского • -50 м
+            </div>
+            <h2>Прочее разное</h2>
+            <p class="sec-desc" style="margin-bottom:0; max-width:580px;">Календарики, открытки, сертификаты, стикерпаки и нестандартные штучные заказы. Карточки можно перетаскивать мышкой прямо по фону.</p>
+          </div>
+          <button type="button" class="mini-btn" onclick="scatterMisc()">↻ Перемешать поток</button>
+        </div>
+
+        <div class="misc-stage" id="miscStage">
+          <div class="misc-item" style="--dur:5.8s; --del:0s;">
+            <div class="misc-float">
+              <div class="misc-thumb"><span class="misc-ph">70×100</span><img src="misc1.jpg" alt="Карманный календарь" onerror="this.remove()"></div>
+              <div class="misc-body"><div class="misc-cat">Календарик</div><div class="misc-title">Карманный 2027</div></div>
+            </div>
+          </div>
+          <div class="misc-item" style="--dur:6.5s; --del:-1.4s;">
+            <div class="misc-float">
+              <div class="misc-thumb"><span class="misc-ph">Открытка</span><img src="misc2.jpg" alt="Открытка" onerror="this.remove()"></div>
+              <div class="misc-body"><div class="misc-cat">Праздник</div><div class="misc-title">Открытка 4+4</div></div>
+            </div>
+          </div>
+          <div class="misc-item" style="--dur:5.2s; --del:-2.8s;">
+            <div class="misc-float">
+              <div class="misc-thumb"><span class="misc-ph">Сертификат</span><img src="misc3.jpg" alt="Подарочный сертификат" onerror="this.remove()"></div>
+              <div class="misc-body"><div class="misc-cat">Подарок</div><div class="misc-title">Сертификат</div></div>
+            </div>
+          </div>
+          <div class="misc-item" style="--dur:6.9s; --del:-0.8s;">
+            <div class="misc-float">
+              <div class="misc-thumb"><span class="misc-ph">Домик</span><img src="misc4.jpg" alt="Календарь-домик" onerror="this.remove()"></div>
+              <div class="misc-body"><div class="misc-cat">Настольный</div><div class="misc-title">Календарь-домик</div></div>
+            </div>
+          </div>
+          <div class="misc-item" style="--dur:5.6s; --del:-3.1s;">
+            <div class="misc-float">
+              <div class="misc-thumb"><span class="misc-ph">Стикеры</span><img src="misc5.jpg" alt="Стикерпак" onerror="this.remove()"></div>
+              <div class="misc-body"><div class="misc-cat">Контур реза</div><div class="misc-title">Стикерпак</div></div>
+            </div>
+          </div>
+          <div class="misc-item" style="--dur:6.2s; --del:-1.9s;">
+            <div class="misc-float">
+              <div class="misc-thumb"><span class="misc-ph">Приглашение</span><img src="misc6.jpg" alt="Приглашение" onerror="this.remove()"></div>
+              <div class="misc-body"><div class="misc-cat">Событие</div><div class="misc-title">Приглашение</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wide-price-box price-scope">
+          <span class="prepress-note">Только дизайн и допечатная подготовка • Прайс в BYN</span>
+          <div class="price-list wide-price-grid">
+            <div class="price-item selected" data-name="Календарик / открытка / стикер" data-price="40">
+              <div><div class="price-name">Календарик / открытка</div><div class="price-note">Карманный календарь, открытка или наклейка с контуром плоттерной резки</div></div>
+              <div class="price-val">от 40 <span>BYN</span></div>
+            </div>
+            <div class="price-item" data-name="Подарочный сертификат / приглашение" data-price="60">
+              <div><div class="price-name">Сертификат / приглашение</div><div class="price-note">Двусторонний макет + техническая подготовка к печати</div></div>
+              <div class="price-val">от 60 <span>BYN</span></div>
+            </div>
+            <div class="price-item" data-name="Календарь-домик или квартальный" data-price="85">
+              <div><div class="price-name">Календарь-домик / кварт.</div><div class="price-note">Шапка, рекламные поля, календарная сетка и раскладка под сборку</div></div>
+              <div class="price-val">от 85 <span>BYN</span></div>
+            </div>
+          </div>
+          <div class="order-bar">
+            <div><div class="order-total-label">Ориентировочно</div><div class="order-total-sum">от 40 <span>BYN</span></div></div>
+            <a class="btn-strict order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Обсудить задачу</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === КОНТАКТЫ === -->
+    <footer class="contacts reveal" id="contacts">
+      <div class="container">
+        <div class="section-eyebrow">
+          <svg class="fish-mini" viewBox="0 0 24 14" fill="none"><path d="M6 7 C10 2, 17 2, 22 7 C17 12, 10 12, 6 7 Z M6 7 L1 3 L2.5 7 L1 11 Z" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          На связи • -60 м
+        </div>
+        <h2>Поймаем идею</h2>
+        <p class="contacts-sub">Напишите задачу, формат и сроки — рассчитаю точную стоимость дизайна и подготовлю макет к типографии.</p>
+        <div class="links">
+          <a class="link-pill" href="https://t.me/ТВОЙ_НИК" target="_blank">Telegram</a>
+          <a class="link-pill" href="mailto:твой@email.com">Email</a>
+          <a class="link-pill" href="https://behance.net/ТВОЙ_НИК" target="_blank">Behance</a>
+        </div>
+        <div class="signature"><span class="sig-dot"></span><span>ИМЯ ФАМИЛИЯ</span><span class="sig-dot"></span></div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" src="" alt=""></div>
+
+  <script>
+    const TELEGRAM_USER = "ТВОЙ_НИК"; // Укажи свой логин в Telegram без @
+
+    // === 1. ВЫПЛЫВАЮЩАЯ РЫБКА В ШАПКЕ ===
+    (function initHeroFish() {
+      const fish = document.getElementById('heroFish');
+      if (!fish) return;
+      setTimeout(() => fish.classList.add('emerged'), 350);
+      let isDiving = false;
+      fish.addEventListener('click', e => {
+        e.stopPropagation();
+        if (isDiving) return;
+        isDiving = true;
+        fish.classList.remove('emerged'); fish.classList.add('diving');
+        setTimeout(() => { fish.classList.remove('diving'); fish.classList.add('emerged'); isDiving = false; }, 900);
+      });
+    })();
+
+    // === 2. ПОЛУПРОЗРАЧНЫЕ РЫБКИ + УДИЛЬЩИК НА ФОНЕ ===
+    const canvas = document.getElementById('abyssCanvas');
+    const ctx = canvas.getContext('2d');
+    const mouse = { x: -999, y: -999, gx: window.innerWidth / 2, gy: window.innerHeight / 2, active: false, lastMove: 0 };
+    const ripples = [];
+    let bubbles = [], shoal = [];
+    const angler = { x: -140, y: window.innerHeight * 0.65, vx: 0, vy: 0, angle: 0, flip: 1, alpha: 0, spookUntil: 0 };
+
+    function initOcean() {
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      bubbles = Array.from({ length: 24 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2 + 0.7, vy: -Math.random() * 0.35 - 0.08 }));
+      shoal = Array.from({ length: 12 }, (_, i) => {
+        const ang = Math.random() * Math.PI * 2, spd = 0.45 + Math.random() * 0.55;
+        return { x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, angle: ang, size: 0.65 + Math.random() * 0.75, phase: Math.random() * Math.PI * 2, orbitOffset: (i % 2 === 0 ? 1 : -1) * (0.4 + Math.random() * 0.5), alpha: 0.09 + Math.random() * 0.13 };
+      });
+    }
+    initOcean();
+    window.addEventListener('resize', initOcean);
+
+    const glowEl = document.getElementById('cursorGlow');
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; mouse.lastMove = performance.now(); }, { passive: true });
+    window.addEventListener('mouseleave', () => { mouse.active = false; });
+    window.addEventListener('click', e => {
+      ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 135, alpha: 0.5 }, { x: e.clientX, y: e.clientY, r: 2, maxR: 82, alpha: 0.3 });
+      shoal.forEach(f => { const dx = f.x - e.clientX, dy = f.y - e.clientY, d = Math.hypot(dx, dy); if (d < 220 && d > 1) { f.vx += (dx / d) * 2.4; f.vy += (dy / d) * 2.4; } });
+      const adx = angler.x - e.clientX, ady = angler.y - e.clientY, ad = Math.hypot(adx, ady) || 1;
+      angler.vx += (adx / ad) * 3.2; angler.vy += (ady / ad) * 3.2; angler.spookUntil = performance.now() + 2400;
+    });
+
+    function drawGhostFish(f, time) {
+      const wag = Math.sin(time * 0.008 + f.phase) * 4.2;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.angle); ctx.scale(f.size, f.size);
+      ctx.beginPath(); ctx.moveTo(18, 0); ctx.quadraticCurveTo(6, -9, -12, -2); ctx.lineTo(-24, -8 + wag); ctx.quadraticCurveTo(-18, wag * 0.4, -24, 8 + wag); ctx.lineTo(-12, 2); ctx.quadraticCurveTo(6, 9, 18, 0); ctx.closePath();
+      ctx.fillStyle = `rgba(37, 99, 235, ${(f.alpha * 0.55).toFixed(3)})`; ctx.fill();
+      ctx.strokeStyle = `rgba(56, 189, 248, ${(f.alpha * 1.35).toFixed(3)})`; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(10, -1.5, 1.1, 0, Math.PI * 2); ctx.fillStyle = `rgba(125, 211, 252, ${(f.alpha * 1.8).toFixed(3)})`; ctx.fill();
+      ctx.restore();
+    }
+
+    function drawAnglerFish(time) {
+      if (angler.alpha < 0.01) return;
+      const wag = Math.sin(time * 0.0045) * 6, sway = Math.sin(time * 0.0035) * 4, pulse = 0.78 + Math.sin(time * 0.006) * 0.22, a = angler.alpha;
+      ctx.save(); ctx.translate(angler.x, angler.y); ctx.rotate(angler.angle); ctx.scale(1.08, 1.08 * angler.flip);
+      ctx.beginPath(); ctx.moveTo(-36, -3); ctx.quadraticCurveTo(-50, -14 + wag * 0.6, -60, -16 + wag); ctx.quadraticCurveTo(-50, wag * 0.3, -60, 15 + wag); ctx.quadraticCurveTo(-50, 13 + wag * 0.6, -36, 4); ctx.closePath();
+      ctx.fillStyle = `rgba(12, 16, 28, ${(a * 0.65).toFixed(3)})`; ctx.fill(); ctx.strokeStyle = `rgba(56, 189, 248, ${(a * 0.55).toFixed(3)})`; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-10, -23); ctx.quadraticCurveTo(-22, -35, -30, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(28, -5); ctx.bezierCurveTo(22, -26, -8, -32, -36, -4); ctx.lineTo(-36, 5); ctx.bezierCurveTo(-14, 28, 14, 29, 34, 10); ctx.quadraticCurveTo(24, 10, 16, 4); ctx.quadraticCurveTo(23, -1, 28, -5); ctx.closePath();
+      ctx.fillStyle = `rgba(10, 14, 24, ${(a * 0.78).toFixed(3)})`; ctx.fill(); ctx.strokeStyle = `rgba(56, 189, 248, ${(a * 0.72).toFixed(3)})`; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(31, 9); ctx.lineTo(29, 2); ctx.moveTo(26, 9); ctx.lineTo(25, 3); ctx.moveTo(21, 7); ctx.lineTo(21, 3); ctx.moveTo(26, -3); ctx.lineTo(25, 2); ctx.moveTo(21, -1); ctx.lineTo(20, 3);
+      ctx.strokeStyle = `rgba(186, 230, 253, ${(a * 0.85).toFixed(3)})`; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(15, -9, 2.6, 0, Math.PI * 2); ctx.fillStyle = `rgba(125, 211, 252, ${(a * 0.95).toFixed(3)})`; ctx.fill();
+      const lx = 50 + sway * 0.4, ly = -16 + sway;
+      ctx.beginPath(); ctx.moveTo(14, -20); ctx.bezierCurveTo(26, -46, 46, -40, lx, ly); ctx.strokeStyle = `rgba(56, 189, 248, ${(a * 0.8).toFixed(3)})`; ctx.lineWidth = 1.4; ctx.stroke();
+      const halo = ctx.createRadialGradient(lx, ly, 1, lx, ly, 26);
+      halo.addColorStop(0, `rgba(186, 230, 253, ${(a * 0.9 * pulse).toFixed(3)})`); halo.addColorStop(0.35, `rgba(56, 189, 248, ${(a * 0.45 * pulse).toFixed(3)})`); halo.addColorStop(1, 'rgba(37, 99, 235, 0)');
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(lx, ly, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(lx, ly, 3.2, 0, Math.PI * 2); ctx.fillStyle = `rgba(240, 249, 255, ${(a * pulse).toFixed(3)})`; ctx.fill();
+      ctx.restore();
+    }
+
+    function renderOcean(time) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      mouse.gx += (mouse.x - mouse.gx) * 0.1; mouse.gy += (mouse.y - mouse.gy) * 0.1;
+      if (glowEl && mouse.active) { glowEl.style.left = mouse.gx + 'px'; glowEl.style.top = mouse.gy + 'px'; }
+      bubbles.forEach(b => { b.y += b.vy; if (b.y < -8) { b.y = canvas.height + 8; b.x = Math.random() * canvas.width; } ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)'; ctx.lineWidth = 0.8; ctx.stroke(); });
+
+      const isSpooked = time < angler.spookUntil, isCursorAlive = mouse.active && (time - mouse.lastMove < 7000);
+      angler.alpha += (((isCursorAlive && !isSpooked) ? 0.56 : 0) - angler.alpha) * (isSpooked ? 0.08 : 0.025);
+      if (isCursorAlive && !isSpooked) {
+        if (angler.alpha < 0.03) { const a = Math.random() * Math.PI * 2; angler.x = mouse.x + Math.cos(a) * 290; angler.y = mouse.y + Math.sin(a) * 290; }
+        const dx = mouse.x - angler.x, dy = mouse.y - angler.y, dist = Math.hypot(dx, dy) || 1;
+        if (dist > 145) { angler.vx += (dx / dist) * 0.055; angler.vy += (dy / dist) * 0.055; }
+        else if (dist < 105) { angler.vx -= (dx / dist) * 0.04; angler.vy -= (dy / dist) * 0.04; }
+        else { angler.vx += (-dy / dist) * 0.018; angler.vy += (dx / dist) * 0.018; }
+        let diff = Math.atan2(dy, dx) - angler.angle; while (diff > Math.PI) diff -= Math.PI * 2; while (diff < -Math.PI) diff += Math.PI * 2; angler.angle += diff * 0.045;
+      }
+      angler.vx *= 0.96; angler.vy *= 0.96;
+      const aSpd = Math.hypot(angler.vx, angler.vy); if (aSpd > 2.4) { angler.vx = (angler.vx / aSpd) * 2.4; angler.vy = (angler.vy / aSpd) * 2.4; }
+      angler.x += angler.vx; angler.y += angler.vy; angler.flip += ((Math.cos(angler.angle) >= 0 ? 1 : -1) - angler.flip) * 0.1;
+      drawAnglerFish(time);
+
+      shoal.forEach(f => {
+        if (mouse.active) {
+          const dx = mouse.x - f.x, dy = mouse.y - f.y, dist = Math.hypot(dx, dy);
+          if (dist < 340 && dist > 68) { const a = Math.atan2(dy, dx) + f.orbitOffset * 0.35; f.vx += Math.cos(a) * 0.045; f.vy += Math.sin(a) * 0.045; f.alpha = Math.min(0.32, f.alpha + 0.004); }
+          else if (dist <= 68 && dist > 1) { f.vx -= (dx / dist) * 0.09; f.vy -= (dy / dist) * 0.09; }
+          else { f.alpha = Math.max(0.11, f.alpha - 0.002); }
+        }
+        if (angler.alpha > 0.15) { const adx = f.x - angler.x, ady = f.y - angler.y, ad = Math.hypot(adx, ady); if (ad < 105 && ad > 1) { f.vx += (adx / ad) * 0.14; f.vy += (ady / ad) * 0.14; } }
+        const spd = Math.hypot(f.vx, f.vy); if (spd > 2.2) { f.vx = (f.vx / spd) * 2.2; f.vy = (f.vy / spd) * 2.2; } if (spd < 0.45) { f.vx *= 1.02; f.vy *= 1.02; }
+        f.x += f.vx; f.y += f.vy;
+        let diff = Math.atan2(f.vy, f.vx) - f.angle; while (diff > Math.PI) diff -= Math.PI * 2; while (diff < -Math.PI) diff += Math.PI * 2; f.angle += diff * 0.1;
+        const pad = 40; if (f.x < -pad) f.x = canvas.width + pad; if (f.x > canvas.width + pad) f.x = -pad; if (f.y < -pad) f.y = canvas.height + pad; if (f.y > canvas.height + pad) f.y = -pad;
+        drawGhostFish(f, time);
+      });
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i]; rp.r += (rp.maxR - rp.r) * 0.055 + 0.6; rp.alpha *= 0.955;
+        if (rp.alpha < 0.015) { ripples.splice(i, 1); continue; }
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha.toFixed(3)})`; ctx.lineWidth = 1.2; ctx.stroke();
+      }
+      requestAnimationFrame(renderOcean);
+    }
+    requestAnimationFrame(renderOcean);
+
+    const heroFrame = document.getElementById('heroFrame');
+    heroFrame.addEventListener('mousemove', e => {
+      const r = heroFrame.getBoundingClientRect();
+      heroFrame.style.transform = `rotateX(${(-((e.clientY - r.top) / r.height - 0.5) * 3.8).toFixed(2)}deg) rotateY(${(((e.clientX - r.left) / r.width - 0.5) * 3.8).toFixed(2)}deg)`;
+    });
+    heroFrame.addEventListener('mouseleave', () => { heroFrame.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+
+    function openCardImg(el) {
+      const img = el.querySelector('img');
+      if (img && img.naturalWidth > 0) {
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').classList.add('open');
+      }
+    }
+
+    // === 3. ДУГА ВИЗИТОК ===
+    let isDraggingArc = false, dragDist = 0;
+    (function initArcCarousel() {
+      const stage = document.getElementById('arcStage');
+      if (!stage) return;
+      const originals = Array.from(stage.querySelectorAll('.arc-card'));
+      while (stage.children.length < 8 && originals.length > 0) originals.forEach(c => { if (stage.children.length < 8) stage.appendChild(c.cloneNode(true)); });
+      const cards = Array.from(stage.querySelectorAll('.arc-card')), count = cards.length;
+      let angleOffset = 0, velocity = 0, isPaused = false, lastX = 0;
+
+      cards.forEach(card => card.addEventListener('click', () => { if (dragDist < 8) openCardImg(card); }));
+      stage.addEventListener('mouseenter', () => { isPaused = true; });
+      stage.addEventListener('mouseleave', () => { isPaused = false; });
+      stage.addEventListener('pointerdown', e => { isDraggingArc = true; dragDist = 0; lastX = e.clientX; velocity = 0; stage.classList.add('dragging'); stage.setPointerCapture(e.pointerId); });
+      stage.addEventListener('pointermove', e => { if (!isDraggingArc) return; const dx = e.clientX - lastX; lastX = e.clientX; dragDist += Math.abs(dx); angleOffset += dx * 0.24; velocity = dx * 0.24; });
+      const stopDrag = () => { isDraggingArc = false; stage.classList.remove('dragging'); };
+      stage.addEventListener('pointerup', stopDrag); stage.addEventListener('pointercancel', stopDrag);
+      window.nudgeArc = dir => { velocity += dir * 3.8; };
+
+      function animate() {
+        if (!isDraggingArc) { if (Math.abs(velocity) > 0.04) { angleOffset += velocity; velocity *= 0.93; } else if (!isPaused) angleOffset += 0.1; }
+        const w = stage.clientWidth, isSmall = w < 440, cardW = isSmall ? 184 : 238, cardH = isSmall ? 104 : 134, radius = isSmall ? 245 : 345, cx = w / 2, topY = isSmall ? 92 : 115;
+        cards.forEach((card, i) => {
+          card.style.width = cardW + 'px'; card.style.height = cardH + 'px';
+          let deg = (((i * (360 / count) + angleOffset) % 360) + 360) % 360; if (deg > 180) deg -= 360;
+          const rad = deg * Math.PI / 180, cosA = Math.cos(rad), sinA = Math.sin(rad);
+          const x = cx + radius * sinA - cardW / 2, y = topY + radius * (1 - cosA) - cardH / 2;
+          const opacity = Math.max(0, Math.min(1, (cosA - 0.1) / 0.55)), scale = 0.85 + 0.18 * Math.max(0, cosA);
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(deg * 0.82).toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+          card.style.opacity = opacity.toFixed(3); card.style.zIndex = Math.round((cosA + 1) * 50); card.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
+        });
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })();
+
+    // === 4. ПЕРЕЛИСТЫВАНИЕ СТОПОК (ЕВРОФЛАЕРЫ И ДОРХЕНГЕРЫ) ===
+    document.querySelectorAll('.card-stack').forEach(stack => {
+      stack.addEventListener('click', () => {
+        const items = Array.from(stack.querySelectorAll('.stack-item')), n = items.length;
+        items.forEach(item => { item.dataset.pos = (Number(item.dataset.pos) - 1 + n) % n; });
+      });
+    });
+
+    // === 5. 3D-ЕВРОБУКЛЕТ И ЛИСТОВКИ ===
+    const bookletFiles = ['buklet1.jpg', 'buklet2.jpg', 'buklet3.jpg'];
+    let curBooklet = 0;
+
+    function loadBookletSpread(idx) {
+      const wrap = document.getElementById('trifoldWrap'), panels = wrap.querySelectorAll('.tri-panel');
+      const testImg = new Image();
+      testImg.onload = () => { panels.forEach(p => { p.style.backgroundImage = `url('${bookletFiles[idx]}')`; }); wrap.classList.add('img-loaded'); };
+      testImg.onerror = () => {
+        panels.forEach(p => { p.style.backgroundImage = ''; }); wrap.classList.remove('img-loaded');
+        wrap.querySelector('.p-left .tri-heading').textContent = `Буклет 0${idx + 1} • Левая`;
+        wrap.querySelector('.p-mid .tri-heading').textContent = `Буклет 0${idx + 1} • Центр`;
+        wrap.querySelector('.p-right .tri-heading').textContent = `Буклет 0${idx + 1} • Обложка`;
+      };
+      testImg.src = bookletFiles[idx];
+    }
+    loadBookletSpread(0);
+
+    window.toggleFold = function() {
+      const folded = document.getElementById('trifoldScene').classList.toggle('folded');
+      document.getElementById('foldToggleBtn').textContent = folded ? 'Развернуть' : 'Сложить (3D)';
+    };
+    document.getElementById('trifoldScene').addEventListener('click', toggleFold);
+    window.cycleBooklet = () => { curBooklet = (curBooklet + 1) % bookletFiles.length; loadBookletSpread(curBooklet); };
+    window.switchPrintView = mode => {
+      const isBooklet = mode === 'booklet';
+      document.getElementById('trifoldScene').classList.toggle('hidden', !isBooklet);
+      document.getElementById('leafletsFan').classList.toggle('active', !isBooklet);
+      document.getElementById('tabBooklet').classList.toggle('active', isBooklet);
+      document.getElementById('tabLeaflet').classList.toggle('active', !isBooklet);
+      document.getElementById('foldToggleBtn').style.display = isBooklet ? '' : 'none';
+      document.getElementById('nextBookletBtn').style.display = isBooklet ? '' : 'none';
+    };
+
+    // === 6. ЛОГОТИПЫ И АВТО-ПРИМЕРКА НА НОСИТЕЛИ ===
+    const LOGOS_DATA = [
+      { id: 'logo1', name: 'NORDIC COFFEE', sub: 'Кофейня • Минимализм', file: 'logo1.png',
+        svg: `<svg viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,20 56,44 32,58 8,44 8,20" stroke="#38bdf8" stroke-width="2.6"/><circle cx="32" cy="32" r="10" stroke="#f1f5f9" stroke-width="2.4"/><line x1="32" y1="6" x2="32" y2="22" stroke="#38bdf8" stroke-width="2"/></svg>` },
+      { id: 'logo2', name: 'DEEP WAVE', sub: 'Студия • Знак', file: 'logo2.png',
+        svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" stroke="#38bdf8" stroke-width="2.5"/><path d="M14 34 Q23 20 32 34 T50 34" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/><path d="M18 44 Q25 34 32 44 T46 44" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>` },
+      { id: 'logo3', name: 'AURA JEWELRY', sub: 'Украшения • Монограмма', file: 'logo3.png',
+        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 8 L54 32 L32 56 L10 32 Z" stroke="#38bdf8" stroke-width="2.4"/><path d="M22 40 L32 18 L42 40 M26 33 H38" stroke="#f1f5f9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      { id: 'logo4', name: 'KINETIC AUTO', sub: 'Сервис • Геометрия', file: 'logo4.png',
+        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M12 44 L28 16 H40 L24 44 Z" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.2"/><path d="M28 48 L44 20 H54 L38 48 Z" stroke="#f1f5f9" stroke-width="2.2"/></svg>` }
+    ];
+
+    const logoSelector = document.getElementById('logoSelector');
+    const carrierKeys = ['mug', 'sticker', 'tshirt', 'pen'];
+
+    function selectLogo(idx) {
+      const item = LOGOS_DATA[idx];
+      document.querySelectorAll('.logo-tile').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.getElementById('activeLogoName').textContent = `${item.name} — ${item.sub}`;
+
+      const logoImgTest = new Image();
+      const applyOverlay = useImg => document.querySelectorAll('.carrier-logo-overlay').forEach(ov => { ov.innerHTML = useImg ? `<img src="${item.file}" alt="${item.name}">` : item.svg; });
+      logoImgTest.onload = () => applyOverlay(true);
+      logoImgTest.onerror = () => applyOverlay(false);
+      logoImgTest.src = item.file;
+
+      carrierKeys.forEach(key => {
+        const card = document.querySelector(`.carrier-card[data-carrier="${key}"]`), photo = card.querySelector('.carrier-photo');
+        photo.classList.remove('loaded'); photo.removeAttribute('src');
+        const mockTest = new Image(), url = `${item.id}-${key}.jpg`;
+        mockTest.onload = () => { photo.src = url; photo.classList.add('loaded'); };
+        mockTest.src = url;
+      });
+    }
+
+    LOGOS_DATA.forEach((item, idx) => {
+      const tile = document.createElement('div');
+      tile.className = 'logo-tile';
+      tile.innerHTML = `<div class="logo-tile-mark">${item.svg}</div><div class="logo-tile-name">${item.name}</div><div class="logo-tile-sub">${item.sub}</div>`;
+      const imgCheck = new Image();
+      imgCheck.onload = () => { tile.querySelector('.logo-tile-mark').innerHTML = `<img src="${item.file}" alt="${item.name}">`; };
+      imgCheck.src = item.file;
+      tile.addEventListener('click', () => selectLogo(idx));
+      logoSelector.appendChild(tile);
+    });
+    selectLogo(0);
+
+    window.openCarrierImg = card => {
+      const photo = card.querySelector('.carrier-photo');
+      if (photo && photo.classList.contains('loaded')) { document.getElementById('lightbox-img').src = photo.src; document.getElementById('lightbox').classList.add('open'); }
+    };
+
+    // === 7. ПРОЧЕЕ РАЗНОЕ: СВОБОДНАЯ РАСКЛАДКА + ПЕРЕТАСКИВАНИЕ КАРТОЧЕК ===
+    const miscSlots = [{ l: 3, t: 10, r: -5 }, { l: 27, t: 3, r: 4 }, { l: 53, t: 11, r: -3 }, { l: 76, t: 4, r: 6 }, { l: 15, t: 50, r: 5 }, { l: 43, t: 52, r: -5 }, { l: 69, t: 49, r: 3 }];
+    let topMiscZ = 5;
+
+    function placeMisc(randomize) {
+      const items = Array.from(document.querySelectorAll('#miscStage .misc-item')), slots = [...miscSlots];
+      if (randomize) slots.sort(() => Math.random() - 0.5);
+      items.forEach((el, i) => {
+        const s = slots[i % slots.length];
+        const jx = randomize ? (Math.random() * 5 - 2.5) : 0, jy = randomize ? (Math.random() * 6 - 3) : 0, jr = randomize ? (Math.random() * 14 - 7) : s.r;
+        el.style.left = Math.max(1, Math.min(78, s.l + jx)) + '%';
+        el.style.top = Math.max(2, Math.min(54, s.t + jy)) + '%';
+        el.style.transform = `rotate(${jr.toFixed(1)}deg)`;
+      });
+    }
+    placeMisc(false);
+    window.scatterMisc = () => placeMisc(true);
+
+    // Перетаскивание карточек «хламовника» на десктопе + клик для увеличения
+    document.querySelectorAll('#miscStage .misc-item').forEach(el => {
+      const stage = document.getElementById('miscStage');
+      let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0, moved = 0;
+
+      el.addEventListener('pointerdown', e => {
+        if (window.innerWidth <= 960) return;
+        dragging = true; moved = 0;
+        const sr = stage.getBoundingClientRect(), er = el.getBoundingClientRect();
+        startX = e.clientX; startY = e.clientY;
+        origLeft = er.left - sr.left; origTop = er.top - sr.top;
+        el.classList.add('dragging'); el.style.zIndex = ++topMiscZ;
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        moved = Math.hypot(dx, dy);
+        const sr = stage.getBoundingClientRect();
+        const nx = Math.max(0, Math.min(sr.width - el.offsetWidth, origLeft + dx));
+        const ny = Math.max(0, Math.min(sr.height - el.offsetHeight, origTop + dy));
+        el.style.left = (nx / sr.width * 100).toFixed(2) + '%';
+        el.style.top = (ny / sr.height * 100).toFixed(2) + '%';
+      });
+      const finish = () => {
+        if (!dragging) return;
+        dragging = false; el.classList.remove('dragging');
+        if (moved < 6) openCardImg(el);
+      };
+      el.addEventListener('pointerup', finish);
+      el.addEventListener('pointercancel', finish);
+      el.addEventListener('click', () => { if (window.innerWidth <= 960) openCardImg(el); });
+    });
+
+    // === 8. КАЛЬКУЛЯТОР ЦЕН (BYN) ДЛЯ ВСЕХ СЕКЦИЙ ===
+    document.querySelectorAll('.price-scope').forEach(scope => {
+      const items = scope.querySelectorAll('.price-item'), addons = scope.querySelectorAll('.addon-chip');
+      const totalEl = scope.querySelector('.order-total-sum'), btn = scope.querySelector('.order-btn');
+
+      function update() {
+        const active = scope.querySelector('.price-item.selected') || items[0];
+        let sum = Number(active?.dataset.price || 0);
+        const parts = [active?.dataset.name || 'Дизайн-макет'];
+        addons.forEach(a => { if (a.classList.contains('active')) { sum += Number(a.dataset.price || 0); parts.push(a.dataset.name); } });
+        if (totalEl) totalEl.innerHTML = `от ${sum} <span>BYN</span>`;
+        if (btn) btn.href = `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(`Здравствуйте! Интересует дизайн и подготовка к печати: ${parts.join(', ')} (ориентир от ${sum} BYN).`)}`;
+      }
+      items.forEach(it => it.addEventListener('click', () => { items.forEach(x => x.classList.remove('selected')); it.classList.add('selected'); update(); }));
+      addons.forEach(a => a.addEventListener('click', () => { a.classList.toggle('active'); update(); }));
+      update();
+    });
+
+    // === 9. ПОЯВЛЕНИЕ СЕКЦИЙ И ТОЧКИ ГЛУБИНЫ ===
+    const observer = new IntersectionObserver(entries => { entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); }); }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const secIds = ['hero', 'vizitki', 'flyers', 'booklets', 'logos', 'misc', 'contacts'];
+    const sections = secIds.map(id => document.getElementById(id));
+    const dots = document.querySelectorAll('.side-dot');
+    window.addEventListener('scroll', () => {
+      const mid = window.scrollY + window.innerHeight * 0.4;
+      sections.forEach((sec, idx) => {
+        if (sec && mid >= sec.offsetTop && mid < sec.offsetTop + sec.offsetHeight) {
+          dots.forEach(d => d.classList.remove('active'));
+          if (dots[idx]) dots[idx].classList.add('active');
+        }
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
