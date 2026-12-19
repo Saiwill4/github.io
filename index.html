@@ -3,514 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Имя Фамилия — Графический дизайнер</title>
+  <title>PORTFOLIO — Графический дизайнер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fafafa;
-      --card-bg: #ffffff;
-      --text: #18181b;
-      --muted: #6b7280;
-      --accent: #111827;
-      --accent-hover: #374151;
-      --border: #e5e7eb;
+      --bg: #040406;
+      --surface: #0f1016;
+      --surface-light: #171822;
+      --text: #f4f4f6;
+      --muted: #8a8d9b;
+      --red: #e62314;
+      --red-glow: rgba(230, 35, 20, 0.45);
+      --line: rgba(255, 255, 255, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 28px;
     }
 
-    /* Шапка */
-    header {
-      padding: 80px 0 50px;
-      max-width: 700px;
+    /* === БОКОВАЯ НАВИГАЦИЯ ТОЧКАМИ === */
+    .side-nav {
+      position: fixed;
+      right: 26px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 50;
     }
 
-    .tag {
-      display: inline-block;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 12px;
+    .side-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: transparent;
+      transition: all 0.25s;
+      display: block;
     }
 
-    h1 {
-      font-size: clamp(32px, 5vw, 48px);
-      line-height: 1.15;
-      margin-bottom: 18px;
+    .side-dot.active,
+    .side-dot:hover {
+      background: var(--red);
+      border-color: var(--red);
+      box-shadow: 0 0 12px var(--red);
+      transform: scale(1.25);
     }
 
-    .subtitle {
-      font-size: 18px;
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 13px 26px;
-      border-radius: 8px;
-      font-weight: 500;
-      transition: background 0.2s;
-    }
-
-    .btn:hover { background: var(--accent-hover); }
-
-    section { padding: 48px 0; }
-
-    h2 {
-      font-size: 26px;
-      margin-bottom: 24px;
-    }
-
-    /* === РАЗДЕЛ ВИЗИТОК С ПОЛУКРУГЛЫМ ДВИЖЕНИЕМ === */
-    .bc-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 36px;
+    /* === ГЛАВНЫЙ ЭКРАН (HERO) === */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
       align-items: center;
+      justify-content: center;
+      padding: 36px 20px 60px;
     }
 
-    .arc-wrapper {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 0 18px;
-      overflow: hidden;
-    }
-
-    .arc-stage {
+    .hero-frame {
       position: relative;
       width: 100%;
-      height: 330px;
-      overflow: hidden;
-    }
-
-    .arc-card {
-      position: absolute;
-      top: 0;
-      left: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      background: linear-gradient(135deg, #27272a, #52525b);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+      max-width: 1060px;
+      min-height: 640px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 38%, #1c1d28 0%, #0d0e14 68%, #07070b 100%);
+      border: 1px solid rgba(230, 35, 20, 0.32);
+      box-shadow:
+        0 0 60px rgba(230, 35, 20, 0.08),
+        inset 0 0 40px rgba(230, 35, 20, 0.05);
+      padding: 34px 44px 36px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      will-change: transform, opacity;
-      transition: box-shadow 0.25s;
-    }
-
-    .arc-card:hover {
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.26);
-    }
-
-    .arc-placeholder {
-      color: rgba(255, 255, 255, 0.8);
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      user-select: none;
-    }
-
-    .arc-card img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .arc-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 0 16px;
-      margin-top: 4px;
-    }
-
-    .arc-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid #d1d5db;
-      background: #fff;
-      color: var(--text);
-      font-size: 16px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .arc-btn:hover {
-      border-color: var(--text);
-      background: #f3f4f6;
-    }
-
-    .arc-hint {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* Блок с описанием и ценами справа */
-    .bc-info h2 { margin-bottom: 12px; }
-
-    .bc-desc {
-      font-size: 15px;
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
-    .price-list {
-      border-top: 1px solid var(--border);
-      margin-bottom: 26px;
-    }
-
-    .price-item {
-      display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .price-name {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .price-note {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .price-val {
-      font-size: 16px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 860px) {
-      .bc-layout { grid-template-columns: 1fr; }
-    }
-
-    /* Сетка остальных работ */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      transition: transform 0.2s, box-shadow 0.2s;
-      cursor: pointer;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    /* Тонкий красный отблеск на верхней грани */
+    .hero-frame::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 14%;
+      width: 240px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--red), #ff7b54, transparent);
+      filter: blur(1px);
     }
 
-    .card img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      display: block;
-      background: #e5e7eb;
-    }
-
-    .card-body { padding: 18px; }
-    .card-title { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
-    .card-desc { font-size: 14px; color: var(--muted); }
-
-    /* Контакты */
-    .contacts {
-      margin-top: 40px;
-      padding: 40px 0 80px;
-      border-top: 1px solid var(--border);
-    }
-
-    .links {
+    .hero-top {
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 18px;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 3;
     }
 
-    .link-pill {
-      padding: 10px 18px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
+    .logo-box {
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
       color: var(--text);
       text-decoration: none;
-      font-size: 15px;
-      transition: border-color 0.2s;
     }
 
-    .link-pill:hover { border-color: var(--text); }
-
-    /* Просмотр картинки на весь экран */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+    .top-emblem {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-      cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 92vw;
-      max-height: 90vh;
-      border-radius: 8px;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <!-- === ГЛАВНЫЙ ЭКРАН === -->
-    <header>
-      <span class="tag">Графический дизайн</span>
-      <h1>Привет, я [Твоё Имя]</h1>
-      <p class="subtitle">
-        Создаю визуальные решения для брендов и бизнеса: от концепции до готовых макетов.
-      </p>
-      <a class="btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Обсудить проект</a>
-    </header>
-
-    <!-- === РАЗДЕЛ: ВИЗИТКИ === -->
-    <section>
-      <div class="bc-layout">
-
-        <!-- Левый блок: визитки по полукругу -->
-        <div class="arc-wrapper">
-          <div class="arc-stage" id="arcStage">
-            <div class="arc-card" onclick="openImg('vizitka1.jpg')">
-              <span class="arc-placeholder">Визитка 1</span>
-              <img src="vizitka1.jpg" alt="Визитка 1" onerror="this.style.display='none'">
-            </div>
-            <div class="arc-card" onclick="openImg('vizitka2.jpg')">
-              <span class="arc-placeholder">Визитка 2</span>
-              <img src="vizitka2.jpg" alt="Визитка 2" onerror="this.style.display='none'">
-            </div>
-            <div class="arc-card" onclick="openImg('vizitka3.jpg')">
-              <span class="arc-placeholder">Визитка 3</span>
-              <img src="vizitka3.jpg" alt="Визитка 3" onerror="this.style.display='none'">
-            </div>
-            <div class="arc-card" onclick="openImg('vizitka4.jpg')">
-              <span class="arc-placeholder">Визитка 4</span>
-              <img src="vizitka4.jpg" alt="Визитка 4" onerror="this.style.display='none'">
-            </div>
-            <div class="arc-card" onclick="openImg('vizitka5.jpg')">
-              <span class="arc-placeholder">Визитка 5</span>
-              <img src="vizitka5.jpg" alt="Визитка 5" onerror="this.style.display='none'">
-            </div>
-          </div>
-
-          <div class="arc-controls">
-            <button type="button" class="arc-btn" onclick="nudgeArc(1)" aria-label="Назад">←</button>
-            <span class="arc-hint">Наведите, чтобы остановить • Клик — увеличить</span>
-            <button type="button" class="arc-btn" onclick="nudgeArc(-1)" aria-label="Вперёд">→</button>
-          </div>
-        </div>
-
-        <!-- Правый блок: описание и цены -->
-        <div class="bc-info">
-          <span class="tag">Полиграфия</span>
-          <h2>Дизайн визиток</h2>
-          <p class="bc-desc">
-            Продумываю композицию, типографику и акценты так, чтобы визитку хотелось сохранить. Отдаю файлы, полностью готовые к типографии (CMYK, вылеты под обрез, исходники).
-          </p>
-
-          <div class="price-list">
-            <div class="price-item">
-              <div>
-                <div class="price-name">Односторонняя визитка</div>
-                <div class="price-note">2 варианта концепции, 2 круга правок</div>
-              </div>
-              <div class="price-val">от 20 $</div>
-            </div>
-
-            <div class="price-item">
-              <div>
-                <div class="price-name">Двусторонняя визитка</div>
-                <div class="price-note">Дизайн обеих сторон + допечатная подготовка</div>
-              </div>
-              <div class="price-val">от 30 $</div>
-            </div>
-
-            <div class="price-item">
-              <div>
-                <div class="price-name">Адаптация под сотрудника</div>
-                <div class="price-note">Замена имени и контактов в готовом макете</div>
-              </div>
-              <div class="price-val">от 5 $</div>
-            </div>
-          </div>
-
-          <a class="btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Заказать визитку</a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- === ОСТАЛЬНОЕ ПОРТФОЛИО === -->
-    <section>
-      <h2>Другие работы</h2>
-      <div class="grid">
-        <div class="card" onclick="openImg('work1.jpg')">
-          <img src="work1.jpg" alt="Проект 1">
-          <div class="card-body">
-            <div class="card-title">Название проекта 1</div>
-            <div class="card-desc">Краткое описание задачи или формата работы</div>
-          </div>
-        </div>
-
-        <div class="card" onclick="openImg('work2.jpg')">
-          <img src="work2.jpg" alt="Проект 2">
-          <div class="card-body">
-            <div class="card-title">Название проекта 2</div>
-            <div class="card-desc">Краткое описание задачи или формата работы</div>
-          </div>
-        </div>
-
-        <div class="card" onclick="openImg('work3.jpg')">
-          <img src="work3.jpg" alt="Проект 3">
-          <div class="card-body">
-            <div class="card-title">Название проекта 3</div>
-            <div class="card-desc">Краткое описание задачи или формата работы</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- === КОНТАКТЫ === -->
-    <footer class="contacts">
-      <h2>Связаться со мной</h2>
-      <p style="color: var(--muted);">Открыта для новых заказов и сотрудничества.</p>
-      <div class="links">
-        <a class="link-pill" href="https://t.me/ТВОЙ_НИК" target="_blank">Telegram</a>
-        <a class="link-pill" href="mailto:твой@email.com">Email</a>
-        <a class="link-pill" href="https://behance.net/ТВОЙ_НИК" target="_blank">Behance</a>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Просмотр фото на весь экран -->
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
-  <script>
-    function openImg(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('open');
+      gap: 6px;
     }
 
-    // Полукруглая карусель визиток
-    (function initArcCarousel() {
-      const stage = document.getElementById('arcStage');
-      if (!stage) return;
-
-      // Если визиток меньше 8, дублируем их для плавного кольца без пустот
-      const originals = Array.from(stage.querySelectorAll('.arc-card'));
-      while (stage.children.length < 8 && originals.length > 0) {
-        originals.forEach(card => {
-          if (stage.children.length < 8) {
-            stage.appendChild(card.cloneNode(true));
-          }
-        });
-      }
-
-      const cards = Array.from(stage.querySelectorAll('.arc-card'));
-      const count = cards.length;
-      let angleOffset = 0;
-      let targetBoost = 0;
-      let isPaused = false;
-      const speed = 0.12; // Скорость вращения (поставь 0.06, если нужно ещё медленнее)
-
-      stage.addEventListener('mouseenter', () => { isPaused = true; });
-      stage.addEventListener('mouseleave', () => { isPaused = false; });
-
-      window.nudgeArc = function(dir) {
-        targetBoost += dir * (360 / count);
-      };
-
-      function animate() {
-        if (!isPaused) {
-          angleOffset += speed;
-        }
-        if (Math.abs(targetBoost) > 0.05) {
-          const step = targetBoost * 0.1;
-          angleOffset += step;
-          targetBoost -= step;
-        }
-
-        const w = stage.clientWidth;
-        const isSmall = w < 420;
-        const cardW = isSmall ? 176 : 220;
-        const cardH = isSmall ? 100 : 126;
-        const radius = isSmall ? 235 : 320;
-        const cx = w / 2;
-        const topY = isSmall ? 85 : 95;
-
-        cards.forEach((card, i) => {
-          card.style.width = cardW + 'px';
-          card.style.height = cardH + 'px';
-
-          let deg = (((i * (360 / count) + angleOffset) % 360) + 360) % 360;
-          if (deg > 180) deg -= 360;
-
-          const rad = deg * Math.PI / 180;
-          const cosA = Math.cos(rad);
-          const sinA = Math.sin(rad);
-
-          const x = cx + radius * sinA - cardW / 2;
-          const y = topY + radius * (1 - cosA) - cardH / 2;
-
-          const opacity = Math.max(0, Math.min(1, (cosA - 0.05) / 0.55));
-          const scale = 0.86 + 0.16 * Math.max(0, cosA);
-          const tilt = deg * 0.85;
-
-          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-          card.style.opacity = opacity.toFixed(3);
-          card.style.zIndex = Math.round((cosA + 1) * 50);
-          card.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
-        });
-
-        requestAnimationFrame(animate);
-      }
-
-      requestAnimationFrame(animate);
-    })();
-  </script>
-
-</body>
-</html>
+    .emblem-ring {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+    }
