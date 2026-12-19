@@ -1,1 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ЗАГОЛОВОК ВКЛАДКИ В БРАУЗЕРЕ -->
+  <title>Имя Фамилия — Графический дизайнер</title>
+  <style>
+    /* === ЦВЕТА САЙТА (меняй коды цветов здесь) === */
+    :root {
+      --bg: #fafafa;          /* Фон страницы */
+      --card-bg: #ffffff;     /* Фон карточек */
+      --text: #18181b;        /* Основной текст */
+      --muted: #6b7280;       /* Серый дополнительный текст */
+      --accent: #111827;      /* Цвет кнопок */
+      --accent-hover: #374151;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Шапка */
+    header {
+      padding: 80px 0 60px;
+      max-width: 700px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: var(--accent-hover); }
+
+    /* Секция портфолио */
+    section { padding: 40px 0; }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: #e5e7eb;
+    }
+
+    .card-body { padding: 18px; }
+    .card-title { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+    .card-desc { font-size: 14px; color: var(--muted); }
+
+    /* Контакты */
+    .contacts {
+      margin-top: 40px;
+      padding: 40px 0 80px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .link-pill {
+      padding: 10px 18px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 15px;
+      transition: border-color 0.2s;
+    }
+
+    .link-pill:hover { border-color: var(--text); }
+
+    /* Просмотр картинки на весь экран */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- === ГЛАВНЫЙ ЭКРАН === -->
+    <header>
+      <span class="tag">Графический дизайн</span>
+      <h1>Привет, я [Твоё Имя]</h1>
+      <p class="subtitle">
+        Создаю визуальные решения для брендов и бизнеса: от концепции до готовых макетов.
+      </p>
+      <!-- Ссылка на твой Telegram или почту -->
+      <a class="btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Обсудить проект</a>
+    </header>
+
+    <!-- === ПОРТФОЛИО === -->
+    <section>
+      <h2>Избранные работы</h2>
+      <div class="grid">
+
+        <!-- КАРТОЧКА 1 (копируй этот блок, чтобы добавить ещё работы) -->
+        <div class="card" onclick="openImg('work1.jpg')">
+          <img src="work1.jpg" alt="Проект 1">
+          <div class="card-body">
+            <div class="card-title">Название проекта 1</div>
+            <div class="card-desc">Краткое описание задачи или формата работы</div>
+          </div>
+        </div>
+
+        <!-- КАРТОЧКА 2 -->
+        <div class="card" onclick="openImg('work2.jpg')">
+          <img src="work2.jpg" alt="Проект 2">
+          <div class="card-body">
+            <div class="card-title">Название проекта 2</div>
+            <div class="card-desc">Краткое описание задачи или формата работы</div>
+          </div>
+        </div>
+
+        <!-- КАРТОЧКА 3 -->
+        <div class="card" onclick="openImg('work3.jpg')">
+          <img src="work3.jpg" alt="Проект 3">
+          <div class="card-body">
+            <div class="card-title">Название проекта 3</div>
+            <div class="card-desc">Краткое описание задачи или формата работы</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- === КОНТАКТЫ === -->
+    <footer class="contacts">
+      <h2>Связаться со мной</h2>
+      <p style="color: var(--muted);">Открыта для новых заказов и сотрудничества.</p>
+      <div class="links">
+        <a class="link-pill" href="https://t.me/ТВОЙ_НИК" target="_blank">Telegram</a>
+        <a class="link-pill" href="mailto:твой@email.com">Email</a>
+        <a class="link-pill" href="https://behance.net/ТВОЙ_НИК" target="_blank">Behance</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Всплывающее окно для увеличения фото -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    function openImg(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+  </script>
+
+</body>
+</html>
