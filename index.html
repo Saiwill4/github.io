@@ -9,14 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #040406;
-      --surface: #0d0e14;
-      --text: #f4f4f6;
-      --muted: #8a8d9b;
-      --red: #e62314;
-      --red-bright: #ff4526;
-      --red-glow: rgba(230, 35, 20, 0.45);
-      --line: rgba(255, 255, 255, 0.13);
+      --bg: #06070a;
+      --graphite: #12151e;
+      --graphite-light: #1b202e;
+      --text: #f1f5f9;
+      --muted: #8a95aa;
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.35);
+      --blue-glow: rgba(37, 99, 235, 0.45);
+      --line: rgba(148, 163, 184, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,370 +31,246 @@
       overflow-x: hidden;
     }
 
-    /* Живой фон (частицы и круги на воде) + подсветка курсора */
-    #abyssCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
+    /* Живой фон с полупрозрачными рыбками + мягкий свет курсора */
+    #abyssCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
     .cursor-glow {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 360px;
-      height: 360px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(230, 35, 20, 0.13) 0%, rgba(230, 35, 20, 0.03) 40%, transparent 70%);
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 1;
-      transition: opacity 0.3s;
+      position: fixed; top: 0; left: 0; width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(37, 99, 235, 0.04) 42%, transparent 72%);
+      pointer-events: none; transform: translate(-50%, -50%); z-index: 1;
     }
-
     @media (pointer: coarse) { .cursor-glow { display: none; } }
 
     .page-layer { position: relative; z-index: 2; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
 
-    /* Боковая навигация */
-    .side-nav { position: fixed; right: 26px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 16px; z-index: 50; }
-    .side-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.42); display: block; transition: 0.25s; }
-    .side-dot.active, .side-dot:hover { background: var(--red); border-color: var(--red); box-shadow: 0 0 12px var(--red); transform: scale(1.3); }
+    /* Боковая навигация с отметками глубины */
+    .side-nav { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 18px; z-index: 50; }
+    .side-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(148,163,184,0.45); display: block; transition: 0.25s; }
+    .side-dot::after {
+      content: attr(data-depth); position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+      font-size: 9px; letter-spacing: 0.18em; color: var(--cyan); white-space: nowrap; opacity: 0; transition: 0.25s; pointer-events: none;
+    }
+    .side-dot.active, .side-dot:hover { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 12px var(--cyan); transform: scale(1.25); }
+    .side-dot.active::after, .side-dot:hover::after { opacity: 0.85; }
 
-    /* Плавное появление блоков при скролле */
+    /* Появление секций */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* === ГЛАВНЫЙ ЭКРАН === */
-    .hero-section {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 36px 20px 60px;
-      perspective: 1200px;
-    }
-
+    /* === ШАПКА (HERO) === */
+    .hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 34px 20px 56px; perspective: 1200px; }
     .hero-frame {
-      position: relative;
-      width: 100%;
-      max-width: 1060px;
-      min-height: 640px;
-      border-radius: 26px;
-      background: radial-gradient(circle at 50% 35%, #171824 0%, #0b0c12 65%, #050508 100%);
-      border: 1px solid rgba(230, 35, 20, 0.34);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 55px rgba(230, 35, 20, 0.08), inset 0 0 40px rgba(230, 35, 20, 0.05);
-      padding: 34px 44px 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease-out;
+      position: relative; width: 100%; max-width: 1080px; min-height: 650px; border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(37, 99, 235, 0.14) 0%, transparent 52%),
+        linear-gradient(165deg, #171b27 0%, #0e111a 55%, #080a10 100%);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.82), 0 0 50px rgba(37,99,235,0.12), inset 0 0 42px rgba(56,189,248,0.04);
+      padding: 34px 44px 36px; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; transform-style: preserve-3d; transition: transform 0.2s ease-out;
     }
-
+    /* Голубой световой блик на верхней кромке шапки */
     .hero-frame::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 14%;
-      width: 240px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--red), #ff7b54, transparent);
-      filter: blur(1px);
+      content: ""; position: absolute; top: -1px; left: 16%; width: 280px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--cyan), transparent); filter: blur(0.6px);
+    }
+    /* Лёгкий геометрический узор чешуи на фоне шапки */
+    .hero-frame::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06;
+      background-image: radial-gradient(circle at 18px 18px, transparent 15px, var(--cyan) 16px, transparent 17px);
+      background-size: 36px 36px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 40%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 40%, #000 100%);
     }
 
     .hero-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 4; }
-    .logo-box { border: 1px solid rgba(255,255,255,0.75); padding: 4px 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text); text-decoration: none; transition: 0.2s; }
-    .logo-box:hover { border-color: var(--red); box-shadow: 0 0 16px rgba(230,35,20,0.3); }
-    .top-emblem { position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .emblem-ring { width: 28px; height: 28px; border-radius: 50%; border: 4px solid #fff; }
-    .emblem-dot { width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+    .logo-box { border: 1px solid rgba(241,245,249,0.7); padding: 5px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text); text-decoration: none; transition: 0.25s; }
+    .logo-box:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 18px rgba(56,189,248,0.28); }
+    .top-badge { font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--cyan); border: 1px solid rgba(56,189,248,0.35); padding: 5px 14px; background: rgba(6,7,10,0.45); }
     .top-cta-link { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .top-cta-link:hover { color: #fff; }
+    .top-cta-link:hover { color: var(--cyan); }
 
-    /* Центральная композиция + Плавник из темноты */
-    .hero-center {
-      position: relative;
-      margin: 34px auto 20px;
-      width: 100%;
-      max-width: 780px;
-      text-align: center;
-      z-index: 3;
-    }
-
-    .year-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid rgba(230, 35, 20, 0.55);
-      padding: 5px 12px;
-      margin: 0 0 10px 38%;
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      text-align: left;
-      line-height: 1.25;
-      background: rgba(8, 8, 12, 0.7);
-    }
-    .year-nums { font-weight: 900; font-size: 11px; letter-spacing: 0.08em; }
-    .year-nums span { display: block; color: var(--red); }
-
+    .hero-center { position: relative; margin: 26px auto 128px; width: 100%; max-width: 780px; text-align: center; z-index: 3; }
     .hero-wordmark {
-      position: relative;
-      font-size: clamp(64px, 13.5vw, 156px);
-      font-weight: 900;
-      line-height: 0.84;
-      letter-spacing: -0.04em;
-      user-select: none;
-      color: #fff;
+      position: relative; font-size: clamp(60px, 12.5vw, 146px); font-weight: 900; line-height: 0.86;
+      letter-spacing: -0.04em; user-select: none; color: #f8fafc;
     }
-
-    .word-port { position: relative; z-index: 1; display: block; }
     .word-folio {
-      position: relative;
-      z-index: 1;
       display: block;
-      background: linear-gradient(180deg, #ffffff 10%, #bfc3d0 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: linear-gradient(180deg, #e2e8f0 10%, #64748b 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .blue-ring-glow {
+      position: absolute; right: 7%; top: -6px; width: 46px; height: 46px; border-radius: 50%;
+      border: 7px solid var(--blue); box-shadow: 0 0 22px var(--cyan); filter: blur(3px); opacity: 0.85; pointer-events: none;
+    }
+    .hero-sub {
+      margin-top: 20px; font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--muted);
+    }
+    .hero-sub span { color: var(--cyan); }
+
+    /* Рыбка с голубым абрисом и знаком «класс», выплывающая снизу шапки */
+    .hero-fish-dock {
+      position: absolute; bottom: -10px; left: 50%; width: clamp(235px, 32vw, 320px);
+      transform: translate(-50%, 105%); z-index: 4; cursor: pointer;
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.26));
+    }
+    .hero-fish-dock.emerged { transform: translate(-50%, 4%); }
+    .hero-fish-dock.diving { transform: translate(-50%, 108%) rotate(-6deg); transition-duration: 0.7s; }
+    .hero-fish-inner { animation: fishBob 4.2s ease-in-out infinite; }
+    .hero-fish-dock svg { width: 100%; height: auto; display: block; }
+    .sign-group { transform-origin: 186px 176px; animation: signWave 3.2s ease-in-out infinite; }
+
+    @keyframes fishBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.4deg); }
+    }
+    @keyframes signWave {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(4.5deg); }
     }
 
-    .red-ring-glow {
-      position: absolute;
-      left: 6%;
-      bottom: -8px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 8px solid var(--red);
-      filter: blur(4px);
-      opacity: 0.88;
-      pointer-events: none;
-      z-index: 4;
+    .hero-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; position: relative; z-index: 5; }
+    .spec-block {
+      border-left: 2px solid var(--blue); padding: 4px 0 4px 16px;
+      font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #cbd5e1; line-height: 1.9;
     }
-
-    /* Зона тёмной воды, из которой выныривает и уходит плавник */
-    .fin-abyss {
-      position: absolute;
-      left: -6%;
-      right: -6%;
-      top: 12%;
-      height: 78%;
-      z-index: 3;
-      pointer-events: none;
-      overflow: hidden;
-      /* Нижняя граница мягко растворяется в темноте, создавая «поверхность чёрной воды» */
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 94%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 94%);
-    }
-
-    .fin-glider {
-      position: absolute;
-      bottom: 8%;
-      left: 50%;
-      width: clamp(190px, 34%, 290px);
-      will-change: transform, opacity;
-      filter: drop-shadow(0 -6px 24px rgba(230, 35, 20, 0.35)) drop-shadow(0 18px 26px rgba(0, 0, 0, 0.95));
-    }
-
-    .fin-glider svg { width: 100%; height: auto; display: block; }
-
-    /* Тонкая красная рябь на линии погружения */
-    .waterline-glow {
-      position: absolute;
-      left: 50%;
-      bottom: 13%;
-      width: 240px;
-      height: 2px;
-      transform: translateX(-50%) scaleX(0);
-      background: linear-gradient(90deg, transparent, rgba(255, 69, 38, 0.85), rgba(255, 255, 255, 0.65), rgba(255, 69, 38, 0.85), transparent);
-      box-shadow: 0 0 18px rgba(230, 35, 20, 0.75);
-      opacity: 0;
-      will-change: transform, opacity;
-    }
-
-    .hero-hint {
-      margin-top: 18px;
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.32);
-    }
-
-    .hero-meta { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; margin-top: 10px; position: relative; z-index: 4; }
-    .spec-block { justify-self: end; text-align: right; border-top: 1px solid var(--line); border-right: 1px solid var(--line); padding: 14px 18px 24px 40px; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #d4d6e0; line-height: 2; }
-    .scroll-cue { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: var(--muted); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; }
-    .mouse-icon { width: 20px; height: 32px; border: 1.5px solid rgba(255,255,255,0.7); border-radius: 12px; position: relative; }
-    .mouse-icon::after { content: ""; position: absolute; top: 6px; left: 50%; width: 2px; height: 6px; background: var(--red); transform: translateX(-50%); border-radius: 2px; animation: scrollWheel 1.8s infinite; }
-    @keyframes scrollWheel { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 10px); } }
-    .hero-socials { justify-self: end; display: flex; align-items: center; gap: 18px; font-size: 11px; letter-spacing: 0.18em; }
+    .hero-right-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .hero-socials { display: flex; gap: 18px; font-size: 11px; letter-spacing: 0.18em; }
     .hero-socials a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .hero-socials a:hover { color: #fff; }
-    .vertical-thread { width: 1px; height: 76px; background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(230,35,20,0.4), transparent); margin: -38px auto 0; position: relative; z-index: 4; }
+    .hero-socials a:hover { color: var(--cyan); }
+    .scroll-link { font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--cyan); text-decoration: none; opacity: 0.85; }
+    .scroll-link:hover { opacity: 1; }
+
+    /* Волновой разделитель секций */
+    .wave-divider { width: 100%; max-width: 240px; margin: 0 auto; opacity: 0.55; }
+    .wave-divider svg { width: 100%; height: 22px; display: block; }
 
     /* === СЕКЦИИ === */
     section { padding: 84px 0; position: relative; }
-    .section-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-    .section-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
+    .section-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--cyan); margin-bottom: 14px; }
+    .fish-mini { width: 20px; height: 12px; flex-shrink: 0; }
     h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 20px; }
 
     .btn-strict {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 15px 30px;
-      border: 1px solid var(--red);
-      background: rgba(230, 35, 20, 0.12);
-      color: #fff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      transition: 0.25s;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 12px; padding: 15px 30px;
+      border: 1px solid var(--cyan); background: rgba(37, 99, 235, 0.18); color: #fff;
+      text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+      transition: 0.25s; cursor: pointer;
     }
-    .btn-strict:hover { background: var(--red); box-shadow: 0 0 28px var(--red-glow); transform: translateY(-2px); }
+    .btn-strict:hover { background: var(--blue); border-color: var(--cyan); box-shadow: 0 0 28px var(--blue-glow); transform: translateY(-2px); }
 
-    /* === РАЗДЕЛ ВИЗИТОК (НА ФОНЕ + ИНТЕРАКТИВНЫЙ ДРАГ И КАЛЬКУЛЯТОР) === */
+    /* === РАЗДЕЛ ВИЗИТОК (НА ФОНЕ + ДРАГ + КАЛЬКУЛЯТОР) === */
     .bc-section { position: relative; overflow: hidden; }
-    .bc-section::before { content: ""; position: absolute; left: -8%; top: 18%; width: 560px; height: 560px; background: radial-gradient(circle, rgba(230,35,20,0.1) 0%, transparent 66%); pointer-events: none; }
+    .bc-section::before { content: ""; position: absolute; left: -10%; top: 14%; width: 580px; height: 580px; background: radial-gradient(circle, rgba(37,99,235,0.14) 0%, transparent 66%); pointer-events: none; }
     .bc-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1.22fr 0.98fr; gap: 48px; align-items: center; }
 
     .arc-stage {
-      position: relative;
-      width: 100%;
-      height: 410px;
-      overflow: hidden;
-      cursor: grab;
-      touch-action: pan-y;
-      user-select: none;
+      position: relative; width: 100%; height: 410px; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none;
       -webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 48%, #000 58%, transparent 100%);
       mask-image: radial-gradient(ellipse 90% 88% at 50% 48%, #000 58%, transparent 100%);
     }
     .arc-stage.dragging { cursor: grabbing; }
-
     .arc-card {
-      position: absolute;
-      top: 0;
-      left: 0;
-      border-radius: 8px;
-      overflow: hidden;
-      background: linear-gradient(145deg, #1a1b24 0%, #0b0c10 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.8);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px 18px;
-      will-change: transform, opacity;
-      transition: border-color 0.25s, box-shadow 0.25s;
+      position: absolute; top: 0; left: 0; border-radius: 8px; overflow: hidden;
+      background: linear-gradient(145deg, #1b2131 0%, #0d1018 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2); box-shadow: 0 22px 45px rgba(0,0,0,0.82);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 16px 18px;
+      will-change: transform, opacity; transition: border-color 0.25s, box-shadow 0.25s;
     }
-    .arc-card:hover { border-color: rgba(230,35,20,0.85); box-shadow: 0 22px 50px rgba(230,35,20,0.24); }
+    .arc-card:hover { border-color: var(--cyan); box-shadow: 0 22px 50px rgba(56,189,248,0.22); }
     .arc-ph-top { display: flex; justify-content: space-between; align-items: center; font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); }
-    .arc-ph-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
-    .arc-ph-title { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.85); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; }
+    .arc-ph-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .arc-ph-title { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(241,245,249,0.88); border-top: 1px solid rgba(148,163,184,0.14); padding-top: 10px; }
     .arc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 
     .arc-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: -12px; position: relative; z-index: 5; }
     .arc-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; transition: 0.2s; }
-    .arc-btn:hover { border-color: var(--red); color: var(--red); box-shadow: 0 0 14px var(--red-glow); }
+    .arc-btn:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 14px var(--cyan-soft); }
     .arc-hint { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
 
-    /* Интерактивный прайс-лист */
     .bc-desc { font-size: 14px; color: var(--muted); margin-bottom: 24px; font-weight: 300; }
     .price-list { border-top: 1px solid var(--line); margin-bottom: 18px; }
-    .price-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 20px;
-      padding: 15px 14px;
-      border-bottom: 1px solid var(--line);
-      border-left: 2px solid transparent;
-      cursor: pointer;
-      transition: 0.22s;
-    }
-    .price-item:hover { background: rgba(255, 255, 255, 0.03); }
-    .price-item.selected {
-      background: rgba(230, 35, 20, 0.08);
-      border-left-color: var(--red);
-    }
+    .price-item { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 15px 14px; border-bottom: 1px solid var(--line); border-left: 2px solid transparent; cursor: pointer; transition: 0.22s; }
+    .price-item:hover { background: rgba(56,189,248,0.04); }
+    .price-item.selected { background: rgba(37,99,235,0.12); border-left-color: var(--cyan); }
     .price-name { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
     .price-note { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 300; }
     .price-val { font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap; }
-    .price-val span { color: var(--red); }
+    .price-val span { color: var(--cyan); }
 
     .addons-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
-    .addon-chip {
-      padding: 7px 14px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .addon-chip:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
-    .addon-chip.active { border-color: var(--red); background: rgba(230,35,20,0.16); color: #fff; box-shadow: 0 0 14px rgba(230,35,20,0.22); }
+    .addon-chip { padding: 7px 14px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-family: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
+    .addon-chip:hover { border-color: rgba(56,189,248,0.5); color: #fff; }
+    .addon-chip.active { border-color: var(--cyan); background: rgba(37,99,235,0.22); color: #fff; box-shadow: 0 0 14px rgba(56,189,248,0.22); }
 
     .order-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
     .order-total-label { font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); }
-    .order-total-sum { font-size: 24px; font-weight: 900; letter-spacing: 0.04em; }
-    .order-total-sum span { color: var(--red); }
+    .order-total-sum { font-size: 24px; font-weight: 900; }
+    .order-total-sum span { color: var(--cyan); }
 
-    /* === ПОРТФОЛИО (С 3D-НАКЛОНОМ) === */
-    .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; margin-top: 14px; }
-    .work-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s ease-out, border-color 0.25s, box-shadow 0.25s;
-      transform-style: preserve-3d;
+    /* === ПОРТФОЛИО С РЫБНЫМИ ОТСЫЛКАМИ === */
+    .works-section { position: relative; overflow: hidden; }
+    /* Тонкий силуэт рыбы на фоне в углу портфолио */
+    .works-watermark {
+      position: absolute; right: -40px; top: 44px; width: 340px; opacity: 0.06; pointer-events: none;
     }
-    .work-card:hover { border-color: rgba(230,35,20,0.7); box-shadow: 0 22px 45px rgba(0,0,0,0.65), 0 0 24px rgba(230,35,20,0.12); }
-    .work-thumb { position: relative; width: 100%; height: 240px; background: linear-gradient(135deg, #161720, #0a0b0f); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .work-thumb-ph { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.28); }
+    .works-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+    .works-sub { font-size: 13px; color: var(--muted); max-width: 380px; font-weight: 300; }
+
+    .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; margin-top: 14px; position: relative; z-index: 1; }
+    .work-card {
+      background: var(--graphite); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer;
+      transition: transform 0.2s ease-out, border-color 0.25s, box-shadow 0.25s; transform-style: preserve-3d;
+    }
+    .work-card:hover { border-color: var(--cyan); box-shadow: 0 22px 45px rgba(0,0,0,0.7), 0 0 24px rgba(56,189,248,0.16); }
+    .work-thumb {
+      position: relative; width: 100%; height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background:
+        radial-gradient(circle at 14px 14px, transparent 11px, rgba(56,189,248,0.07) 12px, transparent 13px),
+        linear-gradient(135deg, #171c2b, #0b0d14);
+      background-size: 28px 28px, 100% 100%;
+    }
+    .work-tag {
+      position: absolute; top: 14px; left: 14px; z-index: 2; padding: 4px 10px;
+      background: rgba(6,7,10,0.72); border: 1px solid rgba(56,189,248,0.38);
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); backdrop-filter: blur(4px);
+    }
+    .work-thumb-ph { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(148,163,184,0.35); }
     .work-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
     .work-card:hover .work-thumb img { transform: scale(1.06); }
     .work-body { padding: 20px 22px; }
     .work-title { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
     .work-desc { font-size: 13px; color: var(--muted); font-weight: 300; }
 
-    /* === КОНТАКТЫ И ПОДПИСЬ === */
+    /* === КОНТАКТЫ === */
     .contacts { border-top: 1px solid var(--line); padding: 72px 0 54px; text-align: center; }
     .contacts-sub { color: var(--muted); font-size: 14px; font-weight: 300; max-width: 480px; margin: 0 auto 28px; }
-    .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 64px; }
+    .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 60px; }
     .link-pill { padding: 12px 26px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; transition: 0.2s; }
-    .link-pill:hover { border-color: var(--red); color: #fff; box-shadow: 0 0 18px rgba(230,35,20,0.25); transform: translateY(-2px); }
-    .signature { display: inline-flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.45em; text-transform: uppercase; color: #e4e5ec; }
-    .sig-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
+    .link-pill:hover { border-color: var(--cyan); color: #fff; box-shadow: 0 0 18px rgba(56,189,248,0.28); transform: translateY(-2px); }
+    .signature { display: inline-flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.42em; text-transform: uppercase; color: #e2e8f0; }
+    .sig-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
 
-    /* Просмотр фото на весь экран */
-    .lightbox { display: none; position: fixed; inset: 0; background: rgba(4,4,6,0.92); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 24px; z-index: 100; cursor: zoom-out; }
+    /* Просмотр фото */
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(6,7,10,0.92); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 24px; z-index: 100; cursor: zoom-out; }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 90vh; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 24px 60px rgba(0,0,0,0.85); }
+    .lightbox img { max-width: 92vw; max-height: 90vh; border: 1px solid rgba(56,189,248,0.3); box-shadow: 0 24px 60px rgba(0,0,0,0.85); }
 
     @media (max-width: 900px) {
       .side-nav { display: none; }
-      .hero-frame { padding: 26px 22px 28px; min-height: 540px; }
-      .year-badge { margin-left: 0; }
-      .hero-meta { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-      .spec-block { justify-self: center; text-align: center; border-right: none; padding: 14px 10px; }
-      .hero-socials { justify-self: center; }
+      .hero-frame { padding: 24px 20px 26px; min-height: 580px; }
+      .top-badge { display: none; }
+      .hero-center { margin: 22px auto 150px; }
+      .hero-meta { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .hero-right-meta { align-items: flex-start; }
+      .hero-fish-dock { width: 220px; left: auto; right: 6px; transform: translate(0, 105%); }
+      .hero-fish-dock.emerged { transform: translate(0, 6%); }
+      .hero-fish-dock.diving { transform: translate(0, 108%); }
       .bc-layout { grid-template-columns: 1fr; gap: 36px; }
       .arc-stage { height: 320px; }
-      .signature { letter-spacing: 0.25em; font-size: 11px; }
+      .signature { letter-spacing: 0.24em; font-size: 11px; }
     }
   </style>
 </head>
@@ -403,85 +281,97 @@
 
   <div class="page-layer">
     <nav class="side-nav" aria-label="Навигация">
-      <a href="#hero" class="side-dot active" title="Главная"></a>
-      <a href="#vizitki" class="side-dot" title="Визитки"></a>
-      <a href="#works" class="side-dot" title="Работы"></a>
-      <a href="#contacts" class="side-dot" title="Контакты"></a>
+      <a href="#hero" class="side-dot active" data-depth="00 м" title="Главная"></a>
+      <a href="#vizitki" class="side-dot" data-depth="-15 м" title="Визитки"></a>
+      <a href="#works" class="side-dot" data-depth="-30 м" title="Проекты"></a>
+      <a href="#contacts" class="side-dot" data-depth="-50 м" title="Контакты"></a>
     </nav>
 
-    <!-- === ГЛАВНЫЙ ЭКРАН === -->
+    <!-- === ШАПКА === -->
     <header class="hero-section" id="hero">
       <div class="hero-frame" id="heroFrame">
         <div class="hero-top">
           <a href="#hero" class="logo-box">ТВОЙ НИК</a>
-          <div class="top-emblem" aria-hidden="true"><div class="emblem-ring"></div><div class="emblem-dot"></div></div>
+          <div class="top-badge">2026 • ГРАФИЧЕСКИЙ ДИЗАЙН</div>
           <a href="#contacts" class="top-cta-link">Связаться</a>
         </div>
 
         <div class="hero-center">
-          <div class="year-badge">
-            <div class="year-nums">20<span>26</span></div>
-            <div>ГРАФИЧЕСКИЙ<br>ДИЗАЙН</div>
-          </div>
-
           <div class="hero-wordmark">
-            <span class="red-ring-glow" aria-hidden="true"></span>
-            <span class="word-port">PORT</span>
+            <span class="blue-ring-glow" aria-hidden="true"></span>
+            <span>PORT</span>
             <span class="word-folio">FOLIO</span>
-
-            <!-- Плавник, выныривающий из темноты и уходящий назад в глубину -->
-            <div class="fin-abyss" aria-hidden="true">
-              <div class="waterline-glow" id="waterlineGlow"></div>
-              <div class="fin-glider" id="finGlider">
-                <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="finDarkBody" x1="160" y1="18" x2="160" y2="195" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#2c0908"/>
-                      <stop offset="42%" stop-color="#110b10"/>
-                      <stop offset="100%" stop-color="#050508"/>
-                    </linearGradient>
-                    <linearGradient id="finRimGlow" x1="45" y1="175" x2="220" y2="16" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#e62314" stop-opacity="0.1"/>
-                      <stop offset="50%" stop-color="#ff3b1f"/>
-                      <stop offset="85%" stop-color="#ff8a4c"/>
-                      <stop offset="100%" stop-color="#ffe1c4"/>
-                    </linearGradient>
-                    <linearGradient id="finVeins" x1="180" y1="30" x2="110" y2="185" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#ff532b" stop-opacity="0.65"/>
-                      <stop offset="100%" stop-color="#e62314" stop-opacity="0"/>
-                    </linearGradient>
-                  </defs>
-                  <!-- Задняя струящаяся вуаль плавника -->
-                  <path d="M98 188 C115 128, 152 62, 224 22 C196 74, 212 132, 274 188 Z" fill="url(#finDarkBody)"/>
-                  <!-- Основной изогнутый силуэт спинного плавника -->
-                  <path d="M52 190 C94 114, 146 44, 232 16 C204 68, 198 124, 234 190 Z" fill="url(#finDarkBody)" stroke="url(#finRimGlow)" stroke-width="2.4" stroke-linejoin="round"/>
-                  <!-- Тонкие световые прожилки внутри плавника -->
-                  <path d="M92 184 C126 122, 166 64, 224 26" stroke="url(#finVeins)" stroke-width="1.4" stroke-linecap="round"/>
-                  <path d="M126 186 C152 128, 180 78, 221 38" stroke="url(#finVeins)" stroke-width="1.2" stroke-linecap="round"/>
-                  <path d="M160 186 C176 138, 194 94, 218 56" stroke="url(#finVeins)" stroke-width="1" stroke-linecap="round"/>
-                  <path d="M192 186 C198 148, 206 112, 219 78" stroke="url(#finVeins)" stroke-width="0.9" stroke-linecap="round"/>
-                  <!-- Яркий алый блик на самой кромке -->
-                  <path d="M118 96 C152 58, 188 32, 230 17" stroke="#ff9a62" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
-                </svg>
-              </div>
-            </div>
           </div>
-
-          <div class="hero-hint">Кликните по экрану, чтобы пустить волну</div>
+          <p class="hero-sub">Дизайн с характером <span>•</span> чистота и глубина</p>
         </div>
 
         <div class="hero-meta">
-          <div class="spec-block">ГРАФИЧЕСКИЙ<br>ДИЗАЙНЕР<br>ПОЛИГРАФИЯ</div>
-          <a href="#vizitki" class="scroll-cue"><div class="mouse-icon"></div><span>Scroll</span></a>
-          <div class="hero-socials">
-            <a href="https://t.me/ТВОЙ_НИК" target="_blank">@ТВОЙ_НИК</a>
-            <a href="https://behance.net/ТВОЙ_НИК" target="_blank">Bē</a>
+          <div class="spec-block">
+            ГРАФИЧЕСКИЙ<br>ДИЗАЙНЕР<br>ПОЛИГРАФИЯ
+          </div>
+          <div class="hero-right-meta">
+            <div class="hero-socials">
+              <a href="https://t.me/ТВОЙ_НИК" target="_blank">@ТВОЙ_НИК</a>
+              <a href="https://behance.net/ТВОЙ_НИК" target="_blank">Bē</a>
+            </div>
+            <a href="#vizitki" class="scroll-link">Погрузиться ↓</a>
+          </div>
+        </div>
+
+        <!-- Выплывающая снизу рыбка (силуэт с голубым абрисом + палочка со знаком «класс») -->
+        <div class="hero-fish-dock" id="heroFish" title="Нажми, чтобы рыбка нырнула">
+          <div class="hero-fish-inner">
+            <svg viewBox="0 0 340 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Рыбка со знаком класс">
+              <!-- Пузырьки -->
+              <circle cx="204" cy="116" r="4.5" stroke="#38bdf8" stroke-width="1.5" opacity="0.85"/>
+              <circle cx="214" cy="100" r="2.8" stroke="#7dd3fc" stroke-width="1.3" opacity="0.65"/>
+
+              <!-- Хвост -->
+              <path d="M78 188 C52 174, 32 154, 22 140 C30 166, 36 184, 48 192 C34 202, 24 216, 20 228 C44 218, 62 208, 78 196 Z"
+                    fill="#0d111b" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Верхний плавник -->
+              <path d="M112 138 C118 106, 150 96, 174 118 C156 122, 136 128, 112 138 Z"
+                    fill="#0d111b" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Силуэт тела рыбки -->
+              <path d="M76 186 C104 128, 162 114, 212 140 C216 146, 212 154, 202 155 C188 188, 132 212, 76 196 Z"
+                    fill="#0d111b" stroke="#38bdf8" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- Жаберная дуга и пара чешуек -->
+              <path d="M164 134 C156 148, 156 164, 166 176" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+              <path d="M128 154 C134 158, 134 166, 128 170" stroke="#38bdf8" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+              <path d="M142 162 C148 166, 148 174, 142 178" stroke="#38bdf8" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+              <!-- Глаз -->
+              <circle cx="186" cy="142" r="6.5" fill="#06070a" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="188" cy="140" r="2.2" fill="#7dd3fc"/>
+
+              <!-- Группа: плавник-рука + палочка + табличка «Класс» -->
+              <g class="sign-group">
+                <!-- Палочка -->
+                <line x1="230" y1="216" x2="258" y2="90" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- Плавник-рука, держащий палочку -->
+                <path d="M166 166 C194 174, 218 172, 238 168 C246 168, 248 184, 238 188 C214 192, 188 190, 164 182 Z"
+                      fill="#0d111b" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M234 173 L244 172 M234 179 L244 178 M233 184 L242 183" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round"/>
+
+                <!-- Табличка со знаком «Класс» -->
+                <g transform="translate(226, 22) rotate(11 38 34)">
+                  <rect x="0" y="0" width="76" height="68" rx="16" fill="#0d1322" stroke="#38bdf8" stroke-width="2.5"/>
+                  <svg x="19" y="15" width="38" height="38" viewBox="0 0 24 24">
+                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"
+                          fill="rgba(56, 189, 248, 0.16)" stroke="#7dd3fc" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </g>
+                <!-- Лучики акцента у таблички -->
+                <path d="M312 24 L322 18 M318 42 L329 41 M302 12 L307 4" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+              </g>
+            </svg>
           </div>
         </div>
       </div>
     </header>
 
-    <div class="vertical-thread" aria-hidden="true"></div>
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 240 22" fill="none"><path d="M2 11 Q 32 2, 62 11 T 122 11 T 182 11 T 238 11" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </div>
 
     <!-- === РАЗДЕЛ ВИЗИТОК === -->
     <section class="bc-section reveal" id="vizitki">
@@ -489,31 +379,11 @@
         <div class="bc-layout">
           <div>
             <div class="arc-stage" id="arcStage">
-              <div class="arc-card" data-card="1">
-                <div class="arc-ph-top"><span>01</span><span class="arc-ph-dot"></span></div>
-                <div class="arc-ph-title">Визитка 01</div>
-                <img src="vizitka1.jpg" alt="Визитка 1" onerror="this.remove()">
-              </div>
-              <div class="arc-card" data-card="2">
-                <div class="arc-ph-top"><span>02</span><span class="arc-ph-dot"></span></div>
-                <div class="arc-ph-title">Визитка 02</div>
-                <img src="vizitka2.jpg" alt="Визитка 2" onerror="this.remove()">
-              </div>
-              <div class="arc-card" data-card="3">
-                <div class="arc-ph-top"><span>03</span><span class="arc-ph-dot"></span></div>
-                <div class="arc-ph-title">Визитка 03</div>
-                <img src="vizitka3.jpg" alt="Визитка 3" onerror="this.remove()">
-              </div>
-              <div class="arc-card" data-card="4">
-                <div class="arc-ph-top"><span>04</span><span class="arc-ph-dot"></span></div>
-                <div class="arc-ph-title">Визитка 04</div>
-                <img src="vizitka4.jpg" alt="Визитка 4" onerror="this.remove()">
-              </div>
-              <div class="arc-card" data-card="5">
-                <div class="arc-ph-top"><span>05</span><span class="arc-ph-dot"></span></div>
-                <div class="arc-ph-title">Визитка 05</div>
-                <img src="vizitka5.jpg" alt="Визитка 5" onerror="this.remove()">
-              </div>
+              <div class="arc-card"><div class="arc-ph-top"><span>01</span><span class="arc-ph-dot"></span></div><div class="arc-ph-title">Визитка 01</div><img src="vizitka1.jpg" alt="Визитка 1" onerror="this.remove()"></div>
+              <div class="arc-card"><div class="arc-ph-top"><span>02</span><span class="arc-ph-dot"></span></div><div class="arc-ph-title">Визитка 02</div><img src="vizitka2.jpg" alt="Визитка 2" onerror="this.remove()"></div>
+              <div class="arc-card"><div class="arc-ph-top"><span>03</span><span class="arc-ph-dot"></span></div><div class="arc-ph-title">Визитка 03</div><img src="vizitka3.jpg" alt="Визитка 3" onerror="this.remove()"></div>
+              <div class="arc-card"><div class="arc-ph-top"><span>04</span><span class="arc-ph-dot"></span></div><div class="arc-ph-title">Визитка 04</div><img src="vizitka4.jpg" alt="Визитка 4" onerror="this.remove()"></div>
+              <div class="arc-card"><div class="arc-ph-top"><span>05</span><span class="arc-ph-dot"></span></div><div class="arc-ph-title">Визитка 05</div><img src="vizitka5.jpg" alt="Визитка 5" onerror="this.remove()"></div>
             </div>
             <div class="arc-controls">
               <button type="button" class="arc-btn" onclick="nudgeArc(1)" aria-label="Назад">←</button>
@@ -523,11 +393,13 @@
           </div>
 
           <div class="bc-info">
-            <div class="section-eyebrow">Полиграфия</div>
+            <div class="section-eyebrow">
+              <svg class="fish-mini" viewBox="0 0 24 14" fill="none"><path d="M6 7 C10 2, 17 2, 22 7 C17 12, 10 12, 6 7 Z M6 7 L1 3 L2.5 7 L1 11 Z" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              Полиграфия • -15 м
+            </div>
             <h2>Визитки</h2>
-            <p class="bc-desc">Строгая типографика, выверенная сетка и акценты, которые работают на статус бренда. Отдаю макеты, полностью готовые к типографии (CMYK, вылеты, исходники).</p>
+            <p class="bc-desc">Выверенная композиция, чистая типографика и цвета, которые не уплывут в печати. Отдаю макеты, полностью готовые к типографии (CMYK, вылеты, исходники).</p>
 
-            <!-- Выбираемые тарифы -->
             <div class="price-list" id="priceList">
               <div class="price-item" data-name="Односторонняя визитка" data-price="20">
                 <div><div class="price-name">Односторонняя</div><div class="price-note">2 концепции, 2 круга правок, подготовка к печати</div></div>
@@ -543,7 +415,6 @@
               </div>
             </div>
 
-            <!-- Доп. опции -->
             <div class="addons-row" id="addonsRow">
               <button type="button" class="addon-chip" data-name="срочно за 24ч" data-price="10">+ Срочно 24ч (+10 $)</button>
               <button type="button" class="addon-chip" data-name="макет под тиснение/лак" data-price="8">+ Тиснение / лак (+8 $)</button>
@@ -561,22 +432,55 @@
       </div>
     </section>
 
-    <!-- === ДРУГИЕ РАБОТЫ === -->
-    <section class="reveal" id="works">
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 240 22" fill="none"><path d="M2 11 Q 32 2, 62 11 T 122 11 T 182 11 T 238 11" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </div>
+
+    <!-- === ПОРТФОЛИО === -->
+    <section class="works-section reveal" id="works">
+      <!-- Декоративный силуэт рыбы на фоне -->
+      <svg class="works-watermark" viewBox="0 0 240 120" fill="none" aria-hidden="true">
+        <path d="M55 60 C95 16, 172 16, 224 60 C172 104, 95 104, 55 60 Z M55 60 L12 24 L26 60 L12 96 Z" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="186" cy="54" r="5" stroke="#38bdf8" stroke-width="2"/>
+      </svg>
+
       <div class="container">
-        <div class="section-eyebrow">Портфолио</div>
-        <h2>Избранные проекты</h2>
+        <div class="works-head">
+          <div>
+            <div class="section-eyebrow">
+              <svg class="fish-mini" viewBox="0 0 24 14" fill="none"><path d="M6 7 C10 2, 17 2, 22 7 C17 12, 10 12, 6 7 Z M6 7 L1 3 L2.5 7 L1 11 Z" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              Свежий улов • -30 м
+            </div>
+            <h2>Избранные проекты</h2>
+          </div>
+          <p class="works-sub">Работы, которые держатся на плаву и выделяются среди конкурентов. Наведите курсор — и в глубине покажется стайка.</p>
+        </div>
+
         <div class="works-grid">
           <div class="work-card tilt-card" onclick="openCardImg(this)">
-            <div class="work-thumb"><span class="work-thumb-ph">Work 01</span><img src="work1.jpg" alt="Проект 1" onerror="this.remove()"></div>
+            <div class="work-thumb">
+              <span class="work-tag">Крупная рыба</span>
+              <span class="work-thumb-ph">Work 01</span>
+              <img src="work1.jpg" alt="Проект 1" onerror="this.remove()">
+            </div>
             <div class="work-body"><div class="work-title">Название проекта 01</div><div class="work-desc">Краткое описание задачи и формата макета</div></div>
           </div>
+
           <div class="work-card tilt-card" onclick="openCardImg(this)">
-            <div class="work-thumb"><span class="work-thumb-ph">Work 02</span><img src="work2.jpg" alt="Проект 2" onerror="this.remove()"></div>
+            <div class="work-thumb">
+              <span class="work-tag">Глубокий цвет</span>
+              <span class="work-thumb-ph">Work 02</span>
+              <img src="work2.jpg" alt="Проект 2" onerror="this.remove()">
+            </div>
             <div class="work-body"><div class="work-title">Название проекта 02</div><div class="work-desc">Краткое описание задачи и формата макета</div></div>
           </div>
+
           <div class="work-card tilt-card" onclick="openCardImg(this)">
-            <div class="work-thumb"><span class="work-thumb-ph">Work 03</span><img src="work3.jpg" alt="Проект 3" onerror="this.remove()"></div>
+            <div class="work-thumb">
+              <span class="work-tag">В потоке</span>
+              <span class="work-thumb-ph">Work 03</span>
+              <img src="work3.jpg" alt="Проект 3" onerror="this.remove()">
+            </div>
             <div class="work-body"><div class="work-title">Название проекта 03</div><div class="work-desc">Краткое описание задачи и формата макета</div></div>
           </div>
         </div>
@@ -586,9 +490,12 @@
     <!-- === КОНТАКТЫ === -->
     <footer class="contacts reveal" id="contacts">
       <div class="container">
-        <div class="section-eyebrow">Контакты</div>
-        <h2>Обсудить проект</h2>
-        <p class="contacts-sub">Напишите задачу и сроки — отвечу в ближайшее время и предложу формат работы.</p>
+        <div class="section-eyebrow">
+          <svg class="fish-mini" viewBox="0 0 24 14" fill="none"><path d="M6 7 C10 2, 17 2, 22 7 C17 12, 10 12, 6 7 Z M6 7 L1 3 L2.5 7 L1 11 Z" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          На связи • -50 м
+        </div>
+        <h2>Поймаем идею</h2>
+        <p class="contacts-sub">Напишите задачу и сроки — отвечу в ближайшее время и предложу точное визуальное решение.</p>
         <div class="links">
           <a class="link-pill" href="https://t.me/ТВОЙ_НИК" target="_blank">Telegram</a>
           <a class="link-pill" href="mailto:твой@email.com">Email</a>
@@ -602,73 +509,186 @@
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" src="" alt=""></div>
 
   <script>
-    const TELEGRAM_USER = "ТВОЙ_НИК"; // Укажи свой ник без @
+    const TELEGRAM_USER = "ТВОЙ_НИК"; // Укажи свой логин без @
 
-    // === 1. ЖИВОЙ ФОН: ЧАСТИЦЫ ГЛУБИНЫ И ВОЛНЫ ОТ КЛИКОВ ===
+    // === 1. ВЫПЛЫВАЮЩАЯ РЫБКА В ШАПКЕ ===
+    (function initHeroFish() {
+      const fish = document.getElementById('heroFish');
+      if (!fish) return;
+      setTimeout(() => fish.classList.add('emerged'), 350);
+
+      let isDiving = false;
+      fish.addEventListener('click', e => {
+        e.stopPropagation();
+        if (isDiving) return;
+        isDiving = true;
+        fish.classList.remove('emerged');
+        fish.classList.add('diving');
+        setTimeout(() => {
+          fish.classList.remove('diving');
+          fish.classList.add('emerged');
+          isDiving = false;
+        }, 900);
+      });
+    })();
+
+    // === 2. ПОЛУПРОЗРАЧНЫЕ РЫБКИ НА ФОНЕ, РЕАГИРУЮЩИЕ НА КУРСОР ===
     const canvas = document.getElementById('abyssCanvas');
     const ctx = canvas.getContext('2d');
-    const mouse = { x: -999, y: -999, gx: window.innerWidth / 2, gy: window.innerHeight / 2 };
+    const mouse = { x: -999, y: -999, gx: window.innerWidth / 2, gy: window.innerHeight / 2, active: false };
     const ripples = [];
-    let particles = [];
+    let bubbles = [];
+    let shoal = [];
 
-    function resizeCanvas() {
+    function initOcean() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      particles = Array.from({ length: 42 }, () => ({
+      bubbles = Array.from({ length: 26 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 1.8 + 0.6,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: -Math.random() * 0.28 - 0.06,
-        red: Math.random() < 0.28
+        r: Math.random() * 2 + 0.7,
+        vy: -Math.random() * 0.35 - 0.08
       }));
+      shoal = Array.from({ length: 12 }, (_, i) => {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 0.45 + Math.random() * 0.55;
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          angle: ang,
+          size: 0.65 + Math.random() * 0.75,
+          phase: Math.random() * Math.PI * 2,
+          orbitOffset: (i % 2 === 0 ? 1 : -1) * (0.4 + Math.random() * 0.5),
+          alpha: 0.09 + Math.random() * 0.13
+        };
+      });
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    initOcean();
+    window.addEventListener('resize', initOcean);
 
     const glowEl = document.getElementById('cursorGlow');
     window.addEventListener('mousemove', e => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+      mouse.active = true;
     }, { passive: true });
+    window.addEventListener('mouseleave', () => { mouse.active = false; });
 
     window.addEventListener('click', e => {
-      ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 130, alpha: 0.55 });
-      ripples.push({ x: e.clientX, y: e.clientY, r: 2, maxR: 85, alpha: 0.35 });
+      ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 135, alpha: 0.5 });
+      ripples.push({ x: e.clientX, y: e.clientY, r: 2, maxR: 82, alpha: 0.3 });
+      // Ближние рыбки мягко разбегаются от всплеска
+      shoal.forEach(f => {
+        const dx = f.x - e.clientX, dy = f.y - e.clientY;
+        const d = Math.hypot(dx, dy);
+        if (d < 220 && d > 1) {
+          f.vx += (dx / d) * 2.4;
+          f.vy += (dy / d) * 2.4;
+        }
+      });
     });
 
-    function renderAbyss() {
+    function drawGhostFish(f, time) {
+      const wag = Math.sin(time * 0.008 + f.phase) * 4.2;
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.angle);
+      ctx.scale(f.size, f.size);
+
+      // Полупрозрачное тело и голубой абрис
+      ctx.beginPath();
+      ctx.moveTo(18, 0);
+      ctx.quadraticCurveTo(6, -9, -12, -2);
+      ctx.lineTo(-24, -8 + wag);
+      ctx.quadraticCurveTo(-18, wag * 0.4, -24, 8 + wag);
+      ctx.lineTo(-12, 2);
+      ctx.quadraticCurveTo(6, 9, 18, 0);
+      ctx.closePath();
+
+      ctx.fillStyle = `rgba(37, 99, 235, ${(f.alpha * 0.55).toFixed(3)})`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(56, 189, 248, ${(f.alpha * 1.35).toFixed(3)})`;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // Маленькая точка-глаз
+      ctx.beginPath();
+      ctx.arc(10, -1.5, 1.1, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(125, 211, 252, ${(f.alpha * 1.8).toFixed(3)})`;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function renderOcean(time) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Плавное следование алого свечения за курсором
       mouse.gx += (mouse.x - mouse.gx) * 0.1;
       mouse.gy += (mouse.y - mouse.gy) * 0.1;
-      if (glowEl && mouse.x > 0) {
+      if (glowEl && mouse.active) {
         glowEl.style.left = mouse.gx + 'px';
         glowEl.style.top = mouse.gy + 'px';
       }
 
-      // Дрейфующие частицы воды
-      particles.forEach(p => {
-        const dx = p.x - mouse.x, dy = p.y - mouse.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 110 && dist > 1) {
-          p.x += (dx / dist) * 1.2;
-          p.y += (dy / dist) * 1.2;
-        }
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
-        if (p.x < -10) p.x = canvas.width + 10;
-        if (p.x > canvas.width + 10) p.x = -10;
-
+      // Пузырьки глубины
+      bubbles.forEach(b => {
+        b.y += b.vy;
+        if (b.y < -8) { b.y = canvas.height + 8; b.x = Math.random() * canvas.width; }
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.red ? 'rgba(230, 35, 20, 0.42)' : 'rgba(255, 255, 255, 0.18)';
-        ctx.fill();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
       });
 
-      // Расходящиеся круги на воде
+      // Стайка полупрозрачных рыбок
+      shoal.forEach(f => {
+        if (mouse.active) {
+          const dx = mouse.x - f.x, dy = mouse.y - f.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 340 && dist > 68) {
+            // Любопытно подплывают и кружат рядом с курсором
+            const targetAngle = Math.atan2(dy, dx) + f.orbitOffset * 0.35;
+            f.vx += Math.cos(targetAngle) * 0.045;
+            f.vy += Math.sin(targetAngle) * 0.045;
+            f.alpha = Math.min(0.32, f.alpha + 0.004);
+          } else if (dist <= 68 && dist > 1) {
+            // Мягко огибают сам курсор
+            f.vx -= (dx / dist) * 0.09;
+            f.vy -= (dy / dist) * 0.09;
+          } else {
+            f.alpha = Math.max(0.11, f.alpha - 0.002);
+          }
+        }
+
+        // Ограничиваем скорость для плавности
+        const speed = Math.hypot(f.vx, f.vy);
+        if (speed > 2.2) { f.vx = (f.vx / speed) * 2.2; f.vy = (f.vy / speed) * 2.2; }
+        if (speed < 0.45) { f.vx *= 1.02; f.vy *= 1.02; }
+
+        f.x += f.vx;
+        f.y += f.vy;
+
+        // Плавный разворот носом по движению
+        const desired = Math.atan2(f.vy, f.vx);
+        let diff = desired - f.angle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        f.angle += diff * 0.1;
+
+        // Зацикливание по краям экрана
+        const pad = 40;
+        if (f.x < -pad) f.x = canvas.width + pad;
+        if (f.x > canvas.width + pad) f.x = -pad;
+        if (f.y < -pad) f.y = canvas.height + pad;
+        if (f.y > canvas.height + pad) f.y = -pad;
+
+        drawGhostFish(f, time);
+      });
+
+      // Волны от кликов
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         rp.r += (rp.maxR - rp.r) * 0.055 + 0.6;
@@ -676,74 +696,16 @@
         if (rp.alpha < 0.015) { ripples.splice(i, 1); continue; }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(230, 35, 20, ${rp.alpha.toFixed(3)})`;
+        ctx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha.toFixed(3)})`;
         ctx.lineWidth = 1.2;
         ctx.stroke();
       }
 
-      requestAnimationFrame(renderAbyss);
+      requestAnimationFrame(renderOcean);
     }
-    requestAnimationFrame(renderAbyss);
+    requestAnimationFrame(renderOcean);
 
-    // === 2. ПЛАВНИК, ВЫНЫРИВАЮЩИЙ ИЗ ТЕМНОТЫ И УХОДЯЩИЙ НАЗАД ===
-    (function initStealthFin() {
-      const fin = document.getElementById('finGlider');
-      const line = document.getElementById('waterlineGlow');
-      const hero = document.getElementById('heroFrame');
-      if (!fin || !hero) return;
-
-      let dir = 1; // 1 = вправо, -1 = влево
-      let anchorX = 0; // смещение в % от центра
-      let nextAnchorX = 0;
-      let startTime = performance.now();
-      const swimMs = 6400;  // сколько плывёт на виду
-      const hideMs = 1500;  // пауза в темноте
-      const cycleMs = swimMs + hideMs;
-
-      hero.addEventListener('click', e => {
-        const rect = hero.getBoundingClientRect();
-        const rel = ((e.clientX - rect.left) / rect.width - 0.5) * 46;
-        nextAnchorX = Math.max(-22, Math.min(22, rel));
-      });
-
-      function tick(now) {
-        const elapsed = now - startTime;
-        if (elapsed >= cycleMs) {
-          startTime = now;
-          dir *= -1;
-          anchorX = nextAnchorX || (Math.random() * 24 - 12);
-          nextAnchorX = 0;
-        }
-
-        const t = Math.min(1, (now - startTime) / swimMs);
-        if (t < 1) {
-          // Плавная кривая выныривания и ухода обратно в темноту
-          const surface = Math.sin(t * Math.PI);
-          const emerge = Math.pow(surface, 0.72);
-          const travel = (t - 0.5) * 44 * dir;
-          const xPct = anchorX + travel;
-          const yPct = 108 - emerge * 96; // от 108% (в темноте) до 12% (показался)
-          const tilt = (0.5 - t) * 14 * dir;
-
-          fin.style.left = (50 + xPct) + '%';
-          fin.style.transform = `translate(-50%, ${yPct.toFixed(1)}%) scaleX(${dir}) rotate(${tilt.toFixed(1)}deg)`;
-          fin.style.opacity = Math.min(1, surface * 2.2).toFixed(3);
-
-          if (line) {
-            line.style.left = (50 + xPct) + '%';
-            line.style.transform = `translateX(-50%) scaleX(${(0.35 + emerge * 0.95).toFixed(2)})`;
-            line.style.opacity = (surface * 0.8).toFixed(3);
-          }
-        } else {
-          fin.style.opacity = '0';
-          if (line) line.style.opacity = '0';
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    })();
-
-    // === 3. 3D-НАКЛОН ГЛАВНОГО ЭКРАНА И КАРТОЧЕК ===
+    // === 3. 3D-НАКЛОН ШАПКИ И КАРТОЧЕК ===
     function attachTilt(el, maxDeg) {
       el.addEventListener('mousemove', e => {
         const r = el.getBoundingClientRect();
@@ -753,12 +715,11 @@
       });
       el.addEventListener('mouseleave', () => { el.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
     }
-    attachTilt(document.getElementById('heroFrame'), 4.5);
+    attachTilt(document.getElementById('heroFrame'), 3.8);
     document.querySelectorAll('.tilt-card').forEach(c => attachTilt(c, 7));
 
     // === 4. ПЕРЕТАСКИВАЕМАЯ ДУГА ВИЗИТОК ===
     let isDraggingArc = false, dragDist = 0;
-
     function openCardImg(el) {
       const img = el.querySelector('img');
       if (img && img.naturalWidth > 0) {
@@ -770,7 +731,6 @@
     (function initArcCarousel() {
       const stage = document.getElementById('arcStage');
       if (!stage) return;
-
       const originals = Array.from(stage.querySelectorAll('.arc-card'));
       while (stage.children.length < 8 && originals.length > 0) {
         originals.forEach(card => { if (stage.children.length < 8) stage.appendChild(card.cloneNode(true)); });
@@ -779,54 +739,35 @@
       const count = cards.length;
       let angleOffset = 0, velocity = 0, isPaused = false, lastX = 0;
 
-      cards.forEach(card => {
-        card.addEventListener('click', () => { if (dragDist < 8) openCardImg(card); });
-      });
-
+      cards.forEach(card => card.addEventListener('click', () => { if (dragDist < 8) openCardImg(card); }));
       stage.addEventListener('mouseenter', () => { isPaused = true; });
       stage.addEventListener('mouseleave', () => { isPaused = false; });
 
       stage.addEventListener('pointerdown', e => {
-        isDraggingArc = true;
-        dragDist = 0;
-        lastX = e.clientX;
-        velocity = 0;
-        stage.classList.add('dragging');
-        stage.setPointerCapture(e.pointerId);
+        isDraggingArc = true; dragDist = 0; lastX = e.clientX; velocity = 0;
+        stage.classList.add('dragging'); stage.setPointerCapture(e.pointerId);
       });
-
       stage.addEventListener('pointermove', e => {
         if (!isDraggingArc) return;
-        const dx = e.clientX - lastX;
-        lastX = e.clientX;
-        dragDist += Math.abs(dx);
-        angleOffset += dx * 0.24;
-        velocity = dx * 0.24;
+        const dx = e.clientX - lastX; lastX = e.clientX; dragDist += Math.abs(dx);
+        angleOffset += dx * 0.24; velocity = dx * 0.24;
       });
-
       const stopDrag = () => { isDraggingArc = false; stage.classList.remove('dragging'); };
       stage.addEventListener('pointerup', stopDrag);
       stage.addEventListener('pointercancel', stopDrag);
-
-      window.nudgeArc = function(dir) { velocity += dir * 3.8; };
+      window.nudgeArc = dir => { velocity += dir * 3.8; };
 
       function animate() {
         if (!isDraggingArc) {
-          if (Math.abs(velocity) > 0.04) {
-            angleOffset += velocity;
-            velocity *= 0.93;
-          } else if (!isPaused) {
-            angleOffset += 0.1;
-          }
+          if (Math.abs(velocity) > 0.04) { angleOffset += velocity; velocity *= 0.93; }
+          else if (!isPaused) angleOffset += 0.1;
         }
-
         const w = stage.clientWidth, isSmall = w < 440;
         const cardW = isSmall ? 184 : 242, cardH = isSmall ? 104 : 138;
         const radius = isSmall ? 245 : 355, cx = w / 2, topY = isSmall ? 95 : 120;
 
         cards.forEach((card, i) => {
-          card.style.width = cardW + 'px';
-          card.style.height = cardH + 'px';
+          card.style.width = cardW + 'px'; card.style.height = cardH + 'px';
           let deg = (((i * (360 / count) + angleOffset) % 360) + 360) % 360;
           if (deg > 180) deg -= 360;
           const rad = deg * Math.PI / 180, cosA = Math.cos(rad), sinA = Math.sin(rad);
@@ -844,7 +785,7 @@
       requestAnimationFrame(animate);
     })();
 
-    // === 5. ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР ВИЗИТОК ===
+    // === 5. КАЛЬКУЛЯТОР ВИЗИТОК ===
     (function initPriceCalc() {
       const items = document.querySelectorAll('#priceList .price-item');
       const addons = document.querySelectorAll('#addonsRow .addon-chip');
@@ -852,37 +793,21 @@
       const btn = document.getElementById('orderBtn');
 
       function updateOrder() {
-        const activeItem = document.querySelector('#priceList .price-item.selected');
-        let sum = Number(activeItem?.dataset.price || 0);
-        const parts = [activeItem?.dataset.name || 'Визитка'];
-
+        const active = document.querySelector('#priceList .price-item.selected');
+        let sum = Number(active?.dataset.price || 0);
+        const parts = [active?.dataset.name || 'Визитка'];
         addons.forEach(a => {
-          if (a.classList.contains('active')) {
-            sum += Number(a.dataset.price || 0);
-            parts.push(a.dataset.name);
-          }
+          if (a.classList.contains('active')) { sum += Number(a.dataset.price || 0); parts.push(a.dataset.name); }
         });
-
         totalEl.innerHTML = `от ${sum} <span>$</span>`;
-        const msg = encodeURIComponent(`Здравствуйте! Интересует макет: ${parts.join(', ')} (ориентир от ${sum} $).`);
-        btn.href = `https://t.me/${TELEGRAM_USER}?text=${msg}`;
+        btn.href = `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(`Здравствуйте! Интересует макет: ${parts.join(', ')} (ориентир от ${sum} $).`)}`;
       }
-
-      items.forEach(it => it.addEventListener('click', () => {
-        items.forEach(x => x.classList.remove('selected'));
-        it.classList.add('selected');
-        updateOrder();
-      }));
-
-      addons.forEach(a => a.addEventListener('click', () => {
-        a.classList.toggle('active');
-        updateOrder();
-      }));
-
+      items.forEach(it => it.addEventListener('click', () => { items.forEach(x => x.classList.remove('selected')); it.classList.add('selected'); updateOrder(); }));
+      addons.forEach(a => a.addEventListener('click', () => { a.classList.toggle('active'); updateOrder(); }));
       updateOrder();
     })();
 
-    // === 6. СКРОЛЛ-ПОЯВЛЕНИЕ И ТОЧКИ НАВИГАЦИИ ===
+    // === 6. ПОЯВЛЕНИЕ СЕКЦИЙ И ТОЧКИ ГЛУБИНЫ ===
     const observer = new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
     }, { threshold: 0.12 });
