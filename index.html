@@ -24,7 +24,7 @@
     html { scroll-behavior: smooth; }
     body { font-family: "Montserrat", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
 
-    /* Живой фон: рыбки + удильщик + корм + сонар + салют вайба */
+    /* Живой фон: рыбки + удильщик + корм + салют вайба */
     #abyssCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
     .cursor-glow {
       position: fixed; top: 0; left: 0; width: 390px; height: 390px; border-radius: 50%;
@@ -33,51 +33,14 @@
     }
     @media (pointer: coarse) { .cursor-glow { display: none; } }
 
-    /* Режим «Фонарик дайвера» */
-    .flashlight-overlay {
-      position: fixed; inset: 0; pointer-events: none; z-index: 45; opacity: 0; transition: opacity 0.45s ease;
-      background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), transparent 0%, rgba(3, 5, 10, 0.45) 56%, rgba(2, 3, 6, 0.95) 100%);
+    /* Небольшая ненавязчивая подсказка про двойной клик */
+    .feed-hint {
+      position: fixed; left: 22px; bottom: 18px; z-index: 40;
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(148, 163, 184, 0.65); background: none; border: none;
+      font-family: inherit; cursor: pointer; transition: color 0.2s, opacity 0.2s;
     }
-    body.flashlight-mode .flashlight-overlay { opacity: 1; }
-
-    /* Режим «Типографские вылеты и CMYK» */
-    .cmyk-overlay { position: fixed; inset: 14px; pointer-events: none; z-index: 46; opacity: 0; transition: opacity 0.35s ease; }
-    body.cmyk-mode .cmyk-overlay { opacity: 1; }
-    .crop { position: absolute; width: 22px; height: 22px; border-color: var(--cyan); border-style: solid; border-width: 0; }
-    .crop.tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
-    .crop.tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
-    .crop.bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
-    .crop.br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
-    .cmyk-bar {
-      position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
-      display: flex; align-items: center; gap: 6px; padding: 3px 10px;
-      background: rgba(6,7,10,0.82); border: 1px solid rgba(56,189,248,0.35);
-      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text);
-    }
-    .swatch { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
-    body.cmyk-mode h2, body.cmyk-mode .hero-wordmark {
-      text-shadow: -2px 0 rgba(0, 225, 255, 0.65), 2px 0 rgba(255, 0, 140, 0.55), 0 1.5px rgba(255, 230, 0, 0.45);
-    }
-    body.cmyk-mode section::after {
-      content: "BLEED 2mm • CMYK • 300 DPI"; position: absolute; right: 28px; bottom: 10px;
-      font-size: 9px; letter-spacing: 0.22em; color: rgba(56,189,248,0.45); pointer-events: none;
-    }
-
-    /* Плавающая мини-панель интерактива (HUD) */
-    .fun-hud {
-      position: fixed; left: 20px; bottom: 20px; z-index: 60;
-      display: flex; align-items: center; gap: 6px; padding: 6px;
-      background: rgba(10, 13, 22, 0.82); border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 999px; backdrop-filter: blur(10px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-    }
-    .hud-btn {
-      border: 1px solid transparent; background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-      padding: 7px 11px; border-radius: 999px; cursor: pointer; transition: 0.2s; white-space: nowrap;
-    }
-    .hud-btn:hover { color: #fff; background: rgba(56, 189, 248, 0.12); }
-    .hud-btn.active { color: #fff; background: rgba(37, 99, 235, 0.35); border-color: var(--cyan); box-shadow: 0 0 14px rgba(56,189,248,0.3); }
+    .feed-hint:hover { color: var(--cyan); }
 
     .page-layer { position: relative; z-index: 2; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
@@ -120,13 +83,12 @@
     .top-cta-link:hover { color: var(--cyan); }
 
     .hero-center { position: relative; margin: 26px auto 128px; width: 100%; max-width: 780px; text-align: center; z-index: 3; }
-    .hero-wordmark { position: relative; font-size: clamp(60px, 12.5vw, 146px); font-weight: 900; line-height: 0.86; letter-spacing: -0.04em; user-select: none; color: #f8fafc; transition: text-shadow 0.3s; }
+    .hero-wordmark { position: relative; font-size: clamp(60px, 12.5vw, 146px); font-weight: 900; line-height: 0.86; letter-spacing: -0.04em; user-select: none; color: #f8fafc; }
     .word-folio { display: block; background: linear-gradient(180deg, #e2e8f0 10%, #64748b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .blue-ring-glow { position: absolute; right: 7%; top: -6px; width: 46px; height: 46px; border-radius: 50%; border: 7px solid var(--blue); box-shadow: 0 0 22px var(--cyan); filter: blur(3px); opacity: 0.85; pointer-events: none; }
     .hero-sub { margin-top: 18px; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); }
     .hero-sub span { color: var(--cyan); }
 
-    /* Облачко реплик рыбки в шапке */
     .fish-speech {
       position: absolute; bottom: 185px; left: 50%; transform: translate(-50%, 10px) scale(0.92);
       z-index: 6; padding: 7px 14px; border-radius: 999px;
@@ -166,7 +128,7 @@
     section { padding: 80px 0; position: relative; }
     .section-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan); margin-bottom: 12px; }
     .fish-mini { width: 20px; height: 12px; flex-shrink: 0; }
-    h2 { font-size: clamp(26px, 3.8vw, 40px); font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; line-height: 1.15; transition: text-shadow 0.3s; }
+    h2 { font-size: clamp(26px, 3.8vw, 40px); font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; line-height: 1.15; }
     .sec-desc { font-size: 14px; color: var(--muted); margin-bottom: 18px; font-weight: 300; }
     .prepress-note { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); opacity: 0.88; margin-bottom: 16px; display: block; }
 
@@ -225,7 +187,7 @@
     .arc-ph-title { font-size: 13px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(241,245,249,0.88); border-top: 1px solid rgba(148,163,184,0.14); padding-top: 10px; }
     .arc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 
-    .stage-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+    .stage-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
     .circle-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; transition: 0.2s; }
     .circle-btn:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 14px var(--cyan-soft); }
     .stage-hint { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-align: center; }
@@ -267,7 +229,7 @@
     }
     .has-img .zoom-badge { display: flex; }
 
-    /* === 3. ЛИСТОВКИ И 3D-ЕВРОБУКЛЕТ === */
+    /* === 3. ЛИСТОВКИ (ИСПРАВЛЕННАЯ ПЛАВНАЯ АНИМАЦИЯ) И 3D-ЕВРОБУКЛЕТ === */
     .booklet-stage { min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
     .trifold-scene { width: 100%; max-width: 540px; height: 295px; perspective: 1400px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .trifold-wrap { display: flex; width: 100%; height: 270px; transform-style: preserve-3d; animation: bookletBreath 6s ease-in-out infinite; }
@@ -297,68 +259,84 @@
     .tri-lines { display: flex; flex-direction: column; gap: 6px; }
     .tri-lines span { height: 2px; background: rgba(148,163,184,0.22); border-radius: 2px; }
 
-    .leaflets-fan { display: none; position: relative; width: 100%; max-width: 460px; height: 295px; align-items: center; justify-content: center; }
-    .leaflets-fan.active { display: flex; }
+    /* Новая плавная карусель листовок (клик выдвигает выбранную в центр, ховер не ломает позицию) */
+    .leaflets-deck { display: none; position: relative; width: 100%; max-width: 500px; height: 295px; align-items: center; justify-content: center; }
+    .leaflets-deck.active { display: flex; }
     .trifold-scene.hidden { display: none; }
+
     .leaflet-card {
-      position: absolute; width: 190px; height: 268px; border-radius: 10px; overflow: hidden;
-      background: linear-gradient(150deg, #1b2234, #0c1018); border: 1px solid rgba(56,189,248,0.3);
-      box-shadow: 0 20px 44px rgba(0,0,0,0.8); padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-      cursor: pointer; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s;
+      position: absolute; width: 192px; height: 268px; border-radius: 10px; overflow: hidden;
+      background: linear-gradient(150deg, #1b2234, #0c1018); border: 1px solid rgba(56,189,248,0.28);
+      box-shadow: 0 20px 44px rgba(0,0,0,0.82); padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; user-select: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.25s, box-shadow 0.3s;
     }
-    .leaflet-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .leaflet-card:nth-child(1) { transform: translateX(-115px) rotate(-10deg) scale(0.92); z-index: 1; }
-    .leaflet-card:nth-child(2) { transform: translateY(-6px) scale(1); z-index: 3; border-color: rgba(56,189,248,0.6); }
-    .leaflet-card:nth-child(3) { transform: translateX(115px) rotate(10deg) scale(0.92); z-index: 2; }
-    .leaflet-card:hover { transform: translateY(-16px) rotate(0deg) scale(1.06) !important; z-index: 10 !important; border-color: var(--cyan); box-shadow: 0 26px 56px rgba(56,189,248,0.25); }
+    .leaflet-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .leaflet-card[data-pos="0"] { transform: translate3d(-126px, 12px, 0) rotate(-7deg) scale(0.88); z-index: 2; opacity: 0.72; }
+    .leaflet-card[data-pos="1"] { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); z-index: 6; opacity: 1; border-color: rgba(56,189,248,0.7); box-shadow: 0 24px 54px rgba(56,189,248,0.2); }
+    .leaflet-card[data-pos="2"] { transform: translate3d(126px, 12px, 0) rotate(7deg) scale(0.88); z-index: 2; opacity: 0.72; }
 
-    /* === 4. ЛОГОТИПЫ + ПРИМЕРКА НА НОСИТЕЛЯХ === */
-    .logos-layout { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 36px; align-items: stretch; margin-bottom: 34px; }
-    .logo-selector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .logo-tile {
-      position: relative; background: rgba(18, 21, 30, 0.85); border: 1px solid var(--line); border-radius: 14px;
-      padding: 24px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-      cursor: pointer; transition: 0.25s; min-height: 158px; text-align: center;
+    .leaflet-card[data-pos="0"]:hover { transform: translate3d(-132px, 0, 0) rotate(-5deg) scale(0.92); opacity: 0.96; border-color: rgba(56,189,248,0.55); }
+    .leaflet-card[data-pos="1"]:hover { transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.03); border-color: var(--cyan); box-shadow: 0 28px 60px rgba(56,189,248,0.28); }
+    .leaflet-card[data-pos="2"]:hover { transform: translate3d(132px, 0, 0) rotate(5deg) scale(0.92); opacity: 0.96; border-color: rgba(56,189,248,0.55); }
+
+    /* === 4. ОТРИСОВКА В ВЕКТОР (ШТОРКА «ДО / ПОСЛЕ») === */
+    .vector-stage { display: flex; flex-direction: column; gap: 16px; }
+    .compare-box {
+      position: relative; width: 100%; height: 370px; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.3); background: #0a0d16;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); cursor: ew-resize; user-select: none; touch-action: pan-y;
+      --pos: 52%;
     }
-    .logo-tile:hover { border-color: rgba(56,189,248,0.55); transform: translateY(-3px); }
-    .logo-tile.active { border-color: var(--cyan); background: rgba(37, 99, 235, 0.14); box-shadow: 0 0 28px rgba(56, 189, 248, 0.18); }
-    .logo-tile-mark { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
-    .logo-tile-mark img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .logo-tile-name { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-    .logo-tile-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+    .compare-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
-    .carriers-panel {
-      background: rgba(14, 17, 26, 0.86); border: 1px solid rgba(56,189,248,0.24); border-radius: 18px;
-      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(6px);
+    /* Слой «ПОСЛЕ» — чёткий вектор и сетка чертежа */
+    .compare-after {
+      background:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, #141c2e 0%, #090c14 100%);
+      background-size: 26px 26px, 26px 26px, 100% 100%;
     }
-    .carriers-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
-    .carriers-title { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
-    .carriers-sub { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); }
-    .carriers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .carrier-card {
-      position: relative; background: linear-gradient(155deg, #161c2b 0%, #0b0e16 100%);
-      border: 1px solid var(--line); border-radius: 12px; height: 152px; overflow: hidden;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.25s;
+    /* Слой «ДО» — обрезается шторкой, имитирует размытый растр */
+    .compare-before {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 4px, transparent 4px 8px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 4px, transparent 4px 8px),
+        #11131a;
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
     }
-    .carrier-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
-    .carrier-label { position: absolute; bottom: 8px; left: 10px; z-index: 4; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); background: rgba(6,7,10,0.72); padding: 2px 7px; border-radius: 4px; }
-    .carrier-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; display: none; }
-    .carrier-photo.loaded { display: block; }
-    .carrier-mockup { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-    .carrier-mockup svg.base-obj { width: 82%; height: 82%; opacity: 0.95; }
-    .carrier-logo-overlay { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-    .carrier-logo-overlay img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6)); }
-    .carrier-logo-overlay svg { width: 100%; height: 100%; }
+    .compare-svg { width: 72%; max-width: 320px; height: auto; display: block; pointer-events: none; }
+    .compare-before .compare-svg { filter: blur(3.4px) contrast(0.85) saturate(0.45); opacity: 0.78; transform: scale(1.015); }
+    .compare-after .compare-svg { filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.35)); }
+    .compare-box.hide-nodes .vec-nodes { opacity: 0; }
+    .vec-nodes { transition: opacity 0.25s; }
 
-    .ov-mug { width: 34px; height: 34px; top: 45%; left: 45%; transform: translate(-50%, -50%); }
-    .ov-sticker { width: 44px; height: 44px; top: 48%; left: 50%; transform: translate(-50%, -50%) rotate(-7deg); }
-    .ov-tshirt { width: 36px; height: 36px; top: 43%; left: 50%; transform: translate(-50%, -50%); }
-    .ov-pen { width: 22px; height: 22px; top: 48%; left: 51%; transform: translate(-50%, -50%) rotate(-32deg); }
+    .compare-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; pointer-events: none; }
+    .compare-photo.loaded { display: block; }
+    .compare-photo.loaded + .compare-svg { display: none; }
 
-    .wide-price-box { background: rgba(14, 17, 26, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; backdrop-filter: blur(5px); }
-    .wide-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; border-top: none; }
-    .wide-price-grid .price-item { flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 10px; border-left-width: 2px; padding: 14px 16px; }
-    .wide-price-grid .price-item.selected { border-color: var(--cyan); }
+    .compare-badge {
+      position: absolute; top: 14px; z-index: 4; padding: 4px 10px; border-radius: 6px;
+      font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      background: rgba(6, 7, 10, 0.78); backdrop-filter: blur(4px); pointer-events: none;
+    }
+    .badge-before { left: 14px; color: var(--muted); border: 1px solid rgba(148, 163, 184, 0.28); }
+    .badge-after { right: 14px; color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.5); }
+
+    /* Линия и круглая ручка шторки */
+    .compare-line {
+      position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px;
+      background: var(--cyan); box-shadow: 0 0 18px var(--cyan); z-index: 6; pointer-events: none;
+      transform: translateX(-50%);
+    }
+    .compare-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #0b101d; border: 2px solid var(--cyan); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+    }
 
     /* === 5. ПРОЧЕЕ РАЗНОЕ («ХЛАМОВНИК») === */
     .misc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -386,8 +364,13 @@
     .misc-cat { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 3px; }
     .misc-title { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 
+    .wide-price-box { background: rgba(14, 17, 26, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; backdrop-filter: blur(5px); }
+    .wide-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; border-top: none; }
+    .wide-price-grid .price-item { flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 10px; border-left-width: 2px; padding: 14px 16px; }
+    .wide-price-grid .price-item.selected { border-color: var(--cyan); }
+
     /* === КОНТАКТЫ И ВАЙБКОДЕР-ПЛАШКА === */
-    .contacts { border-top: 1px solid var(--line); padding: 72px 0 96px; text-align: center; }
+    .contacts { border-top: 1px solid var(--line); padding: 72px 0 88px; text-align: center; }
     .contacts-sub { color: var(--muted); font-size: 14px; font-weight: 300; max-width: 480px; margin: 0 auto 28px; }
     .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 52px; }
     .link-pill { padding: 12px 26px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; transition: 0.2s; }
@@ -425,17 +408,20 @@
       .hero-fish-dock.diving { transform: translate(0, 108%); }
       .fish-speech { left: auto; right: 16px; transform: translate(0, 10px) scale(0.92); bottom: 162px; }
       .fish-speech.show { transform: translate(0, 0) scale(1); }
-      .split-layout, .split-layout.rev, .logos-layout { grid-template-columns: 1fr; gap: 36px; }
-      .split-layout.rev .stacks-wrap { order: -1; }
+      .split-layout, .split-layout.rev { grid-template-columns: 1fr; gap: 36px; }
+      .split-layout.rev .stacks-wrap, .split-layout.rev .vector-stage { order: -1; }
       .wide-price-grid { grid-template-columns: 1fr; }
       .arc-stage { height: 320px; }
       .stacks-scene { gap: 18px; }
       .card-stack { width: 152px; height: 280px; }
       .doorhanger-item { padding-top: 94px; }
+      .leaflet-card { width: 156px; height: 226px; }
+      .leaflet-card[data-pos="0"] { transform: translate3d(-82px, 10px, 0) rotate(-7deg) scale(0.88); }
+      .leaflet-card[data-pos="2"] { transform: translate3d(82px, 10px, 0) rotate(7deg) scale(0.88); }
+      .compare-box { height: 300px; }
       .misc-stage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; min-height: auto; overflow: visible; }
       .misc-item { position: relative; left: auto !important; top: auto !important; width: 100%; transform: none !important; cursor: pointer; }
-      .fun-hud { left: 50%; transform: translateX(-50%); bottom: 12px; gap: 2px; padding: 4px; max-width: 96vw; overflow-x: auto; }
-      .hud-btn { font-size: 9px; padding: 6px 8px; }
+      .feed-hint { left: 14px; bottom: 12px; font-size: 9px; }
       .signature { letter-spacing: 0.24em; font-size: 11px; }
     }
   </style>
@@ -444,27 +430,8 @@
 
   <canvas id="abyssCanvas"></canvas>
   <div class="cursor-glow" id="cursorGlow"></div>
-  <div class="flashlight-overlay" id="flashlightOverlay"></div>
 
-  <!-- Типографский оверлей (метки реза и CMYK) -->
-  <div class="cmyk-overlay" aria-hidden="true">
-    <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
-    <div class="cmyk-bar">
-      <span class="swatch" style="background:#00b7eb"></span>
-      <span class="swatch" style="background:#ec008c"></span>
-      <span class="swatch" style="background:#fff200"></span>
-      <span class="swatch" style="background:#231f20;border:1px solid #64748b"></span>
-      <span>PREPRESS PROOF • 300 DPI</span>
-    </div>
-  </div>
-
-  <!-- Плавающая панель приколов -->
-  <div class="fun-hud" aria-label="Интерактив">
-    <button type="button" class="hud-btn" id="btnFeed" title="Бросить корм рыбкам (или двойной клик по фону)">🫧 Покормить</button>
-    <button type="button" class="hud-btn" id="btnSonar" title="Пустить сонар по глубине">📡 Сонар</button>
-    <button type="button" class="hud-btn" id="btnFlashlight" title="Фонарик дайвера">🔦 Фонарь</button>
-    <button type="button" class="hud-btn" id="btnCmyk" title="Включить метки реза и CMYK">🖨️ Вылеты</button>
-  </div>
+  <button type="button" class="feed-hint" id="feedHint" title="Нажми или сделай двойной клик по фону">🫧 двойной клик — покормить рыбок</button>
 
   <div class="page-layer">
     <nav class="side-nav" aria-label="Навигация">
@@ -472,7 +439,7 @@
       <a href="#vizitki" class="side-dot" data-depth="-10 м" title="Визитки"></a>
       <a href="#flyers" class="side-dot" data-depth="-20 м" title="Флаеры и дорхенгеры"></a>
       <a href="#booklets" class="side-dot" data-depth="-30 м" title="Листовки и буклеты"></a>
-      <a href="#logos" class="side-dot" data-depth="-40 м" title="Логотипы"></a>
+      <a href="#vector" class="side-dot" data-depth="-40 м" title="Отрисовка в вектор"></a>
       <a href="#misc" class="side-dot" data-depth="-50 м" title="Прочее разное"></a>
       <a href="#contacts" class="side-dot" data-depth="-60 м" title="Контакты"></a>
     </nav>
@@ -492,11 +459,11 @@
             <span>PORT</span>
             <span class="word-folio">FOLIO</span>
           </div>
-          <p class="hero-sub">Дизайн с характером <span>•</span> двойной клик кормит рыбок</p>
+          <p class="hero-sub">Дизайн с характером <span>•</span> чистота и глубина</p>
         </div>
 
         <div class="hero-meta">
-          <div class="spec-block">ГРАФИЧЕСКИЙ<br>ДИЗАЙНЕР<br>ПОЛИГРАФИЯ • ЛОГО</div>
+          <div class="spec-block">ГРАФИЧЕСКИЙ<br>ДИЗАЙНЕР<br>ПОЛИГРАФИЯ • ВЕКТОР</div>
           <div class="hero-right-meta">
             <div class="hero-socials">
               <a href="https://t.me/ТВОЙ_НИК" target="_blank">@ТВОЙ_НИК</a>
@@ -506,7 +473,6 @@
           </div>
         </div>
 
-        <!-- Реплики рыбки + сама выплывающая рыбка -->
         <div class="fish-speech" id="fishSpeech">CMYK проверен 👍</div>
         <div class="hero-fish-dock" id="heroFish" title="Кликни на рыбку">
           <div class="hero-fish-inner">
@@ -688,10 +654,23 @@
               </div>
             </div>
 
-            <div class="leaflets-fan" id="leafletsFan">
-              <div class="leaflet-card" onclick="openCardImg(this)"><div class="arc-ph-top"><span>A5</span><span class="arc-ph-dot"></span></div><div class="arc-ph-title">Листовка 01</div><img src="listovka1.jpg" alt="Листовка 1" onerror="this.remove()"></div>
-              <div class="leaflet-card" onclick="openCardImg(this)"><div class="arc-ph-top"><span>A4</span><span class="arc-ph-dot"></span></div><div class="arc-ph-title">Листовка 02</div><img src="listovka2.jpg" alt="Листовка 2" onerror="this.remove()"></div>
-              <div class="leaflet-card" onclick="openCardImg(this)"><div class="arc-ph-top"><span>A5</span><span class="arc-ph-dot"></span></div><div class="arc-ph-title">Листовка 03</div><img src="listovka3.jpg" alt="Листовка 3" onerror="this.remove()"></div>
+            <!-- Починенные листовки: клик по боковой выдвигает её в центр -->
+            <div class="leaflets-deck" id="leafletsDeck">
+              <div class="leaflet-card" data-pos="0" title="Клик — выбрать или увеличить">
+                <div class="arc-ph-top"><span>A5</span><span class="arc-ph-dot"></span></div>
+                <div class="arc-ph-title">Листовка 01</div>
+                <img src="listovka1.jpg" alt="Листовка 1" onerror="this.remove()">
+              </div>
+              <div class="leaflet-card" data-pos="1" title="Клик — выбрать или увеличить">
+                <div class="arc-ph-top"><span>A4</span><span class="arc-ph-dot"></span></div>
+                <div class="arc-ph-title">Листовка 02</div>
+                <img src="listovka2.jpg" alt="Листовка 2" onerror="this.remove()">
+              </div>
+              <div class="leaflet-card" data-pos="2" title="Клик — выбрать или увеличить">
+                <div class="arc-ph-top"><span>A5</span><span class="arc-ph-dot"></span></div>
+                <div class="arc-ph-title">Листовка 03</div>
+                <img src="listovka3.jpg" alt="Листовка 3" onerror="this.remove()">
+              </div>
             </div>
 
             <div class="stage-controls">
@@ -737,84 +716,72 @@
 
     <div class="wave-divider" aria-hidden="true"><svg viewBox="0 0 240 22" fill="none"><path d="M2 11 Q 32 2, 62 11 T 122 11 T 182 11 T 238 11" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/></svg></div>
 
-    <!-- === 4. ЛОГОТИПЫ + ПРИМЕРКА НА НОСИТЕЛЯХ === -->
-    <section class="reveal" id="logos">
+    <!-- === 4. ОТРИСОВКА В ВЕКТОР (ИНТЕРАКТИВ «ДО / ПОСЛЕ») === -->
+    <section class="reveal" id="vector">
       <div class="container">
-        <div class="section-eyebrow">
-          <svg class="fish-mini" viewBox="0 0 24 14" fill="none"><path d="M6 7 C10 2, 17 2, 22 7 C17 12, 10 12, 6 7 Z M6 7 L1 3 L2.5 7 L1 11 Z" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          Айдентика • -40 м
-        </div>
-        <h2>Логотипы</h2>
-        <p class="sec-desc">Кликните на любой логотип слева — в мини-витрине справа сразу покажется, как знак работает на кружке, стикере, футболке и ручке.</p>
+        <div class="split-layout rev">
+          <div class="price-scope">
+            <div class="section-eyebrow">
+              <svg class="fish-mini" viewBox="0 0 24 14" fill="none"><path d="M6 7 C10 2, 17 2, 22 7 C17 12, 10 12, 6 7 Z M6 7 L1 3 L2.5 7 L1 11 Z" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              Векторизация • -40 м
+            </div>
+            <h2>Отрисовка в вектор</h2>
+            <p class="sec-desc">Перевожу размытые картинки, старые логотипы, фото с телефона и бумажные эскизы в чистый масштабируемый вектор вручную по кривым — без кривой автотрассировки.</p>
+            <span class="prepress-note">Отдаю CDR, AI, EPS, SVG, PDF • Под печать, плоттер, лазер и вышивку (BYN)</span>
 
-        <div class="logos-layout">
-          <div class="logo-selector-grid" id="logoSelector"></div>
-
-          <div class="carriers-panel">
-            <div class="carriers-head">
-              <div class="carriers-title" id="activeLogoName">Логотип 01</div>
-              <div class="carriers-sub">Примерка на носителях</div>
+            <div class="price-list">
+              <div class="price-item" data-name="Векторизация простая (значок, текст, простой логотип)" data-price="25">
+                <div><div class="price-name">Простая отрисовка</div><div class="price-note">Геометрический логотип, иконка, надпись или контур</div></div>
+                <div class="price-val">от 25 <span>BYN</span></div>
+              </div>
+              <div class="price-item selected" data-name="Векторизация средняя (лого с деталями, штамп, схема)" data-price="45">
+                <div><div class="price-name">Средняя сложность</div><div class="price-note">Логотип со сложной графикой, печать, эмблема, схема</div></div>
+                <div class="price-val">от 45 <span>BYN</span></div>
+              </div>
+              <div class="price-item" data-name="Векторизация сложная (иллюстрация, орнамент, герб)" data-price="80">
+                <div><div class="price-name">Сложная иллюстрация</div><div class="price-note">Много деталей, градиенты, орнамент, отрисовка с фото</div></div>
+                <div class="price-val">от 80 <span>BYN</span></div>
+              </div>
             </div>
 
-            <div class="carriers-grid">
-              <div class="carrier-card" data-carrier="mug" onclick="openCarrierImg(this)">
-                <img class="carrier-photo" alt="На кружке">
-                <div class="carrier-mockup">
-                  <svg class="base-obj" viewBox="0 0 160 120" fill="none"><path d="M108 38 H122 C134 38 134 80 122 80 H108" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/><rect x="38" y="22" width="72" height="78" rx="10" fill="#101522" stroke="#38bdf8" stroke-width="2"/><ellipse cx="74" cy="24" rx="35" ry="6" fill="#192236" stroke="#38bdf8" stroke-width="1.5"/></svg>
-                  <div class="carrier-logo-overlay ov-mug"></div>
-                </div>
-                <span class="carrier-label">Кружка</span>
-              </div>
+            <div class="addons-row">
+              <button type="button" class="addon-chip" data-name="контур под плоттер / лазерную резку" data-price="15">+ Контур под плоттер / лазер (+15 BYN)</button>
+              <button type="button" class="addon-chip" data-name="срочно за 24ч" data-price="20">+ Срочно 24ч (+20 BYN)</button>
+            </div>
 
-              <div class="carrier-card" data-carrier="sticker" onclick="openCarrierImg(this)">
-                <img class="carrier-photo" alt="На стикере">
-                <div class="carrier-mockup">
-                  <svg class="base-obj" viewBox="0 0 160 120" fill="none"><circle cx="80" cy="60" r="42" fill="#0d1322" stroke="#7dd3fc" stroke-width="3.5" stroke-dasharray="6 4"/><circle cx="80" cy="60" r="36" fill="#141c2f" stroke="#38bdf8" stroke-width="1.5"/><path d="M108 82 Q96 84 94 96" stroke="#38bdf8" stroke-width="1.5" fill="none"/></svg>
-                  <div class="carrier-logo-overlay ov-sticker"></div>
-                </div>
-                <span class="carrier-label">Стикер</span>
-              </div>
-
-              <div class="carrier-card" data-carrier="tshirt" onclick="openCarrierImg(this)">
-                <img class="carrier-photo" alt="На футболке">
-                <div class="carrier-mockup">
-                  <svg class="base-obj" viewBox="0 0 160 120" fill="none"><path d="M56 18 L34 26 L22 48 L38 56 L46 44 V104 H114 V44 L122 56 L138 48 L126 26 L104 18 Q80 30 56 18 Z" fill="#101522" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/></svg>
-                  <div class="carrier-logo-overlay ov-tshirt"></div>
-                </div>
-                <span class="carrier-label">Футболка</span>
-              </div>
-
-              <div class="carrier-card" data-carrier="pen" onclick="openCarrierImg(this)">
-                <img class="carrier-photo" alt="На ручке">
-                <div class="carrier-mockup">
-                  <svg class="base-obj" viewBox="0 0 160 120" fill="none"><g transform="rotate(-32 80 60)"><rect x="26" y="49" width="96" height="22" rx="10" fill="#101522" stroke="#38bdf8" stroke-width="2"/><path d="M122 52 L144 60 L122 68 Z" fill="#1b2640" stroke="#38bdf8" stroke-width="1.6"/><path d="M36 49 V43 H74" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><line x1="112" y1="49" x2="112" y2="71" stroke="#38bdf8" stroke-width="1.5"/></g></svg>
-                  <div class="carrier-logo-overlay ov-pen"></div>
-                </div>
-                <span class="carrier-label">Ручка</span>
-              </div>
+            <div class="order-bar">
+              <div><div class="order-total-label">Ориентировочно</div><div class="order-total-sum">от 45 <span>BYN</span></div></div>
+              <a class="btn-strict order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Отправить файл</a>
             </div>
           </div>
-        </div>
 
-        <div class="wide-price-box price-scope">
-          <span class="prepress-note">Разработка логотипа и подготовка векторных файлов под печать и веб • Прайс в BYN</span>
-          <div class="price-list wide-price-grid">
-            <div class="price-item" data-name="Логотип — Старт (или отрисовка в вектор)" data-price="180">
-              <div><div class="price-name">Базовый</div><div class="price-note">2 концепции, 2 круга правок, исходники (CDR/AI/SVG/PNG). Отрисовка эскиза в вектор — от 50 BYN</div></div>
-              <div class="price-val">от 180 <span>BYN</span></div>
+          <div class="vector-stage">
+            <div class="compare-box" id="compareBox">
+              <span class="compare-badge badge-before">Растр • JPG / фото</span>
+              <span class="compare-badge badge-after">Вектор • CDR / SVG</span>
+
+              <div class="compare-layer compare-after" id="compareAfter">
+                <img class="compare-photo" id="vecImgAfter" alt="Вектор">
+                <div class="compare-svg" id="vecSvgAfter"></div>
+              </div>
+
+              <div class="compare-layer compare-before" id="compareBefore">
+                <img class="compare-photo" id="vecImgBefore" alt="Растр">
+                <div class="compare-svg" id="vecSvgBefore"></div>
+              </div>
+
+              <div class="compare-line" id="compareLine">
+                <div class="compare-knob">↔</div>
+              </div>
             </div>
-            <div class="price-item selected" data-name="Логотип — Оптима + носители" data-price="320">
-              <div><div class="price-name">Оптима + носители</div><div class="price-note">3 концепции, ч/б и инверсные версии, примерка на сувенирке и мерче</div></div>
-              <div class="price-val">от 320 <span>BYN</span></div>
+
+            <div class="stage-controls">
+              <button type="button" class="mini-btn active" onclick="setVectorExample(0, this)">Логотип</button>
+              <button type="button" class="mini-btn" onclick="setVectorExample(1, this)">Иллюстрация</button>
+              <button type="button" class="mini-btn" onclick="setVectorExample(2, this)">Штамп / схема</button>
+              <button type="button" class="mini-btn active" id="toggleNodesBtn" onclick="toggleVecNodes(this)">Узлы</button>
             </div>
-            <div class="price-item" data-name="Логотип + мини-логобук" data-price="550">
-              <div><div class="price-name">Логобук / гайдлайн</div><div class="price-note">Знак, палитра CMYK/RGB/Pantone, шрифты, охранное поле и правила нанесения</div></div>
-              <div class="price-val">от 550 <span>BYN</span></div>
-            </div>
-          </div>
-          <div class="order-bar">
-            <div><div class="order-total-label">Ориентировочно</div><div class="order-total-sum">от 320 <span>BYN</span></div></div>
-            <a class="btn-strict order-btn" href="https://t.me/ТВОЙ_НИК" target="_blank">Заказать логотип</a>
+            <div class="stage-hint">Потяните шторку влево или вправо</div>
           </div>
         </div>
       </div>
@@ -905,14 +872,10 @@
       const fish = document.getElementById('heroFish');
       const speech = document.getElementById('fishSpeech');
       if (!fish) return;
-      const phrases = [
-        'CMYK проверен 👍', 'Шрифты в кривых!', 'Вылеты на месте ✨',
-        '300 DPI, погнали!', 'Удильщик одобряет 🐟', 'Без правок в пятницу!'
-      ];
+      const phrases = ['CMYK проверен 👍', 'Шрифты в кривых!', 'Вылеты на месте ✨', '300 DPI, погнали!', 'Удильщик одобряет 🐟', 'Без правок в пятницу!'];
       let phraseIdx = 0, isDiving = false, speechTimer = null;
 
       setTimeout(() => fish.classList.add('emerged'), 350);
-
       fish.addEventListener('click', e => {
         e.stopPropagation();
         if (speech) {
@@ -928,12 +891,12 @@
       });
     })();
 
-    // === 2. ОКЕАН: РЫБКИ + УДИЛЬЩИК + КОРМ + СОНАР + САЛЮТ ВАЙБА ===
+    // === 2. ОКЕАН: РЫБКИ + УДИЛЬЩИК + КОРМ ПО ДВОЙНОМУ КЛИКУ + САЛЮТ ВАЙБА ===
     const canvas = document.getElementById('abyssCanvas');
     const ctx = canvas.getContext('2d');
     const mouse = { x: -999, y: -999, gx: window.innerWidth / 2, gy: window.innerHeight / 2, active: false, lastMove: 0 };
     const ripples = [], pellets = [], vibeParticles = [];
-    let bubbles = [], shoal = [], sonarBoostUntil = 0;
+    let bubbles = [], shoal = [];
     const angler = { x: -140, y: window.innerHeight * 0.65, vx: 0, vy: 0, angle: 0, flip: 1, alpha: 0, spookUntil: 0 };
 
     function initOcean() {
@@ -948,95 +911,42 @@
     window.addEventListener('resize', initOcean);
 
     const glowEl = document.getElementById('cursorGlow');
-    function updatePointer(x, y) {
-      mouse.x = x; mouse.y = y; mouse.active = true; mouse.lastMove = performance.now();
-      document.documentElement.style.setProperty('--mx', x + 'px');
-      document.documentElement.style.setProperty('--my', y + 'px');
-    }
-    window.addEventListener('mousemove', e => updatePointer(e.clientX, e.clientY), { passive: true });
-    window.addEventListener('touchmove', e => { if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; mouse.lastMove = performance.now(); }, { passive: true });
     window.addEventListener('mouseleave', () => { mouse.active = false; });
 
     function dropFood(x, y) {
       for (let i = 0; i < 7; i++) {
-        pellets.push({
-          x: x + (Math.random() - 0.5) * 70,
-          y: y + (Math.random() - 0.5) * 40,
-          vx: (Math.random() - 0.5) * 0.5,
-          vy: 0.25 + Math.random() * 0.45,
-          r: 2.2 + Math.random() * 1.8,
-          life: 1
-        });
+        pellets.push({ x: x + (Math.random() - 0.5) * 70, y: y + (Math.random() - 0.5) * 40, vx: (Math.random() - 0.5) * 0.5, vy: 0.25 + Math.random() * 0.45, r: 2.2 + Math.random() * 1.8, life: 1 });
       }
       ripples.push({ x, y, r: 4, maxR: 110, alpha: 0.55, thick: 1.4 });
-    }
-
-    function triggerSonar(x, y) {
-      sonarBoostUntil = performance.now() + 3200;
-      angler.spookUntil = 0;
-      const maxR = Math.hypot(canvas.width, canvas.height) * 0.85;
-      ripples.push({ x, y, r: 8, maxR, alpha: 0.75, thick: 2.2, sonar: true });
-      setTimeout(() => ripples.push({ x, y, r: 8, maxR: maxR * 0.8, alpha: 0.45, thick: 1.4, sonar: true }), 220);
-      shoal.forEach(f => { f.glow = 1; });
     }
 
     window.addEventListener('click', e => {
       ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 130, alpha: 0.48, thick: 1.2 });
       shoal.forEach(f => { const dx = f.x - e.clientX, dy = f.y - e.clientY, d = Math.hypot(dx, dy); if (d < 200 && d > 1) { f.vx += (dx / d) * 2.1; f.vy += (dy / d) * 2.1; } });
-      if (performance.now() > sonarBoostUntil) {
-        const adx = angler.x - e.clientX, ady = angler.y - e.clientY, ad = Math.hypot(adx, ady) || 1;
-        angler.vx += (adx / ad) * 3; angler.vy += (ady / ad) * 3; angler.spookUntil = performance.now() + 2200;
-      }
+      const adx = angler.x - e.clientX, ady = angler.y - e.clientY, ad = Math.hypot(adx, ady) || 1;
+      angler.vx += (adx / ad) * 3; angler.vy += (ady / ad) * 3; angler.spookUntil = performance.now() + 2200;
     });
-
     window.addEventListener('dblclick', e => dropFood(e.clientX, e.clientY));
-
-    // Кнопки панели приколов (HUD)
-    document.getElementById('btnFeed').addEventListener('click', e => {
+    document.getElementById('feedHint').addEventListener('click', e => {
       e.stopPropagation();
-      dropFood(window.innerWidth * (0.3 + Math.random() * 0.4), window.innerHeight * 0.35);
-    });
-    document.getElementById('btnSonar').addEventListener('click', e => {
-      e.stopPropagation();
-      triggerSonar(window.innerWidth / 2, window.innerHeight / 2);
-    });
-    document.getElementById('btnFlashlight').addEventListener('click', function(e) {
-      e.stopPropagation();
-      this.classList.toggle('active', document.body.classList.toggle('flashlight-mode'));
-    });
-    document.getElementById('btnCmyk').addEventListener('click', function(e) {
-      e.stopPropagation();
-      this.classList.toggle('active', document.body.classList.toggle('cmyk-mode'));
+      dropFood(window.innerWidth * (0.28 + Math.random() * 0.44), window.innerHeight * 0.38);
     });
 
-    // Вайбкодер-кнопка с салютом и счётчиком
+    // Вайбкодер-кнопка
     (function initVibeButton() {
-      const btn = document.getElementById('vibeBtn');
-      const status = document.getElementById('vibeStatus');
-      const tags = ['{ }', 'CMYK', '300 DPI', '✦', '🐟', '⚡', 'HTML', 'BYN'];
-      const remarks = [
-        'Собрано на чистом энтузиазме и кофе',
-        'Удильщик официально одобрил код',
-        'Ни один макет при вёрстке не пострадал',
-        'Вайб-индекс пробил дно Марианской впадины',
-        'Кривые ровные, теги закрыты, душа спокойна'
-      ];
+      const btn = document.getElementById('vibeBtn'), status = document.getElementById('vibeStatus');
+      const tags = ['{ }', 'CMYK', '300 DPI', '✦', '🐟', '⚡', 'SVG', 'BYN'];
+      const remarks = ['Собрано на чистом энтузиазме и кофе', 'Удильщик официально одобрил код', 'Ни один макет при вёрстке не пострадал', 'Вайб-индекс пробил дно Марианской впадины', 'Кривые ровные, теги закрыты, душа спокойна'];
       let clicks = 0;
 
       btn.addEventListener('click', e => {
         e.stopPropagation();
         clicks++;
-        const r = btn.getBoundingClientRect();
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         for (let i = 0; i < 16; i++) {
-          const ang = -Math.PI * Math.random() - (Math.random() - 0.5) * 0.8;
-          const spd = 2.6 + Math.random() * 4.2;
-          vibeParticles.push({
-            x: cx + (Math.random() - 0.5) * 60, y: cy,
-            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5,
-            text: tags[Math.floor(Math.random() * tags.length)],
-            alpha: 1, rot: (Math.random() - 0.5) * 0.4
-          });
+          const ang = -Math.PI * Math.random() - (Math.random() - 0.5) * 0.8, spd = 2.6 + Math.random() * 4.2;
+          vibeParticles.push({ x: cx + (Math.random() - 0.5) * 60, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5, text: tags[Math.floor(Math.random() * tags.length)], alpha: 1, rot: (Math.random() - 0.5) * 0.4 });
         }
         ripples.push({ x: cx, y: cy, r: 8, maxR: 220, alpha: 0.65, thick: 1.6 });
         status.textContent = `уровень вайба: +${clicks * 100}% • ${remarks[(clicks - 1) % remarks.length]}`;
@@ -1045,8 +955,7 @@
     })();
 
     function drawGhostFish(f, time) {
-      const wag = Math.sin(time * 0.008 + f.phase) * 4.2;
-      const a = Math.min(0.85, f.alpha + f.glow * 0.45);
+      const wag = Math.sin(time * 0.008 + f.phase) * 4.2, a = Math.min(0.85, f.alpha + f.glow * 0.45);
       ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.angle); ctx.scale(f.size, f.size);
       ctx.beginPath(); ctx.moveTo(18, 0); ctx.quadraticCurveTo(6, -9, -12, -2); ctx.lineTo(-24, -8 + wag); ctx.quadraticCurveTo(-18, wag * 0.4, -24, 8 + wag); ctx.lineTo(-12, 2); ctx.quadraticCurveTo(6, 9, 18, 0); ctx.closePath();
       ctx.fillStyle = `rgba(37, 99, 235, ${(a * 0.55).toFixed(3)})`; ctx.fill();
@@ -1083,29 +992,20 @@
 
       bubbles.forEach(b => { b.y += b.vy; if (b.y < -8) { b.y = canvas.height + 8; b.x = Math.random() * canvas.width; } ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)'; ctx.lineWidth = 0.8; ctx.stroke(); });
 
-      // Корм (планктон)
       for (let i = pellets.length - 1; i >= 0; i--) {
         const p = pellets[i];
-        p.x += p.vx + Math.sin(time * 0.004 + i) * 0.15;
-        p.y += p.vy; p.life -= 0.0018;
+        p.x += p.vx + Math.sin(time * 0.004 + i) * 0.15; p.y += p.vy; p.life -= 0.0018;
         if (p.y > canvas.height + 10 || p.life <= 0) { pellets.splice(i, 1); continue; }
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(125, 211, 252, ${(p.life * 0.9).toFixed(3)})`;
         ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
       }
 
-      // Удильщик
-      const sonarOn = time < sonarBoostUntil;
-      const isSpooked = time < angler.spookUntil && !sonarOn;
-      const isCursorAlive = mouse.active && (time - mouse.lastMove < 7000);
-      const targetA = sonarOn ? 0.86 : ((isCursorAlive && !isSpooked) ? 0.56 : 0);
-      angler.alpha += (targetA - angler.alpha) * (isSpooked ? 0.08 : 0.03);
-
-      if ((isCursorAlive || sonarOn) && !isSpooked) {
-        const tx = isCursorAlive ? mouse.x : canvas.width * 0.5;
-        const ty = isCursorAlive ? mouse.y : canvas.height * 0.5;
-        if (angler.alpha < 0.04) { const a = Math.random() * Math.PI * 2; angler.x = tx + Math.cos(a) * 280; angler.y = ty + Math.sin(a) * 280; }
-        const dx = tx - angler.x, dy = ty - angler.y, dist = Math.hypot(dx, dy) || 1;
+      const isSpooked = time < angler.spookUntil, isCursorAlive = mouse.active && (time - mouse.lastMove < 7000);
+      angler.alpha += (((isCursorAlive && !isSpooked) ? 0.56 : 0) - angler.alpha) * (isSpooked ? 0.08 : 0.025);
+      if (isCursorAlive && !isSpooked) {
+        if (angler.alpha < 0.04) { const a = Math.random() * Math.PI * 2; angler.x = mouse.x + Math.cos(a) * 280; angler.y = mouse.y + Math.sin(a) * 280; }
+        const dx = mouse.x - angler.x, dy = mouse.y - angler.y, dist = Math.hypot(dx, dy) || 1;
         if (dist > 145) { angler.vx += (dx / dist) * 0.055; angler.vy += (dy / dist) * 0.055; }
         else if (dist < 105) { angler.vx -= (dx / dist) * 0.04; angler.vy -= (dy / dist) * 0.04; }
         else { angler.vx += (-dy / dist) * 0.018; angler.vy += (dx / dist) * 0.018; }
@@ -1116,7 +1016,6 @@
       angler.x += angler.vx; angler.y += angler.vy; angler.flip += ((Math.cos(angler.angle) >= 0 ? 1 : -1) - angler.flip) * 0.1;
       drawAnglerFish(time);
 
-      // Стайка рыбок (охотится за кормом или кружит у курсора)
       shoal.forEach(f => {
         f.glow *= 0.96;
         let chasedFood = false;
@@ -1131,11 +1030,7 @@
             const a = Math.atan2(best.y - f.y, best.x - f.x);
             f.vx += Math.cos(a) * 0.14; f.vy += Math.sin(a) * 0.14;
             f.alpha = Math.min(0.45, f.alpha + 0.01);
-            if (bestD < 16) {
-              pellets.splice(bestIdx, 1);
-              f.glow = 1;
-              ripples.push({ x: f.x, y: f.y, r: 2, maxR: 38, alpha: 0.45, thick: 1 });
-            }
+            if (bestD < 16) { pellets.splice(bestIdx, 1); f.glow = 1; ripples.push({ x: f.x, y: f.y, r: 2, maxR: 38, alpha: 0.45, thick: 1 }); }
           }
         }
         if (!chasedFood && mouse.active) {
@@ -1145,36 +1040,28 @@
           else { f.alpha = Math.max(0.11, f.alpha - 0.002); }
         }
         if (angler.alpha > 0.15) { const adx = f.x - angler.x, ady = f.y - angler.y, ad = Math.hypot(adx, ady); if (ad < 105 && ad > 1) { f.vx += (adx / ad) * 0.14; f.vy += (ady / ad) * 0.14; } }
-        const maxSpd = chasedFood ? 3.4 : 2.2;
-        const spd = Math.hypot(f.vx, f.vy); if (spd > maxSpd) { f.vx = (f.vx / spd) * maxSpd; f.vy = (f.vy / spd) * maxSpd; } if (spd < 0.45) { f.vx *= 1.02; f.vy *= 1.02; }
+        const maxSpd = chasedFood ? 3.4 : 2.2, spd = Math.hypot(f.vx, f.vy);
+        if (spd > maxSpd) { f.vx = (f.vx / spd) * maxSpd; f.vy = (f.vy / spd) * maxSpd; } if (spd < 0.45) { f.vx *= 1.02; f.vy *= 1.02; }
         f.x += f.vx; f.y += f.vy;
         let diff = Math.atan2(f.vy, f.vx) - f.angle; while (diff > Math.PI) diff -= Math.PI * 2; while (diff < -Math.PI) diff += Math.PI * 2; f.angle += diff * 0.12;
         const pad = 40; if (f.x < -pad) f.x = canvas.width + pad; if (f.x > canvas.width + pad) f.x = -pad; if (f.y < -pad) f.y = canvas.height + pad; if (f.y > canvas.height + pad) f.y = -pad;
         drawGhostFish(f, time);
       });
 
-      // Волны и импульсы сонара
       for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += rp.sonar ? 9.5 : ((rp.maxR - rp.r) * 0.055 + 0.6);
-        rp.alpha *= rp.sonar ? 0.978 : 0.955;
+        const rp = ripples[i]; rp.r += (rp.maxR - rp.r) * 0.055 + 0.6; rp.alpha *= 0.955;
         if (rp.alpha < 0.015 || rp.r > rp.maxR) { ripples.splice(i, 1); continue; }
         ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha.toFixed(3)})`; ctx.lineWidth = rp.thick || 1.2; ctx.stroke();
       }
 
-      // Салют от кнопки вайбкодера
       for (let i = vibeParticles.length - 1; i >= 0; i--) {
-        const vp = vibeParticles[i];
-        vp.x += vp.vx; vp.y += vp.vy; vp.vy += 0.09; vp.alpha -= 0.016;
+        const vp = vibeParticles[i]; vp.x += vp.vx; vp.y += vp.vy; vp.vy += 0.09; vp.alpha -= 0.016;
         if (vp.alpha <= 0) { vibeParticles.splice(i, 1); continue; }
         ctx.save(); ctx.translate(vp.x, vp.y); ctx.rotate(vp.rot);
-        ctx.font = '700 12px Montserrat, sans-serif';
-        ctx.fillStyle = `rgba(125, 211, 252, ${vp.alpha.toFixed(3)})`;
-        ctx.fillText(vp.text, 0, 0);
+        ctx.font = '700 12px Montserrat, sans-serif'; ctx.fillStyle = `rgba(125, 211, 252, ${vp.alpha.toFixed(3)})`; ctx.fillText(vp.text, 0, 0);
         ctx.restore();
       }
-
       requestAnimationFrame(renderOcean);
     }
     requestAnimationFrame(renderOcean);
@@ -1238,7 +1125,7 @@
       });
     });
 
-    // === 5. 3D-ЕВРОБУКЛЕТ И ЛИСТОВКИ ===
+    // === 5. 3D-ЕВРОБУКЛЕТ И ПОЧИНЕННЫЕ ЛИСТОВКИ ===
     const bookletFiles = ['buklet1.jpg', 'buklet2.jpg', 'buklet3.jpg'];
     let curBooklet = 0;
 
@@ -1265,59 +1152,125 @@
     window.switchPrintView = mode => {
       const isBooklet = mode === 'booklet';
       document.getElementById('trifoldScene').classList.toggle('hidden', !isBooklet);
-      document.getElementById('leafletsFan').classList.toggle('active', !isBooklet);
+      document.getElementById('leafletsDeck').classList.toggle('active', !isBooklet);
       document.getElementById('tabBooklet').classList.toggle('active', isBooklet);
       document.getElementById('tabLeaflet').classList.toggle('active', !isBooklet);
       document.getElementById('foldToggleBtn').style.display = isBooklet ? '' : 'none';
       document.getElementById('nextBookletBtn').style.display = isBooklet ? '' : 'none';
     };
 
-    // === 6. ЛОГОТИПЫ И НОСИТЕЛИ ===
-    const LOGOS_DATA = [
-      { id: 'logo1', name: 'NORDIC COFFEE', sub: 'Кофейня • Минимализм', file: 'logo1.png',
-        svg: `<svg viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,20 56,44 32,58 8,44 8,20" stroke="#38bdf8" stroke-width="2.6"/><circle cx="32" cy="32" r="10" stroke="#f1f5f9" stroke-width="2.4"/><line x1="32" y1="6" x2="32" y2="22" stroke="#38bdf8" stroke-width="2"/></svg>` },
-      { id: 'logo2', name: 'DEEP WAVE', sub: 'Студия • Знак', file: 'logo2.png',
-        svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" stroke="#38bdf8" stroke-width="2.5"/><path d="M14 34 Q23 20 32 34 T50 34" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/><path d="M18 44 Q25 34 32 44 T46 44" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>` },
-      { id: 'logo3', name: 'AURA JEWELRY', sub: 'Украшения • Монограмма', file: 'logo3.png',
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 8 L54 32 L32 56 L10 32 Z" stroke="#38bdf8" stroke-width="2.4"/><path d="M22 40 L32 18 L42 40 M26 33 H38" stroke="#f1f5f9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
-      { id: 'logo4', name: 'KINETIC AUTO', sub: 'Сервис • Геометрия', file: 'logo4.png',
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M12 44 L28 16 H40 L24 44 Z" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.2"/><path d="M28 48 L44 20 H54 L38 48 Z" stroke="#f1f5f9" stroke-width="2.2"/></svg>` }
+    // Интерактив листовок: клик по боковой выдвигает её в центр, клик по центральной — увеличивает фото
+    (function initLeafletsDeck() {
+      const cards = Array.from(document.querySelectorAll('#leafletsDeck .leaflet-card'));
+      cards.forEach(card => {
+        card.addEventListener('click', () => {
+          const pos = Number(card.dataset.pos);
+          if (pos === 1) {
+            const img = card.querySelector('img');
+            if (img && img.naturalWidth > 0) {
+              openCardImg(card);
+            } else {
+              cards.forEach(c => { c.dataset.pos = (Number(c.dataset.pos) + 1) % 3; });
+            }
+          } else {
+            const dir = pos === 0 ? 1 : 2;
+            cards.forEach(c => { c.dataset.pos = (Number(c.dataset.pos) + dir) % 3; });
+          }
+        });
+      });
+    })();
+
+    // === 6. ОТРИСОВКА В ВЕКТОР: ШТОРКА «ДО / ПОСЛЕ» ===
+    const VECTOR_EXAMPLES = [
+      {
+        before: 'vector1-before.jpg', after: 'vector1-after.jpg',
+        svg: `<svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M130 26 L216 74 V146 L130 194 L44 146 V74 Z" fill="rgba(37,99,235,0.16)" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M84 136 L130 58 L176 136 M102 114 H158" stroke="#f1f5f9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="vec-nodes">
+            <line x1="130" y1="26" x2="180" y2="26" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="180" cy="26" r="3.2" fill="#38bdf8"/>
+            <rect x="126.5" y="22.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="212.5" y="70.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="212.5" y="142.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="126.5" y="190.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="40.5" y="142.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="40.5" y="70.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="126.5" y="54.5" width="7" height="7" fill="#38bdf8"/>
+          </g>
+        </svg>`
+      },
+      {
+        before: 'vector2-before.jpg', after: 'vector2-after.jpg',
+        svg: `<svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M46 112 C86 52, 162 48, 214 112 C162 174, 86 170, 46 112 Z" fill="rgba(37,99,235,0.18)" stroke="#38bdf8" stroke-width="3"/>
+          <path d="M46 112 L18 78 L30 112 L18 146 Z" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M112 68 C126 98, 126 126, 112 154 M144 74 C156 98, 156 124, 144 148" stroke="#f1f5f9" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="176" cy="102" r="7" fill="#06070a" stroke="#f1f5f9" stroke-width="2.4"/>
+          <g class="vec-nodes">
+            <line x1="86" y1="52" x2="162" y2="48" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="86" cy="52" r="3.2" fill="#38bdf8"/><circle cx="162" cy="48" r="3.2" fill="#38bdf8"/>
+            <rect x="42.5" y="108.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="210.5" y="108.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="14.5" y="74.5" width="7" height="7" fill="#38bdf8"/>
+          </g>
+        </svg>`
+      },
+      {
+        before: 'vector3-before.jpg', after: 'vector3-after.jpg',
+        svg: `<svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="130" cy="110" r="76" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="130" cy="110" r="62" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="M130 58 L142 94 H180 L149 116 L160 152 L130 130 L100 152 L111 116 L80 94 H118 Z" fill="rgba(37,99,235,0.22)" stroke="#f1f5f9" stroke-width="2.5" stroke-linejoin="round"/>
+          <g class="vec-nodes">
+            <rect x="126.5" y="30.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="202.5" y="106.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="126.5" y="182.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="50.5" y="106.5" width="7" height="7" fill="#06070a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="126.5" y="54.5" width="7" height="7" fill="#38bdf8"/>
+          </g>
+        </svg>`
+      }
     ];
 
-    const logoSelector = document.getElementById('logoSelector');
-    const carrierKeys = ['mug', 'sticker', 'tshirt', 'pen'];
+    window.setVectorExample = function(idx, btn) {
+      const ex = VECTOR_EXAMPLES[idx];
+      if (btn) {
+        btn.parentElement.querySelectorAll('.mini-btn:not(#toggleNodesBtn)').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('vecSvgBefore').innerHTML = ex.svg;
+      document.getElementById('vecSvgAfter').innerHTML = ex.svg;
 
-    function selectLogo(idx) {
-      const item = LOGOS_DATA[idx];
-      document.querySelectorAll('.logo-tile').forEach((el, i) => el.classList.toggle('active', i === idx));
-      document.getElementById('activeLogoName').textContent = `${item.name} — ${item.sub}`;
-      const logoImgTest = new Image();
-      const applyOverlay = useImg => document.querySelectorAll('.carrier-logo-overlay').forEach(ov => { ov.innerHTML = useImg ? `<img src="${item.file}" alt="${item.name}">` : item.svg; });
-      logoImgTest.onload = () => applyOverlay(true); logoImgTest.onerror = () => applyOverlay(false); logoImgTest.src = item.file;
-      carrierKeys.forEach(key => {
-        const card = document.querySelector(`.carrier-card[data-carrier="${key}"]`), photo = card.querySelector('.carrier-photo');
-        photo.classList.remove('loaded'); photo.removeAttribute('src');
-        const mockTest = new Image(), url = `${item.id}-${key}.jpg`;
-        mockTest.onload = () => { photo.src = url; photo.classList.add('loaded'); }; mockTest.src = url;
-      });
-    }
-
-    LOGOS_DATA.forEach((item, idx) => {
-      const tile = document.createElement('div');
-      tile.className = 'logo-tile';
-      tile.innerHTML = `<div class="logo-tile-mark">${item.svg}</div><div class="logo-tile-name">${item.name}</div><div class="logo-tile-sub">${item.sub}</div>`;
-      const imgCheck = new Image();
-      imgCheck.onload = () => { tile.querySelector('.logo-tile-mark').innerHTML = `<img src="${item.file}" alt="${item.name}">`; };
-      imgCheck.src = item.file;
-      tile.addEventListener('click', () => selectLogo(idx));
-      logoSelector.appendChild(tile);
-    });
-    selectLogo(0);
-
-    window.openCarrierImg = card => {
-      const photo = card.querySelector('.carrier-photo');
-      if (photo && photo.classList.contains('loaded')) { document.getElementById('lightbox-img').src = photo.src; document.getElementById('lightbox').classList.add('open'); }
+      const imgB = document.getElementById('vecImgBefore'), imgA = document.getElementById('vecImgAfter');
+      imgB.classList.remove('loaded'); imgA.classList.remove('loaded');
+      const testB = new Image(), testA = new Image();
+      testB.onload = () => { imgB.src = ex.before; imgB.classList.add('loaded'); };
+      testA.onload = () => { imgA.src = ex.after; imgA.classList.add('loaded'); };
+      testB.src = ex.before; testA.src = ex.after;
     };
+    setVectorExample(0);
+
+    window.toggleVecNodes = function(btn) {
+      const hidden = document.getElementById('compareBox').classList.toggle('hide-nodes');
+      btn.classList.toggle('active', !hidden);
+    };
+
+    (function initCompareSlider() {
+      const box = document.getElementById('compareBox');
+      if (!box) return;
+      let dragging = false;
+      function setPos(clientX) {
+        const r = box.getBoundingClientRect();
+        const pct = Math.max(6, Math.min(94, ((clientX - r.left) / r.width) * 100));
+        box.style.setProperty('--pos', pct.toFixed(2) + '%');
+      }
+      box.addEventListener('pointerdown', e => { dragging = true; setPos(e.clientX); box.setPointerCapture(e.pointerId); });
+      box.addEventListener('pointermove', e => { if (dragging) setPos(e.clientX); });
+      const stop = () => { dragging = false; };
+      box.addEventListener('pointerup', stop);
+      box.addEventListener('pointercancel', stop);
+    })();
 
     // === 7. ПРОЧЕЕ РАЗНОЕ: СВОБОДНАЯ РАСКЛАДКА + ПЕРЕТАСКИВАНИЕ ===
     const miscSlots = [{ l: 3, t: 10, r: -5 }, { l: 27, t: 3, r: 4 }, { l: 53, t: 11, r: -3 }, { l: 76, t: 4, r: 6 }, { l: 15, t: 50, r: 5 }, { l: 43, t: 52, r: -5 }, { l: 69, t: 49, r: 3 }];
@@ -1380,7 +1333,7 @@
     const observer = new IntersectionObserver(entries => { entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); }); }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    const sections = ['hero', 'vizitki', 'flyers', 'booklets', 'logos', 'misc', 'contacts'].map(id => document.getElementById(id));
+    const sections = ['hero', 'vizitki', 'flyers', 'booklets', 'vector', 'misc', 'contacts'].map(id => document.getElementById(id));
     const dots = document.querySelectorAll('.side-dot');
     window.addEventListener('scroll', () => {
       const mid = window.scrollY + window.innerHeight * 0.4;
