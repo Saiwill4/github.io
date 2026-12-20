@@ -41,7 +41,7 @@
     .serif { font-family: "Playfair Display", Georgia, serif; }
     .mono { font-family: "JetBrains Mono", monospace; }
 
-    /* Холст снега, метели и искр */
+    /* Холст снега, метели, искр и парящих саней с оленями */
     #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 
     /* Силуэт зимнего хвойного леса на горизонте */
@@ -177,7 +177,7 @@
     .btn-ghost { border-color: var(--line-strong); background: rgba(13, 33, 27, 0.55); color: var(--snow); }
     .btn-ghost:hover { background: rgba(229, 190, 115, 0.18); border-color: var(--gold-bright); color: var(--gold-bright); }
 
-    /* Интерактивный рождественский фонарь (вместо ёлки в арке) */
+    /* Интерактивный рождественский фонарь */
     .lantern-showcase { display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 1000px; }
     .lantern-stage {
       position: relative; width: 310px; height: 356px;
@@ -185,7 +185,6 @@
       cursor: pointer; user-select: none; transform-style: preserve-3d;
       transition: transform 0.22s ease-out;
     }
-    /* Мягкое тёплое сияние позади фонаря */
     .lantern-halo {
       position: absolute; width: 250px; height: 250px; border-radius: 50%; pointer-events: none;
       background: radial-gradient(circle, rgba(255, 196, 86, 0.34) 0%, rgba(255, 152, 46, 0.12) 45%, transparent 72%);
@@ -198,7 +197,6 @@
     }
     @keyframes haloBreath { 0% { opacity: 0.72; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.06); } }
 
-    /* Тонкий золотой орбитальный венок из звёздочек вокруг фонаря */
     .lantern-orbit {
       position: absolute; width: 292px; height: 292px; border-radius: 50%;
       border: 1px dashed rgba(229, 190, 115, 0.28); pointer-events: none;
@@ -226,11 +224,7 @@
       100% { transform: scale(0.98, 1.03) rotate(-1deg); }
     }
     .lantern-sparkle { animation: bulbTwinkle 2.1s ease-in-out infinite alternate; }
-
-    .lantern-note {
-      font-family: "Playfair Display", serif; font-style: italic; font-size: 16px;
-      color: var(--gold-bright); text-align: center; min-height: 24px; max-width: 330px;
-    }
+    .lantern-note { font-family: "Playfair Display", serif; font-style: italic; font-size: 16px; color: var(--gold-bright); text-align: center; min-height: 24px; max-width: 330px; }
 
     .xmas-divider {
       display: flex; align-items: center; justify-content: center; gap: 14px;
@@ -388,7 +382,6 @@
     .leaflet-card[data-pos="1"]:hover { transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.03); border-color: var(--warm); }
     .leaflet-card[data-pos="2"]:hover { transform: translate3d(128px, 0, 0) rotate(5deg) scale(0.92); opacity: 0.96; }
 
-    /* Узкие евробуклеты DL (99×210 мм на полосу) */
     .dl-scene {
       display: none; width: 100%; height: 292px; perspective: 1450px;
       align-items: center; justify-content: center; cursor: pointer;
@@ -554,7 +547,7 @@
     .wide-price-grid .price-item { flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 12px; border-left-width: 2.5px; }
     .wide-price-grid .price-item.selected { border-color: var(--gold-bright); }
 
-    /* === 06. ОБРАЗОВАНИЕ И ОПЫТ === */
+    /* === 06. ОБРАЗОВАНИЕ И ОПЫТ (С ЗОЛОТЫМИ SVG-ИКОНКАМИ) === */
     .resume-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
     .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .stack-pill {
@@ -565,10 +558,15 @@
 
     .resume-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 38px; align-items: start; }
     .resume-col-title {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 10px;
+      display: flex; align-items: center; gap: 11px; margin-bottom: 18px; padding-bottom: 10px;
       border-bottom: 1px solid var(--line); font-family: "Playfair Display", serif;
       font-size: 22px; font-weight: 700; color: var(--gold-bright);
     }
+    .col-icon {
+      width: 24px; height: 24px; color: var(--gold); flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(229, 190, 115, 0.35));
+    }
+
     .timeline { position: relative; padding-left: 22px; display: flex; flex-direction: column; gap: 16px; }
     .timeline::before {
       content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px;
@@ -742,7 +740,7 @@
               </div>
             </div>
 
-            <!-- Новое оформление шапки: винтажный рождественский фонарь со свечой -->
+            <!-- Винтажный рождественский фонарь со свечой -->
             <div class="lantern-showcase">
               <div class="lantern-stage" id="lanternStage" title="Нажми на фонарь — зажги искры!">
                 <div class="lantern-halo" aria-hidden="true"></div>
@@ -766,57 +764,36 @@
                     </linearGradient>
                   </defs>
 
-                  <!-- Кольцо подвеса сверху -->
                   <circle cx="130" cy="24" r="14" stroke="url(#brassMetal)" stroke-width="4.5"/>
                   <rect x="122" y="36" width="16" height="10" rx="3" fill="url(#brassMetal)"/>
-
-                  <!-- Резной купол крышки фонаря -->
                   <path d="M100 66 C104 48, 156 48, 160 66 Z" fill="#152b23" stroke="url(#brassMetal)" stroke-width="2.2"/>
                   <path d="M74 96 L100 66 H160 L186 96 Z" fill="#10251e" stroke="url(#brassMetal)" stroke-width="2.4" stroke-linejoin="round"/>
                   <rect x="66" y="96" width="128" height="12" rx="4" fill="url(#brassMetal)"/>
-
-                  <!-- Стеклянная камера фонаря с тёплым свечением -->
                   <path d="M78 108 H182 L172 252 H88 Z" fill="url(#glassWarmth)" stroke="url(#brassMetal)" stroke-width="2.6" stroke-linejoin="round"/>
-
-                  <!-- Внутреннее сияние свечи -->
                   <circle cx="130" cy="176" r="36" fill="#ffba49" opacity="0.24"/>
-
-                  <!-- Свеча -->
                   <rect x="115" y="188" width="30" height="60" rx="4" fill="url(#candleWax)"/>
                   <path d="M115 194 Q122 204 128 194 Q134 202 145 192" fill="#fff8ea"/>
                   <line x1="130" y1="188" x2="130" y2="180" stroke="#3b2615" stroke-width="1.8" stroke-linecap="round"/>
-
-                  <!-- Живое мерцающее пламя -->
                   <g class="candle-flame">
                     <path d="M130 144 C143 162, 142 180, 130 183 C118 180, 117 162, 130 144 Z" fill="#ff9e2c"/>
                     <path d="M130 154 C138 166, 137 179, 130 181 C123 179, 122 166, 130 154 Z" fill="#fff5cc"/>
                   </g>
-
-                  <!-- Металлические ребра и декоративный переплёт стёкол -->
                   <line x1="104" y1="108" x2="108" y2="252" stroke="url(#brassMetal)" stroke-width="2"/>
                   <line x1="156" y1="108" x2="152" y2="252" stroke="url(#brassMetal)" stroke-width="2"/>
                   <path d="M80 124 Q130 138 180 124" stroke="url(#brassMetal)" stroke-width="1.3" opacity="0.7"/>
-                  <!-- Блик на стекле -->
                   <path d="M88 122 L92 230" stroke="#fff8e3" stroke-width="2.2" stroke-linecap="round" opacity="0.24"/>
-
-                  <!-- Нижняя подставка фонаря -->
                   <rect x="74" y="252" width="112" height="12" rx="4" fill="url(#brassMetal)"/>
                   <path d="M84 264 H176 L186 282 H74 Z" fill="#10251e" stroke="url(#brassMetal)" stroke-width="2.2" stroke-linejoin="round"/>
-
-                  <!-- Хвойные веточки, бант и красные ягоды у подножия -->
                   <g>
                     <path d="M74 276 Q46 270 30 286 M70 282 Q44 292 34 304 M84 282 Q62 298 54 312" stroke="#185a41" stroke-width="5.5" stroke-linecap="round"/>
                     <path d="M186 276 Q214 270 230 286 M190 282 Q216 292 226 304 M176 282 Q198 298 206 312" stroke="#185a41" stroke-width="5.5" stroke-linecap="round"/>
                     <path d="M76 278 Q52 276 38 290 M184 278 Q208 276 222 290" stroke="#267355" stroke-width="2.5" stroke-linecap="round"/>
-                    <!-- Клюквенный бант и ягоды -->
                     <path d="M130 282 C116 268, 98 272, 102 284 C105 294, 120 290, 130 284 Z M130 282 C144 268, 162 272, 158 284 C155 294, 140 290, 130 284 Z" fill="#b02636" stroke="#fff0c7" stroke-width="1.2"/>
                     <path d="M126 286 L114 310 M134 286 L146 310" stroke="#b02636" stroke-width="4.5" stroke-linecap="round"/>
                     <circle cx="130" cy="283" r="4.5" fill="#e5be73" stroke="#fff0c7" stroke-width="1"/>
                     <circle cx="72" cy="284" r="4.5" fill="#b02636"/><circle cx="64" cy="291" r="3.8" fill="#b02636"/><circle cx="76" cy="293" r="3.5" fill="#d9384a"/>
                     <circle cx="188" cy="284" r="4.5" fill="#b02636"/><circle cx="196" cy="291" r="3.8" fill="#b02636"/><circle cx="184" cy="293" r="3.5" fill="#d9384a"/>
                   </g>
-
-                  <!-- Мелкие искры вокруг фонаря -->
                   <g class="lantern-sparkle" fill="#fff0c7">
                     <path d="M46 132 L49 140 L57 143 L49 146 L46 154 L43 146 L35 143 L43 140 Z"/>
                     <path d="M214 156 L216 162 L222 164 L216 166 L214 172 L212 166 L206 164 L212 162 Z"/>
@@ -1199,7 +1176,7 @@
 
     <div class="xmas-divider" aria-hidden="true">✦</div>
 
-    <!-- === 06. ОБРАЗОВАНИЕ И ОПЫТ === -->
+    <!-- === 06. ОБРАЗОВАНИЕ И ОПЫТ (ЗОЛОТЫЕ SVG-ИКОНКИ) === -->
     <section class="reveal" id="about">
       <div class="container">
         <div class="velvet-panel">
@@ -1218,7 +1195,15 @@
 
           <div class="resume-grid">
             <div>
-              <div class="resume-col-title">🎓 Образование</div>
+              <div class="resume-col-title">
+                <svg class="col-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2 9.5L12 4.5L22 9.5L12 14.5L2 9.5Z" fill="rgba(229,190,115,0.18)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M6 11.8V16.2C6 17.8 8.7 19.2 12 19.2C15.3 19.2 18 17.8 18 16.2V11.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M21 10V15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="21" cy="16.8" r="1.3" fill="currentColor"/>
+                </svg>
+                Образование
+              </div>
               <div class="timeline">
                 <div class="tl-item highlight">
                   <span class="tl-year">2023 — 2024</span>
@@ -1244,7 +1229,15 @@
             </div>
 
             <div>
-              <div class="resume-col-title">💼 Опыт работы</div>
+              <div class="resume-col-title">
+                <svg class="col-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="7.5" width="18" height="12.5" rx="2.5" fill="rgba(229,190,115,0.18)" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M8.5 7.5V5.5C8.5 4.4 9.4 3.5 10.5 3.5H13.5C14.6 3.5 15.5 4.4 15.5 5.5V7.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M3 12.2C6 13.6 18 13.6 21 12.2" stroke="currentColor" stroke-width="1.4" opacity="0.85"/>
+                  <rect x="10.8" y="11.5" width="2.4" height="2.4" rx="0.6" fill="currentColor"/>
+                </svg>
+                Опыт работы
+              </div>
               <div class="timeline">
                 <div class="tl-item highlight">
                   <span class="tl-year">2022 — 2026</span>
@@ -1408,10 +1401,12 @@
       btn.addEventListener('click', () => { mode = (mode + 1) % 3; applyMode(); });
     })();
 
-    // === 3. СНЕГОПАД, МЕТЕЛЬ И ИСКРЫ ===
+    // === 3. СНЕГОПАД, МЕТЕЛЬ, ИСКРЫ + ПАСХАЛКА: САНИ С ОЛЕНЯМИ ===
     const snowCanvas = document.getElementById('snowCanvas'), sCtx = snowCanvas.getContext('2d');
-    const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false };
-    let flakes = [], bursts = [], blizzard = false;
+    const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false, lastMove: performance.now(), onBg: false, bgSince: performance.now() };
+    let flakes = [], bursts = [], sleighDust = [], blizzard = false;
+
+    const sleigh = { active: false, x: -240, y: 180, baseY: 180, dir: 1, speed: 2.35, alpha: 0, cooldownUntil: 0 };
 
     function initSnow() {
       snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight;
@@ -1442,12 +1437,175 @@
       }
     }
 
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; }, { passive: true });
-    window.addEventListener('mouseleave', () => { mouse.active = false; });
+    function launchSleigh(now) {
+      sleigh.active = true;
+      sleigh.dir = Math.random() < 0.5 ? 1 : -1;
+      sleigh.x = sleigh.dir === 1 ? -220 : snowCanvas.width + 220;
+      sleigh.baseY = Math.max(105, Math.min(snowCanvas.height - 140, mouse.y - 16));
+      sleigh.y = sleigh.baseY;
+      sleigh.speed = 2.15 + Math.random() * 0.7;
+      sleigh.alpha = 0;
+      sleigh.cooldownUntil = now + 9000;
+    }
+
+    window.addEventListener('mousemove', e => {
+      const now = performance.now();
+      mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+      mouse.lastMove = now;
+      const isBg = !e.target.closest('.velvet-panel, .hero-card, .topbar, .terms-modal');
+      if (isBg && !mouse.onBg) mouse.bgSince = now;
+      mouse.onBg = isBg;
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => { mouse.active = false; mouse.onBg = false; });
+
+    function drawReindeer(c, rx, ry, phase, isLead) {
+      const stride = Math.sin(phase) * 5;
+      c.save();
+      c.translate(rx, ry + Math.sin(phase) * 2.5);
+      // Тело оленя
+      c.beginPath();
+      c.ellipse(0, 0, 13, 5.5, -0.1, 0, Math.PI * 2);
+      c.fill();
+      // Шея и голова
+      c.beginPath();
+      c.moveTo(8, -2); c.lineTo(15, -12); c.lineTo(23, -11); c.lineTo(22, -7); c.lineTo(14, -5); c.lineTo(10, 2);
+      c.closePath(); c.fill();
+      // Ветвистые рога
+      c.beginPath();
+      c.moveTo(15, -12); c.lineTo(12, -21); c.moveTo(13, -17); c.lineTo(17, -20);
+      c.moveTo(16, -12); c.lineTo(18, -20); c.moveTo(17, -16); c.lineTo(21, -18);
+      c.lineWidth = 1.25; c.stroke();
+      // Ноги в прыжке
+      c.beginPath();
+      c.moveTo(8, 3); c.lineTo(14 + stride, 12);
+      c.moveTo(5, 3); c.lineTo(9 - stride * 0.6, 13);
+      c.moveTo(-8, 3); c.lineTo(-14 - stride, 12);
+      c.moveTo(-5, 3); c.lineTo(-10 + stride * 0.6, 13);
+      c.lineWidth = 1.7; c.stroke();
+      // Хвостик
+      c.beginPath(); c.moveTo(-12, -2); c.lineTo(-16, -5); c.stroke();
+      // Едва заметный тёплый красный носик у вожака упряжки
+      if (isLead) {
+        c.beginPath(); c.arc(23.2, -9.5, 1.8, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(255, 110, 96, 0.85)'; c.fill();
+      }
+      c.restore();
+    }
+
+    function drawSleighTeam(now) {
+      if (!sleigh.active) return;
+      const a = sleigh.alpha;
+      if (a <= 0.01) return;
+
+      sCtx.save();
+      sCtx.translate(sleigh.x, sleigh.y);
+      sCtx.scale(sleigh.dir, 1);
+      sCtx.globalAlpha = a;
+
+      const fillCol = 'rgba(255, 240, 199, 0.48)';
+      const strokeCol = 'rgba(229, 190, 115, 0.62)';
+      sCtx.fillStyle = fillCol;
+      sCtx.strokeStyle = strokeCol;
+      sCtx.lineCap = 'round';
+      sCtx.lineJoin = 'round';
+
+      // Полозья саней с завитком
+      sCtx.beginPath();
+      sCtx.moveTo(-88, 18); sCtx.lineTo(-22, 18);
+      sCtx.quadraticCurveTo(-8, 18, -10, 7);
+      sCtx.moveTo(-74, 18); sCtx.lineTo(-74, 10);
+      sCtx.moveTo(-36, 18); sCtx.lineTo(-36, 10);
+      sCtx.lineWidth = 2; sCtx.stroke();
+
+      // Корпус саней
+      sCtx.beginPath();
+      sCtx.moveTo(-84, -4);
+      sCtx.quadraticCurveTo(-76, 12, -56, 12);
+      sCtx.lineTo(-28, 12);
+      sCtx.quadraticCurveTo(-18, 12, -16, 0);
+      sCtx.lineTo(-26, 2);
+      sCtx.quadraticCurveTo(-48, 6, -68, -8);
+      sCtx.closePath();
+      sCtx.fill();
+
+      // Мешок с подарками и силуэт Деда Мороза
+      sCtx.beginPath();
+      sCtx.ellipse(-66, -7, 11, 10, -0.2, 0, Math.PI * 2);
+      sCtx.fill();
+      sCtx.beginPath();
+      sCtx.arc(-44, -10, 5.5, 0, Math.PI * 2);
+      sCtx.moveTo(-52, 4); sCtx.quadraticCurveTo(-44, -8, -36, 4);
+      sCtx.fill();
+      // Колпак
+      sCtx.beginPath();
+      sCtx.moveTo(-48, -13); sCtx.lineTo(-55, -18); sCtx.lineTo(-42, -16);
+      sCtx.closePath(); sCtx.fill();
+
+      // Тонкие золотые вожжи к оленям
+      sCtx.beginPath();
+      sCtx.moveTo(-38, -5);
+      sCtx.quadraticCurveTo(6, 5, 42, -3);
+      sCtx.quadraticCurveTo(66, 2, 96, -5);
+      sCtx.lineWidth = 1; sCtx.strokeStyle = 'rgba(255, 240, 199, 0.42)'; sCtx.stroke();
+
+      // Упряжка из двух оленей
+      sCtx.fillStyle = fillCol; sCtx.strokeStyle = strokeCol;
+      drawReindeer(sCtx, 38, -2, now * 0.011, false);
+      drawReindeer(sCtx, 94, -5, now * 0.011 + 1.3, true);
+
+      sCtx.restore();
+    }
 
     function renderSnow(now) {
       sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       const wind = blizzard ? 3.3 : ((mouse.x / Math.max(1, snowCanvas.width) - 0.5) * 1.2);
+
+      // Проверка пасхалки: курсор задержался на фоне или замер на ~2.5 сек
+      if (!sleigh.active && mouse.active && now > sleigh.cooldownUntil) {
+        const bgHold = mouse.onBg && (now - mouse.bgSince > 2200);
+        const idleHold = (now - mouse.lastMove > 2600);
+        if (bgHold || idleHold) launchSleigh(now);
+      }
+
+      // Обновление и прорисовка саней с оленями + золотой след
+      if (sleigh.active) {
+        sleigh.x += sleigh.speed * sleigh.dir;
+        sleigh.y = sleigh.baseY + Math.sin(now * 0.0022) * 18;
+        const margin = Math.min(sleigh.x + 200, snowCanvas.width + 200 - sleigh.x);
+        const edgeFade = Math.max(0, Math.min(1, margin / 180));
+        sleigh.alpha += (edgeFade * 0.52 - sleigh.alpha) * 0.08;
+
+        if (Math.random() < 0.55) {
+          sleighDust.push({
+            x: sleigh.x - sleigh.dir * 78 + (Math.random() - 0.5) * 12,
+            y: sleigh.y + 12 + (Math.random() - 0.5) * 10,
+            vx: -sleigh.dir * (0.3 + Math.random() * 0.5),
+            vy: 0.15 + Math.random() * 0.4,
+            r: 0.9 + Math.random() * 1.7,
+            a: 0.55 + Math.random() * 0.3
+          });
+        }
+        drawSleighTeam(now);
+
+        if ((sleigh.dir === 1 && sleigh.x > snowCanvas.width + 230) || (sleigh.dir === -1 && sleigh.x < -230)) {
+          sleigh.active = false;
+          sleigh.cooldownUntil = now + 5500;
+          mouse.lastMove = now;
+          mouse.bgSince = now;
+        }
+      }
+
+      // Звёздная пыль за санями
+      for (let i = sleighDust.length - 1; i >= 0; i--) {
+        const d = sleighDust[i];
+        d.x += d.vx; d.y += d.vy; d.a -= 0.011;
+        if (d.a <= 0) { sleighDust.splice(i, 1); continue; }
+        sCtx.beginPath(); sCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(255, 232, 166, ${d.a.toFixed(3)})`;
+        sCtx.fill();
+      }
+
+      // Снег
       flakes.forEach(f => {
         f.y += f.vy * (blizzard ? 2.1 : 1);
         f.x += f.vx + wind + Math.sin(now * 0.0013 + f.phase) * 0.4;
@@ -1464,6 +1622,7 @@
         sCtx.fill();
       });
 
+      // Искры и салют
       for (let i = bursts.length - 1; i >= 0; i--) {
         const b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.09; b.a -= 0.016;
         if (b.a <= 0) { bursts.splice(i, 1); continue; }
