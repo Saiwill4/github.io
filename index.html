@@ -132,12 +132,12 @@
     .garland-strip.off .bulb { animation: none; box-shadow: none; background: #2c443b; }
     @keyframes bulbTwinkle { 0% { opacity: 0.55; filter: brightness(0.85); } 100% { opacity: 1; filter: brightness(1.2); } }
 
-    /* === ГЛАВНЫЙ ЭКРАН + ИНТЕРАКТИВНАЯ ЁЛКА === */
+    /* === ГЛАВНЫЙ ЭКРАН + ВИНТАЖНЫЙ РОЖДЕСТВЕНСКИЙ ФОНАРЬ === */
     .hero { padding: 34px 0 58px; }
     .hero-card {
       position: relative; border-radius: 26px; padding: 44px 46px;
       background:
-        radial-gradient(circle at 76% 40%, rgba(255, 186, 73, 0.12), transparent 52%),
+        radial-gradient(circle at 76% 44%, rgba(255, 186, 73, 0.15), transparent 52%),
         linear-gradient(155deg, rgba(18, 43, 34, 0.84) 0%, rgba(8, 22, 17, 0.9) 100%);
       border: 1px solid var(--line); backdrop-filter: blur(12px);
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 199, 0.16);
@@ -177,22 +177,60 @@
     .btn-ghost { border-color: var(--line-strong); background: rgba(13, 33, 27, 0.55); color: var(--snow); }
     .btn-ghost:hover { background: rgba(229, 190, 115, 0.18); border-color: var(--gold-bright); color: var(--gold-bright); }
 
-    /* Интерактивная новогодняя ёлка */
-    .tree-shrine { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .tree-arch {
-      position: relative; width: 310px; height: 356px; border-radius: 155px 155px 24px 24px;
-      background: radial-gradient(circle at 50% 34%, rgba(255, 206, 107, 0.16) 0%, rgba(9, 24, 19, 0.85) 68%);
-      border: 1px solid var(--line-strong); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 36px rgba(255, 224, 150, 0.08);
-      display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none;
-      overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s;
+    /* Интерактивный рождественский фонарь (вместо ёлки в арке) */
+    .lantern-showcase { display: flex; flex-direction: column; align-items: center; gap: 12px; perspective: 1000px; }
+    .lantern-stage {
+      position: relative; width: 310px; height: 356px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none; transform-style: preserve-3d;
+      transition: transform 0.22s ease-out;
     }
-    .tree-arch:hover { border-color: var(--gold-bright); box-shadow: 0 24px 65px rgba(0,0,0,0.6), 0 0 34px rgba(255,186,73,0.18); }
-    .tree-svg { width: 256px; height: 320px; filter: drop-shadow(0 16px 26px rgba(0,0,0,0.65)); }
-    .tree-bauble { cursor: pointer; transition: filter 0.25s, transform 0.25s; transform-box: fill-box; transform-origin: center; }
-    .tree-bauble:hover { transform: scale(1.22); }
-    .tree-arch.lit .tree-star { filter: drop-shadow(0 0 14px #fff0c7); }
-    .tree-light { opacity: 0.65; animation: bulbTwinkle 2.4s ease-in-out infinite alternate; }
-    .tree-note { font-family: "Playfair Display", serif; font-style: italic; font-size: 16px; color: var(--gold-bright); text-align: center; min-height: 24px; max-width: 330px; }
+    /* Мягкое тёплое сияние позади фонаря */
+    .lantern-halo {
+      position: absolute; width: 250px; height: 250px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 196, 86, 0.34) 0%, rgba(255, 152, 46, 0.12) 45%, transparent 72%);
+      animation: haloBreath 3.6s ease-in-out infinite alternate;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .lantern-stage.flare .lantern-halo {
+      transform: scale(1.24);
+      background: radial-gradient(circle, rgba(255, 224, 130, 0.52) 0%, rgba(255, 162, 54, 0.22) 48%, transparent 74%);
+    }
+    @keyframes haloBreath { 0% { opacity: 0.72; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.06); } }
+
+    /* Тонкий золотой орбитальный венок из звёздочек вокруг фонаря */
+    .lantern-orbit {
+      position: absolute; width: 292px; height: 292px; border-radius: 50%;
+      border: 1px dashed rgba(229, 190, 115, 0.28); pointer-events: none;
+      animation: orbitTurn 48s linear infinite;
+    }
+    @keyframes orbitTurn { to { transform: rotate(360deg); } }
+
+    .lantern-svg {
+      position: relative; z-index: 2; width: 256px; height: 336px;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.65));
+      animation: lanternSway 5.4s ease-in-out infinite;
+      transform-origin: 50% 6%;
+    }
+    @keyframes lanternSway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+
+    .candle-flame {
+      transform-box: fill-box; transform-origin: 50% 90%;
+      animation: flameFlicker 1.8s ease-in-out infinite alternate;
+      transition: transform 0.25s ease;
+    }
+    .lantern-stage.flare .candle-flame { animation: none; transform: scale(1.28, 1.35); }
+    @keyframes flameFlicker {
+      0% { transform: scale(0.94, 0.96) rotate(-2deg); }
+      50% { transform: scale(1.04, 1.08) rotate(2deg); }
+      100% { transform: scale(0.98, 1.03) rotate(-1deg); }
+    }
+    .lantern-sparkle { animation: bulbTwinkle 2.1s ease-in-out infinite alternate; }
+
+    .lantern-note {
+      font-family: "Playfair Display", serif; font-style: italic; font-size: 16px;
+      color: var(--gold-bright); text-align: center; min-height: 24px; max-width: 330px;
+    }
 
     .xmas-divider {
       display: flex; align-items: center; justify-content: center; gap: 14px;
@@ -295,11 +333,11 @@
     .ph-top { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.14em; color: var(--gold); }
     .ph-title { font-family: "Playfair Display", serif; font-size: 18px; font-weight: 700; border-top: 1px solid var(--line); padding-top: 8px; }
 
-    /* === 02. ЕВРОФЛАЕРЫ И ДОРХЕНГЕРЫ === */
-    .stacks-scene { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; padding: 12px 6px; }
+    /* === 02. ЕВРОФЛАЕРЫ И ДОРХЕНГЕРЫ (+20% ПО ВЫСОТЕ) === */
+    .stacks-scene { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; padding: 14px 6px; }
     .stack-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .stack-label { font-family: "Playfair Display", serif; font-style: italic; font-size: 16px; color: var(--gold); }
-    .card-stack { position: relative; width: 188px; height: 342px; cursor: pointer; user-select: none; }
+    .card-stack { position: relative; width: 188px; height: 410px; cursor: pointer; user-select: none; }
     .stack-item {
       position: absolute; inset: 0; border-radius: 10px; overflow: hidden;
       background: linear-gradient(155deg, #16362b, #0a1b15); border: 1px solid var(--line-strong);
@@ -316,7 +354,7 @@
     .card-stack:hover .stack-item[data-pos="2"] { transform: translate(-32px, 12px) rotate(-11deg) scale(0.92); }
 
     .doorhanger-item {
-      border: none; padding-top: 118px;
+      border: none; padding-top: 132px;
       -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H86 Q100 0 100 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L100 46 V206 Q100 220 86 220 H14 Q0 220 0 206 V14 Q0 0 14 0 Z'/%3E%3C/svg%3E");
       mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H86 Q100 0 100 14 V36 L66.3 44.4 A18 18 0 1 0 67.7 55.1 L100 46 V206 Q100 220 86 220 H14 Q0 220 0 206 V14 Q0 0 14 0 Z'/%3E%3C/svg%3E");
       -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
@@ -441,7 +479,6 @@
         rgba(6, 17, 13, 0.76);
       overflow: hidden; padding-top: 52px;
     }
-    /* Пушистая заснеженная еловая ветка сверху */
     .pine-branch-svg {
       position: absolute; top: -6px; left: -1%; width: 102%; height: 106px;
       z-index: 8; pointer-events: none; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.72));
@@ -459,7 +496,6 @@
     }
     .ornament-hang.tugging { cursor: grabbing; z-index: 20; }
 
-    /* Тонкая золотая нить + декоративный бантик + колпачок игрушки */
     .ornament-string {
       width: 1.6px; height: var(--len, 62px);
       background: linear-gradient(180deg, rgba(229, 190, 115, 0.35), var(--gold-bright));
@@ -476,7 +512,6 @@
       position: relative; box-shadow: 0 3px 8px rgba(0,0,0,0.45);
     }
 
-    /* Карточка-игрушка в золотой арочной оправе */
     .ornament-card {
       position: relative; width: 162px; border-radius: 26px 26px 18px 18px; overflow: hidden;
       background: linear-gradient(155deg, #173a2e 0%, #091a14 100%);
@@ -491,7 +526,6 @@
       border-color: var(--warm);
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78), 0 0 24px rgba(255, 186, 73, 0.22);
     }
-    /* Стеклянный блик ёлочной игрушки */
     .ornament-card::before {
       content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
       background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, transparent 38%, transparent 100%);
@@ -619,10 +653,12 @@
       .hero-card, .velvet-panel { padding: 26px 18px; }
       .hero-grid, .split, .split.rev, .resume-grid, .terms-grid { grid-template-columns: 1fr; gap: 28px; }
       .split.rev .stacks-wrap, .split.rev .vector-stage { order: -1; }
-      .tree-arch { width: 264px; height: 310px; }
+      .lantern-stage { width: 264px; height: 310px; }
+      .lantern-svg { width: 224px; height: 294px; }
+      .lantern-orbit { width: 252px; height: 252px; }
       .wide-price-grid { grid-template-columns: 1fr; }
-      .card-stack { width: 146px; height: 268px; }
-      .doorhanger-item { padding-top: 86px; }
+      .card-stack { width: 146px; height: 322px; }
+      .doorhanger-item { padding-top: 102px; }
       .dl-wrap { width: 300px; height: 222px; }
       .dl-scene.mode-bifold .dl-wrap { width: 210px; }
       .leaflet-card { width: 150px; height: 218px; }
@@ -681,7 +717,7 @@
       </div>
     </nav>
 
-    <!-- === ГЛАВНЫЙ ЭКРАН + ИНТЕРАКТИВНАЯ ЁЛКА === -->
+    <!-- === ГЛАВНЫЙ ЭКРАН + ВИНТАЖНЫЙ РОЖДЕСТВЕНСКИЙ ФОНАРЬ === -->
     <header class="hero" id="hero">
       <div class="container">
         <div class="hero-card">
@@ -706,33 +742,89 @@
               </div>
             </div>
 
-            <!-- Интерактивная новогодняя ёлка -->
-            <div class="tree-shrine">
-              <div class="tree-arch lit" id="treeArch" title="Нажми на ёлку или на шарики!">
-                <svg class="tree-svg" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Новогодняя ёлка">
-                  <rect x="118" y="256" width="24" height="32" rx="3" fill="#4a2c1d" stroke="#e5be73" stroke-opacity="0.4"/>
-                  <ellipse cx="130" cy="292" rx="74" ry="12" fill="rgba(248, 244, 236, 0.14)"/>
-                  <path d="M130 144 L42 260 Q130 274 218 260 Z" fill="#0d3124" stroke="#e5be73" stroke-opacity="0.32" stroke-width="1.2"/>
-                  <path d="M130 100 L58 206 Q130 220 202 206 Z" fill="#113d2d" stroke="#e5be73" stroke-opacity="0.36" stroke-width="1.2"/>
-                  <path d="M130 56 L78 152 Q130 164 182 152 Z" fill="#164b37" stroke="#e5be73" stroke-opacity="0.42" stroke-width="1.2"/>
-                  <path d="M95 124 Q132 142 172 130" stroke="#e5be73" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>
-                  <path d="M74 178 Q130 202 188 186" stroke="#e5be73" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>
-                  <path d="M58 232 Q130 258 202 240" stroke="#e5be73" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>
-                  <g class="tree-light" fill="#fff0c7">
-                    <circle cx="110" cy="130" r="2.6"/><circle cx="148" cy="134" r="2.4"/><circle cx="128" cy="102" r="2.2"/>
-                    <circle cx="94" cy="186" r="2.8"/><circle cx="134" cy="194" r="2.6"/><circle cx="168" cy="190" r="2.5"/>
-                    <circle cx="80" cy="240" r="2.8"/><circle cx="124" cy="248" r="3"/><circle cx="176" cy="244" r="2.6"/>
+            <!-- Новое оформление шапки: винтажный рождественский фонарь со свечой -->
+            <div class="lantern-showcase">
+              <div class="lantern-stage" id="lanternStage" title="Нажми на фонарь — зажги искры!">
+                <div class="lantern-halo" aria-hidden="true"></div>
+                <div class="lantern-orbit" aria-hidden="true"></div>
+
+                <svg class="lantern-svg" viewBox="0 0 260 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Винтажный рождественский фонарь">
+                  <defs>
+                    <linearGradient id="brassMetal" x1="60" y1="40" x2="200" y2="290" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fff0c7"/>
+                      <stop offset="45%" stop-color="#d4a351"/>
+                      <stop offset="100%" stop-color="#6b4a1b"/>
+                    </linearGradient>
+                    <radialGradient id="glassWarmth" cx="50%" cy="55%" r="55%">
+                      <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.72"/>
+                      <stop offset="48%" stop-color="#ffaa3b" stop-opacity="0.28"/>
+                      <stop offset="100%" stop-color="#0b1f18" stop-opacity="0.58"/>
+                    </radialGradient>
+                    <linearGradient id="candleWax" x1="130" y1="184" x2="130" y2="246" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fff8ea"/>
+                      <stop offset="100%" stop-color="#dcc7a1"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Кольцо подвеса сверху -->
+                  <circle cx="130" cy="24" r="14" stroke="url(#brassMetal)" stroke-width="4.5"/>
+                  <rect x="122" y="36" width="16" height="10" rx="3" fill="url(#brassMetal)"/>
+
+                  <!-- Резной купол крышки фонаря -->
+                  <path d="M100 66 C104 48, 156 48, 160 66 Z" fill="#152b23" stroke="url(#brassMetal)" stroke-width="2.2"/>
+                  <path d="M74 96 L100 66 H160 L186 96 Z" fill="#10251e" stroke="url(#brassMetal)" stroke-width="2.4" stroke-linejoin="round"/>
+                  <rect x="66" y="96" width="128" height="12" rx="4" fill="url(#brassMetal)"/>
+
+                  <!-- Стеклянная камера фонаря с тёплым свечением -->
+                  <path d="M78 108 H182 L172 252 H88 Z" fill="url(#glassWarmth)" stroke="url(#brassMetal)" stroke-width="2.6" stroke-linejoin="round"/>
+
+                  <!-- Внутреннее сияние свечи -->
+                  <circle cx="130" cy="176" r="36" fill="#ffba49" opacity="0.24"/>
+
+                  <!-- Свеча -->
+                  <rect x="115" y="188" width="30" height="60" rx="4" fill="url(#candleWax)"/>
+                  <path d="M115 194 Q122 204 128 194 Q134 202 145 192" fill="#fff8ea"/>
+                  <line x1="130" y1="188" x2="130" y2="180" stroke="#3b2615" stroke-width="1.8" stroke-linecap="round"/>
+
+                  <!-- Живое мерцающее пламя -->
+                  <g class="candle-flame">
+                    <path d="M130 144 C143 162, 142 180, 130 183 C118 180, 117 162, 130 144 Z" fill="#ff9e2c"/>
+                    <path d="M130 154 C138 166, 137 179, 130 181 C123 179, 122 166, 130 154 Z" fill="#fff5cc"/>
                   </g>
-                  <circle class="tree-bauble" cx="118" cy="118" r="8" fill="#b02636" stroke="#fff0c7" stroke-width="1.4"/>
-                  <circle class="tree-bauble" cx="148" cy="154" r="8.5" fill="#e5be73" stroke="#fff0c7" stroke-width="1.4"/>
-                  <circle class="tree-bauble" cx="102" cy="172" r="8.5" fill="#f8f4ec" stroke="#e5be73" stroke-width="1.4"/>
-                  <circle class="tree-bauble" cx="132" cy="216" r="9.5" fill="#b02636" stroke="#fff0c7" stroke-width="1.4"/>
-                  <circle class="tree-bauble" cx="172" cy="226" r="8.5" fill="#e5be73" stroke="#fff0c7" stroke-width="1.4"/>
-                  <circle class="tree-bauble" cx="86" cy="230" r="8.5" fill="#b02636" stroke="#fff0c7" stroke-width="1.4"/>
-                  <path class="tree-star" d="M130 22 L136 39 L154 39 L140 50 L145 66 L130 56 L115 66 L120 50 L106 39 L124 39 Z" fill="#fff0c7" stroke="#ffba49" stroke-width="1.4"/>
+
+                  <!-- Металлические ребра и декоративный переплёт стёкол -->
+                  <line x1="104" y1="108" x2="108" y2="252" stroke="url(#brassMetal)" stroke-width="2"/>
+                  <line x1="156" y1="108" x2="152" y2="252" stroke="url(#brassMetal)" stroke-width="2"/>
+                  <path d="M80 124 Q130 138 180 124" stroke="url(#brassMetal)" stroke-width="1.3" opacity="0.7"/>
+                  <!-- Блик на стекле -->
+                  <path d="M88 122 L92 230" stroke="#fff8e3" stroke-width="2.2" stroke-linecap="round" opacity="0.24"/>
+
+                  <!-- Нижняя подставка фонаря -->
+                  <rect x="74" y="252" width="112" height="12" rx="4" fill="url(#brassMetal)"/>
+                  <path d="M84 264 H176 L186 282 H74 Z" fill="#10251e" stroke="url(#brassMetal)" stroke-width="2.2" stroke-linejoin="round"/>
+
+                  <!-- Хвойные веточки, бант и красные ягоды у подножия -->
+                  <g>
+                    <path d="M74 276 Q46 270 30 286 M70 282 Q44 292 34 304 M84 282 Q62 298 54 312" stroke="#185a41" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M186 276 Q214 270 230 286 M190 282 Q216 292 226 304 M176 282 Q198 298 206 312" stroke="#185a41" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M76 278 Q52 276 38 290 M184 278 Q208 276 222 290" stroke="#267355" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Клюквенный бант и ягоды -->
+                    <path d="M130 282 C116 268, 98 272, 102 284 C105 294, 120 290, 130 284 Z M130 282 C144 268, 162 272, 158 284 C155 294, 140 290, 130 284 Z" fill="#b02636" stroke="#fff0c7" stroke-width="1.2"/>
+                    <path d="M126 286 L114 310 M134 286 L146 310" stroke="#b02636" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="130" cy="283" r="4.5" fill="#e5be73" stroke="#fff0c7" stroke-width="1"/>
+                    <circle cx="72" cy="284" r="4.5" fill="#b02636"/><circle cx="64" cy="291" r="3.8" fill="#b02636"/><circle cx="76" cy="293" r="3.5" fill="#d9384a"/>
+                    <circle cx="188" cy="284" r="4.5" fill="#b02636"/><circle cx="196" cy="291" r="3.8" fill="#b02636"/><circle cx="184" cy="293" r="3.5" fill="#d9384a"/>
+                  </g>
+
+                  <!-- Мелкие искры вокруг фонаря -->
+                  <g class="lantern-sparkle" fill="#fff0c7">
+                    <path d="M46 132 L49 140 L57 143 L49 146 L46 154 L43 146 L35 143 L43 140 Z"/>
+                    <path d="M214 156 L216 162 L222 164 L216 166 L214 172 L212 166 L206 164 L212 162 Z"/>
+                    <circle cx="58" cy="198" r="2.2"/><circle cx="204" cy="118" r="2.4"/><circle cx="198" cy="214" r="2"/>
+                  </g>
                 </svg>
               </div>
-              <div class="tree-note" id="treeNote">Нажми на ёлку — зажги новогодний вайб ✨</div>
+              <div class="lantern-note" id="lanternNote">Нажми на фонарь — зажги тёплый зимний вайб ✨</div>
             </div>
           </div>
         </div>
@@ -801,7 +893,7 @@
 
     <div class="xmas-divider" aria-hidden="true">✦</div>
 
-    <!-- === 02. ЕВРОФЛАЕРЫ И ДОРХЕНГЕРЫ === -->
+    <!-- === 02. ЕВРОФЛАЕРЫ И ДОРХЕНГЕРЫ (+20% В ВЫСОТУ) === -->
     <section class="reveal" id="flyers">
       <div class="container">
         <div class="velvet-panel split rev">
@@ -1010,28 +1102,20 @@
           </div>
 
           <div class="branch-stage" id="branchStage">
-            <!-- Пушистая заснеженная еловая ветка с ягодами и тёплыми огоньками -->
             <svg class="pine-branch-svg" viewBox="0 0 1100 106" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Глубокая хвойная тень -->
               <path d="M-12 28 Q135 58 285 34 T585 40 T885 30 T1112 36 L1112 0 L-12 0 Z" fill="#09251b"/>
-              <!-- Пушистые слои иголок -->
               <path d="M-10 22 Q135 48 285 26 T585 32 T885 22 T1110 28" stroke="#144936" stroke-width="30" stroke-linecap="round" stroke-dasharray="5 9"/>
               <path d="M-10 28 Q145 54 295 32 T595 38 T895 28 T1110 34" stroke="#1b5e46" stroke-width="20" stroke-linecap="round" stroke-dasharray="3 8"/>
               <path d="M-10 18 Q135 40 285 20 T585 26 T885 18 T1110 22" stroke="#0d3527" stroke-width="14" stroke-linecap="round" stroke-dasharray="7 6"/>
-              <!-- Лёгкая снежная присыпка на хвое -->
               <path d="M12 18 Q140 36 280 18 T580 24 T880 16 T1090 22" stroke="rgba(248,244,236,0.28)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 26"/>
-              <!-- Деревянный стебель ветки -->
               <path d="M-10 24 Q135 48 285 28 T585 34 T885 25 T1110 29" stroke="#472b1b" stroke-width="5.5" stroke-linecap="round"/>
-              <!-- Золотая нить гирлянды вдоль ветки -->
               <path d="M0 28 Q135 54 285 32 T585 38 T885 28 T1100 32" stroke="#e5be73" stroke-width="1.3" stroke-dasharray="4 5" opacity="0.82"/>
-              <!-- Гроздья красных ягод падуба -->
               <g fill="#b02636" stroke="#ffd8d8" stroke-opacity="0.25" stroke-width="0.6">
                 <circle cx="118" cy="40" r="4.6"/><circle cx="126" cy="44" r="3.8"/><circle cx="120" cy="48" r="3.4"/>
                 <circle cx="445" cy="34" r="4.6"/><circle cx="453" cy="38" r="3.8"/><circle cx="447" cy="42" r="3.4"/>
                 <circle cx="765" cy="35" r="4.6"/><circle cx="773" cy="39" r="3.8"/><circle cx="767" cy="43" r="3.4"/>
                 <circle cx="992" cy="32" r="4.6"/><circle cx="1000" cy="36" r="3.8"/>
               </g>
-              <!-- Мерцающие огоньки в хвое -->
               <g class="branch-bulb" fill="#fff0c7">
                 <circle cx="58" cy="34" r="3.2"/><circle cx="212" cy="40" r="3.4"/><circle cx="352" cy="31" r="3"/>
                 <circle cx="536" cy="38" r="3.4"/><circle cx="674" cy="31" r="3.1"/><circle cx="852" cy="33" r="3.4"/><circle cx="1048" cy="31" r="3.2"/>
@@ -1083,7 +1167,6 @@
             </div>
           </div>
 
-          <!-- Плашка про другие задачи -->
           <div class="other-tasks-banner">
             <p><span>✦ Нужен макет, которого нет в списке?</span> Другие задачи (баннеры, бирки, меню, вывески, ретушь в PSD, упаковка) обсуждаются отдельно — просто напишите идею.</p>
             <a class="mini-btn active" href="https://t.me/ТВОЙ_НИК" target="_blank" style="text-decoration:none">Спросить в Telegram</a>
@@ -1161,7 +1244,7 @@
             </div>
 
             <div>
-              <div class="resume-col-title">✦ Опыт работы</div>
+              <div class="resume-col-title">💼 Опыт работы</div>
               <div class="timeline">
                 <div class="tl-item highlight">
                   <span class="tl-year">2022 — 2026</span>
@@ -1397,18 +1480,32 @@
     }
     requestAnimationFrame(renderSnow);
 
-    // === 4. ИНТЕРАКТИВНАЯ ЁЛКА ===
-    (function initTree() {
-      const arch = document.getElementById('treeArch'), note = document.getElementById('treeNote');
+    // === 4. ИНТЕРАКТИВНЫЙ РОЖДЕСТВЕНСКИЙ ФОНАРЬ В ШАПКЕ ===
+    (function initLantern() {
+      const stage = document.getElementById('lanternStage');
+      const note = document.getElementById('lanternNote');
+      if (!stage) return;
       const notes = [
-        'Пусть все макеты уходят в печать с первого раза 🎄',
+        'Пусть все макеты уходят в печать с первого раза 🕯️',
         'Шрифты в кривых, слои в PSD в порядке — можно за мандаринами ✨',
-        'CMYK, 300 DPI и капелька новогоднего волшебства',
+        'CMYK, 300 DPI и тёплый свет зимнего дизайна',
         '2 круга правок бесплатно и никакой суеты в декабре ✦'
       ];
-      let idx = 0;
-      arch.addEventListener('click', e => {
-        spawnFestiveBurst(e.clientX, e.clientY, ['✦', '❄', '★', '✨'], 14);
+      let idx = 0, flareTimer = null;
+
+      stage.addEventListener('mousemove', e => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.transform = `rotateX(${(-y * 12).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg)`;
+      });
+      stage.addEventListener('mouseleave', () => { stage.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+
+      stage.addEventListener('click', e => {
+        stage.classList.add('flare');
+        clearTimeout(flareTimer);
+        flareTimer = setTimeout(() => stage.classList.remove('flare'), 850);
+        spawnFestiveBurst(e.clientX, e.clientY, ['✦', '❄', '★', '✨'], 16);
         note.textContent = notes[idx++ % notes.length];
       });
     })();
@@ -1427,7 +1524,7 @@
       setTimeout(() => el.remove(), 7800);
     }
     window.addEventListener('dblclick', e => {
-      if (e.target.closest('button, a, .compare-box, .bc-stage, .card-stack, .ornament-hang, .terms-modal')) return;
+      if (e.target.closest('button, a, .compare-box, .bc-stage, .card-stack, .ornament-hang, .lantern-stage, .terms-modal')) return;
       dropXmasStamp(e.clientX, e.clientY);
     });
     document.getElementById('stampHintBtn').addEventListener('click', () => {
@@ -1697,7 +1794,6 @@
       function tick(now) {
         states.forEach(s => {
           if (!s.dragging) {
-            // Постоянное мягкое колыхание на ветке (усиливается в режиме «Метель»)
             const breeze = Math.sin(now * s.freq + s.phase) * (blizzard ? 0.22 : 0.055);
             s.vel = (s.vel - s.angle * 0.028 + breeze) * 0.962;
             s.angle += s.vel;
